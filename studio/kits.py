@@ -13,6 +13,8 @@ def zones(name):
     for n, d in B[1]:
         start, end = struct.unpack("<II", d[12:20]); grp, smp = struct.unpack("<ii", d[88:96]); g = B[2][grp] if 0 <= grp < len(B[2]) else ("", b"\0" * 8)
         out.append(dict(key=(d[6], d[7]), vel=(d[9], d[10]), at=(start, end), file=files[smp], group=g[0], gain=sg(d[4]) + sg(g[1][0]), pan=sg(d[3])))
+    for z in out:  # a long name is stored cut short, "Kit Snare_#001468.caf": the real file is "Kit Snare_consolidated.caf"
+        if not os.path.exists(z["file"]) and "_#" in z["file"]: z["file"] = z["file"].rsplit("_#", 1)[0] + "_consolidated.caf"
     return out
 def pick(zs, key): return [z for z in zs if z["key"][0] <= key <= z["key"][1]]
 def load(name, keys):

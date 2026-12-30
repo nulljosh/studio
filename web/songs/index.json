@@ -96,6 +96,14 @@
   "bpm": 84
  },
  {
+  "id": "beachboys",
+  "title": "Ninety Miles from the Beach",
+  "like": "the Beach Boys",
+  "about": "No ocean, just a garden hose.",
+  "seconds": 144,
+  "bpm": 126
+ },
+ {
   "id": "bieber",
   "title": "Three Dots",
   "like": "Justin Bieber",
@@ -118,6 +126,14 @@
   "about": "Two exes, two cars, one road.",
   "seconds": 186,
   "bpm": 118
+ },
+ {
+  "id": "floyd",
+  "title": "Keeper of the Light",
+  "like": "Pink Floyd",
+  "about": "A lighthouse keeper, replaced.",
+  "seconds": 267,
+  "bpm": 68
  },
  {
   "id": "hendrix",
@@ -168,6 +184,14 @@
   "bpm": 94
  },
  {
+  "id": "michael",
+  "title": "Payphone at Two",
+  "like": "Michael Jackson",
+  "about": "A payphone that keeps ringing.",
+  "seconds": 165,
+  "bpm": 116
+ },
+ {
   "id": "miles",
   "title": "Blue Hour, Fourth Floor",
   "like": "Miles Davis",
@@ -208,6 +232,22 @@
   "bpm": 104
  },
  {
+  "id": "sinatra",
+  "title": "Leave the Bottle, Close the Blinds",
+  "like": "Frank Sinatra",
+  "about": "Last call with a big band.",
+  "seconds": 137,
+  "bpm": 126
+ },
+ {
+  "id": "stones",
+  "title": "Good for It",
+  "like": "the Rolling Stones",
+  "about": "He owes everybody money.",
+  "seconds": 157,
+  "bpm": 122
+ },
+ {
   "id": "sugarray",
   "title": "Your Cat Still Likes Me",
   "like": "Sugar Ray",
@@ -230,5 +270,13 @@
   "about": "A carnival after closing time.",
   "seconds": 214,
   "bpm": 74
+ },
+ {
+  "id": "zeppelin",
+  "title": "Weathervane",
+  "like": "Led Zeppelin",
+  "about": "Starts on a porch, ends in a storm.",
+  "seconds": 202,
+  "bpm": 90
  }
 ]
