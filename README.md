@@ -24,9 +24,11 @@ They are in [`web/songs`](web/songs): an MP3 and a MIDI file each. Open the MIDI
 | [Three Dots](web/songs/bieber.mp3) | Justin Bieber | 3:19 |
 | [Postcard from the Moon Hotel](web/songs/bowie.mp3) | David Bowie | 4:16 |
 | [Separate Cars](web/songs/fleetwood.mp3) | Fleetwood Mac | 3:06 |
-| [Good Shoes for Church](web/songs/kanye.mp3) | Kanye West | 2:55 |
+| [Map of the Lake Road](web/songs/joni.mp3) | Joni Mitchell | 3:52 |
+| [Good Shoes for Church](web/songs/kanye.mp3) | Kanye West | 3:06 |
 | [Laundry on a Sunday](web/songs/mac.mp3) | Mac Miller | 3:01 |
 | [Somebody Call My Mother](web/songs/marvin.mp3) | Marvin Gaye | 3:32 |
+| [Blue Hour, Fourth Floor](web/songs/miles.mp3) | Miles Davis | 2:40 |
 | [Your Cat Still Likes Me](web/songs/sugarray.mp3) | Sugar Ray | 3:03 |
 | [Hold the Elevator](web/songs/timberlake.mp3) | Justin Timberlake | 2:57 |
 <!-- /songs -->

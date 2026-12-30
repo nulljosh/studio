@@ -120,11 +120,19 @@
   "bpm": 118
  },
  {
+  "id": "joni",
+  "title": "Map of the Lake Road",
+  "like": "Joni Mitchell",
+  "about": "Open guitar and a flute.",
+  "seconds": 232,
+  "bpm": 86
+ },
+ {
   "id": "kanye",
   "title": "Good Shoes for Church",
   "like": "Kanye West",
   "about": "Church chords, big drums.",
-  "seconds": 175,
+  "seconds": 186,
   "bpm": 88
  },
  {
@@ -142,6 +150,14 @@
   "about": "Warm soul with a sax lead.",
   "seconds": 212,
   "bpm": 94
+ },
+ {
+  "id": "miles",
+  "title": "Blue Hour, Fourth Floor",
+  "like": "Miles Davis",
+  "about": "No words. Trumpet, sax, piano.",
+  "seconds": 160,
+  "bpm": 126
  },
  {
   "id": "sugarray",
