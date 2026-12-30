@@ -15,13 +15,13 @@ AC = [("ac", "R 3 2 1 3 2 4 1 || R 2 3 1 2 4 1 2 || R 1 2 3 1 4 2 3 || R 4 2 1 3
 BR = {"H": "x.o.x.o.x.o.x.o.", "X": "........x......."}
 BV = "0:6:R 6:4:5 10:6:O || 0:7:R 8:3:3 12:4:A || 0:3:R 3:5:O~ 8:4:5 12:4:3 || 0:6:R 6:6:7 12:2:5 14:2:A"
 s.sec("Intro", "Dmaj9 | A6 | Gmaj9 | Dmaj9", pick=AC, vel=.82)
-s.sec("Verse 1", VC, 2, pick=AC, lead=("ld", V + " | " + VB), vel=.84, words="""I drew a map of the lake road
-In pencil on the back of a bill
+s.sec("Verse 1", VC, 2, pick=AC, lead=("ld", V + " | " + VB), vel=.84, words="""I stitched the lake road on a blanket
+Blue for the water, green for the hill
 I put a cross where the canoe goes
 And a circle where you're standing still
-I drew the pines like a choir there
+I sewed the pines like a choir there
 Leaning in to hear the shore
-I drew the wind as a signature
+I sewed the wind as a signature
 I don't sign that name any more""")
 HOOK = "Oh, the map is never the water\nThe line is never the land\nI can fold you into a quarter\nBut I can't hold you in my hand"
 s.sec("Chorus 1", CC, strum=ST, pick=HI, bass=BV, lead=("ld", C), hold=[("vb", 2, 66, 83, 60)], vel=.96, words=HOOK)

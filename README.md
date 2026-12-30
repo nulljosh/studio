@@ -9,24 +9,7 @@ They are in [`web/songs`](web/songs): an MP3 and a MIDI file each. Open the MIDI
 <!-- songs -->
 | Song | In the style of | Length |
 |---|---|---|
-| [Half a Mile of Headlights](web/songs/mayer.mp3) | John Mayer | 3:51 |
-| [Winter Tires](web/songs/drake.mp3) | Drake | 3:06 |
-| [The Ferryman's Receipt](web/songs/dylan.mp3) | Bob Dylan | 3:56 |
-| [Paper Weather](web/songs/wilco.mp3) | Wilco | 3:05 |
-| [Sunday Shoes on Monday](web/songs/stevie.mp3) | Stevie Wonder | 3:03 |
-| [Keys to the Valet](web/songs/toliver.mp3) | Don Toliver | 3:15 |
-| [Postman's Holiday](web/songs/beatles.mp3) | The Beatles | 2:36 |
-| [Polite](web/songs/polite.mp3) | Kendrick Lamar | 3:59 |
-| [Velvet Traffic](web/songs/prince.mp3) | Prince | 2:23 |
-| [Quiet Alarm](web/songs/radiohead.mp3) | Radiohead | 3:01 |
-| [Two Cups Out](web/songs/crows.mp3) | Counting Crows | 3:25 |
-| [Soft Launch](web/songs/clairo.mp3) | Clairo | 3:10 |
-| [Three Dots](web/songs/bieber.mp3) | Justin Bieber | 3:19 |
-| [Good Shoes for Church](web/songs/kanye.mp3) | Kanye West | 2:55 |
-| [Laundry on a Sunday](web/songs/mac.mp3) | Mac Miller | 3:01 |
-| [Somebody Call My Mother](web/songs/marvin.mp3) | Marvin Gaye | 3:32 |
-| [Your Cat Still Likes Me](web/songs/sugarray.mp3) | Sugar Ray | 3:03 |
-| [Hold the Elevator](web/songs/timberlake.mp3) | Justin Timberlake | 2:57 |
+
 <!-- /songs -->
 
 Nobody sings yet. An instrument plays the singer's part.

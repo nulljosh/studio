@@ -1,7 +1,9 @@
 """Plays a song on properly recorded instruments instead of the sounds GarageBand picks for a MIDI file, with the electrics through recorded amp speakers.
 python3 real.py mayer  -> build/wav/<song>-real.wav, then the room, the faders and the master"""
 import glob, importlib, json, math, os, random, re, statistics, subprocess, sys
-sys.path.insert(0, "songs"); import band as B; from human import human; from ride import ride
+try: import numpy
+except ImportError: os.execvp("uv", ["uv", "run", "-q", "--with", "numpy", "python", *sys.argv])  # start again with numpy, whoever called us
+sys.path.insert(0, "songs"); import band as B; from human import human; import kits, numpy as np; from ride import ride
 LIB, CAB = B.LIB, "/Library/Audio/Impulse Responses/Apple/05 Warped/06 Speakers/Amp Cabinet Speaker {}.SDIR"
 def find(*words):
     f = [x for x in glob.glob(LIB + "**/*.exs", recursive=True) if all(w.lower() in x.lower() for w in words)]; return sorted(f, key=len)[0] if f else None
@@ -58,7 +60,14 @@ def play(n):
         exs, cab, fx = voice(k, t); down = -12 if k == "ld" and 24 <= t["gm"] < 32 and statistics.median(x[2] for x in ns) > 65 else 0; used.append(k)
         j = {"length": L, "band": {k: [t["gm"], 0, 1]}, "samples": {k: exs} if exs else {}, "lift": {k: t["lift"]}, "wet": 0, "room": 0, "cc": [], "pb": [[i, round(s.sec_of(max(0, b)) + .25, 4), x] for i, b, x in s.pb if i == k],
              "notes": [[k, round(s.sec_of(b) + .25, 4), round(max(.05, s.sec_of(b + dd) - s.sec_of(b)), 4), p + down, v] for b, dd, p, v in ns]}
-        alone = k == "dr" or not exs  # anything without a recording of its own
+        if k == "dr" and t["gm"] != 25:  # a real kit, hit by hit; 25 is the 808, which should sound like a machine
+            hits = [[round(s.sec_of(b) + .25, 4), p, v] for b, dd, p, v in ns]; y, miss, seen = kits.play(os.path.basename(t["exs"])[:-4], hits, L, s.bpm); y *= min(1, .9 / np.abs(y).max())
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", "44100", "-ac", "2", "-i", "-", "-c:a", "pcm_f32le", f"{d}/{k}-dry.wav"], input=y.astype(np.float32).tobytes(), check=True)
+            for old in (f"{d}/{k}-dry.wav.key",): os.path.exists(old) and os.remove(old)
+            open(f"{d}/{k}.json", "w").write(json.dumps(j)); print(f"  {len(hits)} drum hits from {len(seen)} recordings" + (f", none for {miss}" if miss else "")); exs = t["exs"]
+        if k == "smp":  # a sample of one of our own songs
+            import chop; made = chop.stem(s, f"{d}/{k}-dry.wav", L); open(f"{d}/{k}.json", "w").write(json.dumps(j)); print(f"  {made[0]} cuts from our own record, {made[1]} different"); exs = "our own record"
+        alone = k == "dr" and t["gm"] == 25 or not exs  # anything without a recording of its own
         if alone: stem(s, k, f"{d}/{k}-dry.wav"); open(f"{d}/{k}.json", "w").write(json.dumps(j)); exs = "GarageBand's own"
         if k in ("ld", "so", "sx") and (24 <= t["gm"] < 32 or 64 <= t["gm"] < 68) and not alone:
             hn, pb = hands(s, k, ns, j["pb"]); j["pb"] = j["pb"] or pb; j["notes"] = [[k, round(s.sec_of(b) + .25, 4), round(max(.05, s.sec_of(b + dd) - s.sec_of(b)), 4), p + down, v] for b, dd, p, v in hn]

@@ -84,7 +84,7 @@ Now lean a bit closer, I'm right by your ear
 I ate every word and I never got full
 You pushed and you pushed and you taught me to pull
 I'm courteous, courteous, wiping my feet
-Courteous, taking the head of the seat
+Courteous, pulling you up a seat
 Courteous, asking you, are you all right?
 Courteous, courteous, turning the light""")
 s.sec("Verse 3, falling", RM, 2, drums={"K": "x..............." "................", "s": "..x...x...x...x."}, fill=BF, bass=("bs", "0:15:R"), lead=[rf(2, 66, 0, "ec"), ("sx", SX3, 0, 84, True)], hold=[("ch", 3, 53, 68, 62)], vel=.9, words="""And I am still sorry, and that is the joke

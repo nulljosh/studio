@@ -25,12 +25,12 @@ It says remain where you are now
 It says you're doing so well
 And the lift goes on without you
 Like a swallowed bell""")
-HOOK = "Oh, let me out slowly\nLeave a light on\nOh, let me down slowly\nI was never gone"
+HOOK = "Oh, let me out slowly\nLeave a light on\nOh, lower me slowly\nI was never gone"
 CH = dict(fill=FILL, bass=BV, lead=("ld", C), hold=[("pd", 4, 55, 76, 80)], pick=ARP + ARP2, words=HOOK, crash=True)
 s.sec("Chorus 1", CC, drums=A5, vel=.96, **CH)
 s.sec("Verse 2", VC, 2, drums={**A5, "X": "..........x.........", "S": "....x..............."}, bass=BW, pick=ARP3 + ARP2, lead=("ld", VX + " | " + VB), hold=[("pd", 3, 52, 71, 60)], vel=.88, words="""I put my face on this morning
 It was still warm from the drawer
-It told me how was your evening
+It asked me how was your evening
 I said I don't any more
 There's a green man in the doorway
 He is running, he is thin

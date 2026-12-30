@@ -39,7 +39,7 @@ s.sec("Chorus 2", CC, drums=D2, fill=FILL, bass=BB, strum=G2, comp=PN, hold=[("t
 s.sec("Bridge", BC, drums=D1, fill=FILL, bass="0:7:R 8:6:5 14:2:A", comp=PN, hold=[("or", 3, 55, 74, 66)], lead=("ld", BR), vel=.88, words="""And if the driver asks me
 I'll tell him, I don't mind
 I would ride it to the ocean
-And I'd ride it back to find""")
+But I'd come back, you'd find""")
 s.sec("Chorus 3", CC, 2, drums=D3, fill=FILL, bass=BB, strum=G2, comp=PN, hold=[("tb", 3, 48, 67, 80), ("or", 3, 57, 76, 68)], lead=[("tp", HB + " | " + HB.replace("G5:.5 F#5:.5 D5:1", "D6:.5 B5:.5 G5:1").replace("D5:.5 G5:.5 B5:1", "B5:.5 G5:.5 D5:1").replace("B4:.5 E5:1", "G5:.5 B5:1"), 0, 84, False), ("ld", C1 + " | " + C2)], vel=1.08, crash=True, words=HOOK + "\n" + HOOK)
 s.sec("Outro", "C | G | C | G | C | G | C | G", drums=D2, bass=BB, strum=G2, comp=PN, hold=[("tb", 3, 48, 67, 70), ("or", 3, 57, 74, 60)], lead=("ld", END), vel=1.0, words="(nearly shouting) Move over now")
 s.end("G6", ("pn", "or"), 5)

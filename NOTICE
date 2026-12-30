@@ -10,3 +10,7 @@ and do not endorse it.
 
 The instruments are Apple's, played through GarageBand and its sound library.
 None of Apple's sound files are in this repository.
+
+How real drummers drift and lean was measured from the Groove MIDI Dataset by
+Google Magenta (CC BY 4.0, magenta.tensorflow.org/datasets/groove). Only
+averages are kept, in studio/feel/drums.json. No performance is copied.
