@@ -1,1 +1,162 @@
-[]
+[
+ {
+  "id": "mayer",
+  "title": "Half a Mile of Headlights",
+  "like": "John Mayer",
+  "about": "Late-night drive, clean guitar.",
+  "seconds": 231,
+  "bpm": 82
+ },
+ {
+  "id": "drake",
+  "title": "Winter Tires",
+  "like": "Drake",
+  "about": "Slow, cold and a bit lonely.",
+  "seconds": 186,
+  "bpm": 74
+ },
+ {
+  "id": "dylan",
+  "title": "The Ferryman's Receipt",
+  "like": "Bob Dylan",
+  "about": "Waltz-time folk with a clarinet.",
+  "seconds": 236,
+  "bpm": 126
+ },
+ {
+  "id": "wilco",
+  "title": "Paper Weather",
+  "like": "Wilco",
+  "about": "Soft and sad, in a nice way.",
+  "seconds": 185,
+  "bpm": 108
+ },
+ {
+  "id": "stevie",
+  "title": "Sunday Shoes on Monday",
+  "like": "Stevie Wonder",
+  "about": "Clavinet, horns, sax solo.",
+  "seconds": 183,
+  "bpm": 98
+ },
+ {
+  "id": "toliver",
+  "title": "Keys to the Valet",
+  "like": "Don Toliver",
+  "about": "Hazy, late and smooth.",
+  "seconds": 195,
+  "bpm": 68
+ },
+ {
+  "id": "beatles",
+  "title": "Postman's Holiday",
+  "like": "The Beatles",
+  "about": "Bright, bouncy, slightly silly.",
+  "seconds": 156,
+  "bpm": 116
+ },
+ {
+  "id": "polite",
+  "title": "Polite",
+  "like": "Kendrick Lamar",
+  "about": "Hard drums, tense strings.",
+  "seconds": 239,
+  "bpm": 76
+ },
+ {
+  "id": "prince",
+  "title": "Velvet Traffic",
+  "like": "Prince",
+  "about": "Scratchy funk guitar and synths.",
+  "seconds": 143,
+  "bpm": 112
+ },
+ {
+  "id": "radiohead",
+  "title": "Quiet Alarm",
+  "like": "Radiohead",
+  "about": "Uneasy guitars that keep climbing.",
+  "seconds": 181,
+  "bpm": 132
+ },
+ {
+  "id": "crows",
+  "title": "Two Cups Out",
+  "like": "Counting Crows",
+  "about": "A bridge about two coffee cups.",
+  "seconds": 205,
+  "bpm": 88
+ },
+ {
+  "id": "clairo",
+  "title": "Soft Launch",
+  "like": "Clairo",
+  "about": "Quiet bedroom pop.",
+  "seconds": 190,
+  "bpm": 84
+ },
+ {
+  "id": "bieber",
+  "title": "Three Dots",
+  "like": "Justin Bieber",
+  "about": "Waiting on a text.",
+  "seconds": 199,
+  "bpm": 100
+ },
+ {
+  "id": "bowie",
+  "title": "Postcard from the Moon Hotel",
+  "like": "David Bowie",
+  "about": "A postcard from the moon.",
+  "seconds": 256,
+  "bpm": 78
+ },
+ {
+  "id": "fleetwood",
+  "title": "Separate Cars",
+  "like": "Fleetwood Mac",
+  "about": "Two exes, two cars, one road.",
+  "seconds": 186,
+  "bpm": 118
+ },
+ {
+  "id": "kanye",
+  "title": "Good Shoes for Church",
+  "like": "Kanye West",
+  "about": "Church chords, big drums.",
+  "seconds": 175,
+  "bpm": 88
+ },
+ {
+  "id": "mac",
+  "title": "Laundry on a Sunday",
+  "like": "Mac Miller",
+  "about": "Lazy Sunday, jazzy keys.",
+  "seconds": 181,
+  "bpm": 78
+ },
+ {
+  "id": "marvin",
+  "title": "Somebody Call My Mother",
+  "like": "Marvin Gaye",
+  "about": "Warm soul with a sax lead.",
+  "seconds": 212,
+  "bpm": 94
+ },
+ {
+  "id": "sugarray",
+  "title": "Your Cat Still Likes Me",
+  "like": "Sugar Ray",
+  "about": "Sunny, and about a cat.",
+  "seconds": 183,
+  "bpm": 104
+ },
+ {
+  "id": "timberlake",
+  "title": "Hold the Elevator",
+  "like": "Justin Timberlake",
+  "about": "Built for a dance floor.",
+  "seconds": 177,
+  "bpm": 107
+ }
+]
