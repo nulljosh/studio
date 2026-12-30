@@ -4,7 +4,7 @@
   "title": "Half a Mile of Headlights",
   "like": "John Mayer",
   "about": "Late-night drive, clean guitar.",
-  "seconds": 231,
+  "seconds": 232,
   "bpm": 82
  },
  {
@@ -12,7 +12,7 @@
   "title": "Winter Tires",
   "like": "Drake",
   "about": "Slow, cold and a bit lonely.",
-  "seconds": 186,
+  "seconds": 187,
   "bpm": 74
  },
  {
@@ -20,7 +20,7 @@
   "title": "The Ferryman's Receipt",
   "like": "Bob Dylan",
   "about": "Waltz-time folk with a clarinet.",
-  "seconds": 236,
+  "seconds": 237,
   "bpm": 126
  },
  {
@@ -28,7 +28,7 @@
   "title": "Paper Weather",
   "like": "Wilco",
   "about": "Soft and sad, in a nice way.",
-  "seconds": 185,
+  "seconds": 186,
   "bpm": 108
  },
  {
@@ -36,7 +36,7 @@
   "title": "Sunday Shoes on Monday",
   "like": "Stevie Wonder",
   "about": "Clavinet, horns, sax solo.",
-  "seconds": 183,
+  "seconds": 184,
   "bpm": 98
  },
  {
@@ -44,7 +44,7 @@
   "title": "Keys to the Valet",
   "like": "Don Toliver",
   "about": "Hazy, late and smooth.",
-  "seconds": 195,
+  "seconds": 196,
   "bpm": 68
  },
  {
@@ -52,7 +52,7 @@
   "title": "Postman's Holiday",
   "like": "The Beatles",
   "about": "Bright, bouncy, slightly silly.",
-  "seconds": 156,
+  "seconds": 157,
   "bpm": 116
  },
  {
@@ -68,7 +68,7 @@
   "title": "Velvet Traffic",
   "like": "Prince",
   "about": "Scratchy funk guitar and synths.",
-  "seconds": 143,
+  "seconds": 144,
   "bpm": 112
  },
  {
@@ -76,7 +76,7 @@
   "title": "Quiet Alarm",
   "like": "Radiohead",
   "about": "Uneasy guitars that keep climbing.",
-  "seconds": 181,
+  "seconds": 182,
   "bpm": 132
  },
  {
@@ -92,8 +92,16 @@
   "title": "Soft Launch",
   "like": "Clairo",
   "about": "Quiet bedroom pop.",
-  "seconds": 190,
+  "seconds": 191,
   "bpm": 84
+ },
+ {
+  "id": "armstrong",
+  "title": "Save Me the Corner Piece",
+  "like": "Louis Armstrong",
+  "about": "One pan, one corner piece.",
+  "seconds": 159,
+  "bpm": 108
  },
  {
   "id": "beachboys",
@@ -108,7 +116,7 @@
   "title": "Three Dots",
   "like": "Justin Bieber",
   "about": "Waiting on a text.",
-  "seconds": 199,
+  "seconds": 200,
   "bpm": 100
  },
  {
@@ -164,7 +172,7 @@
   "title": "Laundry on a Sunday",
   "like": "Mac Miller",
   "about": "Lazy Sunday, jazzy keys.",
-  "seconds": 181,
+  "seconds": 182,
   "bpm": 78
  },
  {
@@ -180,7 +188,7 @@
   "title": "Somebody Call My Mother",
   "like": "Marvin Gaye",
   "about": "Warm soul with a sax lead.",
-  "seconds": 212,
+  "seconds": 213,
   "bpm": 94
  },
  {
@@ -252,7 +260,7 @@
   "title": "Your Cat Still Likes Me",
   "like": "Sugar Ray",
   "about": "Sunny, and about a cat.",
-  "seconds": 183,
+  "seconds": 184,
   "bpm": 104
  },
  {
@@ -270,6 +278,14 @@
   "about": "A carnival after closing time.",
   "seconds": 214,
   "bpm": 74
+ },
+ {
+  "id": "velvet",
+  "title": "The Wrong Coat",
+  "like": "the Velvet Underground",
+  "about": "He took the wrong coat home.",
+  "seconds": 171,
+  "bpm": 112
  },
  {
   "id": "zeppelin",

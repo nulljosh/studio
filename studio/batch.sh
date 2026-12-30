@@ -1,4 +1,5 @@
 #!/bin/zsh
+setopt pipefail
 # ./batch.sh name... : builds each song in GarageBand, then plays it on the real instruments. "real:name" only does the second half
 for x in "$@"; do n=${x#real:}
   t=$(python3 -c "import sys; sys.path[:0]=['songs','.']; import importlib; print(importlib.import_module('$n').s.title)")

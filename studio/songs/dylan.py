@@ -69,3 +69,4 @@ s.sec("Verse 4", VC, 2, strum=AC2, bass=BW, drums=W2, fill=FILL, lead=[("vi", FG
 s.sec("Ending", HC, strum=AC, bass=BV, drums=W, lead=("vi", HM3), hold=hd, vel=.92)
 s.end("G", ("ac",), 6)
 s.tag = "singing, wry, nasal folk storyteller"; s.wet = .08; s.space = .6; s.ride = {"Verse 3": -1, "Verse 4": 1}
+s.air = 1

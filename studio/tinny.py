@@ -13,7 +13,10 @@ if __name__ == "__main__":
     if not os.path.exists(bank): json.dump([feel(f) for f in refs], open(bank, "w"))
     R = json.load(open(bank)); lim = {k: (min(r[k] for r in R), float(np.median([r[k] for r in R])), max(r[k] for r in R)) for k in R[0]}
     print(f"{len(R)} real bands: " + ", ".join(f"{k} {a:.1f} to {z:.1f}" for k, (a, m, z) in lim.items()))
+    fails = 0
     for f in sys.argv[1:]:
         v = feel(f); bad = [k for k, up in (("warmth", 0), ("low end", 0), ("hard peak", 1), ("centre Hz", 1)) if (v[k] > lim[k][2] if up else v[k] < lim[k][0])]
         dull = v["warmth"] > lim["warmth"][2] + 1
+        fails += bool(bad or dull)
         print(("TINNY " + "+".join(bad) if bad else "MUFFLED" if dull else "ok   "), os.path.basename(f)[:44], " ".join(f"{k} {x:.1f}" for k, x in v.items()), flush=True)
+    sys.exit(1 if fails else 0)

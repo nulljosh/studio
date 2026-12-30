@@ -44,3 +44,4 @@ And it isn't over yet""")
 s.sec("Outro", "C | Cmaj7 | Fmaj7 | C", pick=TRAV, vel=.7)
 s.end("C", ("ac",), 6)
 s.tag = "singing gently, dry, tired, folk"
+s.air = 5

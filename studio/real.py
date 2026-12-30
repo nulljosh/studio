@@ -84,8 +84,11 @@ def play(n):
         ff("-i", f"{d}/{k}-fx.wav", "-af", f"volume={g:.2f}dB,pan=stereo|c0={l:.3f}*c0|c1={r_:.3f}*c1", "-c:a", "pcm_f32le", f"{d}/{k}.wav"); print(f"  {k:4} {os.path.basename(exs or 'built-in sound')}{f', amp {cab}' if cab else ''}{', an octave down' if down else ''}", flush=True)
     print("  " + subprocess.run(["uv", "run", "-q", "--with", "numpy", "duck.py", d, *used], check=True, stdout=subprocess.PIPE, text=True).stdout.strip())
     out = f"build/wav/{n}-real.wav"; ff(*sum((["-i", f"{d}/{k}.wav"] for k in used), []), "-filter_complex", f"amix=inputs={len(used)}:normalize=0,volume=-3dB", "-c:a", "pcm_f32le", out); return s, out
+def air(s, wav):
+    """a mix that tinny.py calls muffled gets a little more top: s.air in dB"""
+    if getattr(s, "air", 0): ff("-i", wav, "-af", f"treble=g={s.air}:f=3500", "-c:a", "pcm_f32le", wav + ".air.wav"); os.replace(wav + ".air.wav", wav)
 if __name__ == "__main__":
     uv = lambda *a: subprocess.run(["uv", "run", "-q", "--with", "numpy", *a], check=True, stdout=subprocess.PIPE, text=True).stdout.strip().splitlines()[-1]
     for n in sys.argv[1:]:
         s, w = play(n); room = f"build/wav/{n}-real-room.wav"; mp3 = f"build/{s.title} (real instruments).mp3"
-        print("  " + uv("room.py", w, room, ".7")); sections(s); ride(s, room); print("  " + uv("master.py", room, mp3, s.title, "Songs for Joshua"))
+        print("  " + uv("room.py", w, room, ".7")); sections(s); ride(s, room); air(s, room); print("  " + uv("master.py", room, mp3, s.title, "Songs for Joshua"))

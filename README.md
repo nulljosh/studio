@@ -9,29 +9,30 @@ They are in [`web/songs`](web/songs): an MP3 and a MIDI file each. Open the MIDI
 <!-- songs -->
 | Song | In the style of | Length |
 |---|---|---|
-| [Half a Mile of Headlights](web/songs/mayer.mp3) | John Mayer | 3:51 |
-| [Winter Tires](web/songs/drake.mp3) | Drake | 3:06 |
-| [The Ferryman's Receipt](web/songs/dylan.mp3) | Bob Dylan | 3:56 |
-| [Paper Weather](web/songs/wilco.mp3) | Wilco | 3:05 |
-| [Sunday Shoes on Monday](web/songs/stevie.mp3) | Stevie Wonder | 3:03 |
-| [Keys to the Valet](web/songs/toliver.mp3) | Don Toliver | 3:15 |
-| [Postman's Holiday](web/songs/beatles.mp3) | The Beatles | 2:36 |
+| [Half a Mile of Headlights](web/songs/mayer.mp3) | John Mayer | 3:52 |
+| [Winter Tires](web/songs/drake.mp3) | Drake | 3:07 |
+| [The Ferryman's Receipt](web/songs/dylan.mp3) | Bob Dylan | 3:57 |
+| [Paper Weather](web/songs/wilco.mp3) | Wilco | 3:06 |
+| [Sunday Shoes on Monday](web/songs/stevie.mp3) | Stevie Wonder | 3:04 |
+| [Keys to the Valet](web/songs/toliver.mp3) | Don Toliver | 3:16 |
+| [Postman's Holiday](web/songs/beatles.mp3) | The Beatles | 2:37 |
 | [Polite](web/songs/polite.mp3) | Kendrick Lamar | 3:59 |
-| [Velvet Traffic](web/songs/prince.mp3) | Prince | 2:23 |
-| [Quiet Alarm](web/songs/radiohead.mp3) | Radiohead | 3:01 |
+| [Velvet Traffic](web/songs/prince.mp3) | Prince | 2:24 |
+| [Quiet Alarm](web/songs/radiohead.mp3) | Radiohead | 3:02 |
 | [Two Cups Out](web/songs/crows.mp3) | Counting Crows | 3:25 |
-| [Soft Launch](web/songs/clairo.mp3) | Clairo | 3:10 |
+| [Soft Launch](web/songs/clairo.mp3) | Clairo | 3:11 |
+| [Save Me the Corner Piece](web/songs/armstrong.mp3) | Louis Armstrong | 2:39 |
 | [Ninety Miles from the Beach](web/songs/beachboys.mp3) | the Beach Boys | 2:24 |
-| [Three Dots](web/songs/bieber.mp3) | Justin Bieber | 3:19 |
+| [Three Dots](web/songs/bieber.mp3) | Justin Bieber | 3:20 |
 | [Postcard from the Moon Hotel](web/songs/bowie.mp3) | David Bowie | 4:16 |
 | [Separate Cars](web/songs/fleetwood.mp3) | Fleetwood Mac | 3:06 |
 | [Keeper of the Light](web/songs/floyd.mp3) | Pink Floyd | 4:27 |
 | [Lightning Asked Me In](web/songs/hendrix.mp3) | Jimi Hendrix | 3:26 |
 | [Map of the Lake Road](web/songs/joni.mp3) | Joni Mitchell | 3:52 |
 | [Good Shoes for Church](web/songs/kanye.mp3) | Kanye West | 3:06 |
-| [Laundry on a Sunday](web/songs/mac.mp3) | Mac Miller | 3:01 |
+| [Laundry on a Sunday](web/songs/mac.mp3) | Mac Miller | 3:02 |
 | [Leave the Porch Light](web/songs/marley.mp3) | Bob Marley | 3:55 |
-| [Somebody Call My Mother](web/songs/marvin.mp3) | Marvin Gaye | 3:32 |
+| [Somebody Call My Mother](web/songs/marvin.mp3) | Marvin Gaye | 3:33 |
 | [Payphone at Two](web/songs/michael.mp3) | Michael Jackson | 2:45 |
 | [Blue Hour, Fourth Floor](web/songs/miles.mp3) | Miles Davis | 2:40 |
 | [My Father's Good Wrench](web/songs/neil.mp3) | Neil Young | 3:58 |
@@ -40,9 +41,10 @@ They are in [`web/songs`](web/songs): an MP3 and a MIDI file each. Open the MIDI
 | [Last Bus to Saskatoon](web/songs/simon.mp3) | Simon & Garfunkel | 3:18 |
 | [Leave the Bottle, Close the Blinds](web/songs/sinatra.mp3) | Frank Sinatra | 2:17 |
 | [Good for It](web/songs/stones.mp3) | the Rolling Stones | 2:37 |
-| [Your Cat Still Likes Me](web/songs/sugarray.mp3) | Sugar Ray | 3:03 |
+| [Your Cat Still Likes Me](web/songs/sugarray.mp3) | Sugar Ray | 3:04 |
 | [Hold the Elevator](web/songs/timberlake.mp3) | Justin Timberlake | 2:57 |
 | [Ferris Wheel, 4 A.M.](web/songs/travis.mp3) | Travis Scott | 3:34 |
+| [The Wrong Coat](web/songs/velvet.mp3) | the Velvet Underground | 2:51 |
 | [Weathervane](web/songs/zeppelin.mp3) | Led Zeppelin | 3:22 |
 <!-- /songs -->
 
