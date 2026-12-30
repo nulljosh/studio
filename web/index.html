@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mixtape. Songs they never wrote.</title>
+<meta name="description" content="Original songs, each in the style of a different artist. Press play and watch the real notes go by.">
+<meta property="og:title" content="Mixtape. Songs they never wrote.">
+<meta property="og:description" content="Original songs, each in the style of a different artist. Press play and watch the notes.">
+<meta property="og:url" content="https://mixtape.jaybulb.com/">
+<meta property="og:image" content="https://mixtape.jaybulb.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mixtape.jaybulb.com/">
+<link rel="icon" href="/icon.svg">
+<link rel="apple-touch-icon" href="/touch.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="preload" href="/songs/index.json" as="fetch" crossorigin>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.6v14.8c0 .9 1 1.4 1.700.9l11-7.400c.7-.4.7-1.400 0-1.800l-11-7.400C8 3.200 7 3.700 7 4.600z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="5.500" y="4" width="4.500" height="16" rx="1.500"/><rect x="14" y="4" width="4.500" height="16" rx="1.500"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M4 5.200v13.600c0 .8.900 1.300 1.600.8L15 13v6a1.500 1.500 0 0 0 3 0V5a1.500 1.500 0 0 0-3 0v6L5.600 4.400C4.900 3.900 4 4.400 4 5.200z"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M20 5.200v13.600c0 .8-.9 1.300-1.600.8L9 13v6a1.500 1.500 0 0 1-3 0V5a1.500 1.500 0 0 1 3 0v6l9.400-6.600c.7-.5 1.600 0 1.600.8z"/></symbol>
+</defs></svg>
+<nav aria-label="Site"><a class="brand" href="/"><img src="/icon.svg" alt="" width="30" height="30">Mixtape</a><a href="#songs">Songs</a><a class="code" href="https://github.com/nulljosh/mixtape">GitHub</a></nav>
+<main>
+<section class="hero">
+  <div class="say">
+    <h1>Songs they never wrote.</h1>
+    <p>All original, each in the style of a different artist. Press play and watch the real notes go by.</p>
+  </div>
+  <section class="deck" id="deck" aria-label="Player">
+    <header><h2 id="title">Loading the songs</h2><p id="like">&nbsp;</p></header>
+    <canvas id="roll" role="img" aria-label="The notes of the song, one row for each instrument"></canvas>
+    <p class="words" style="margin:0"><b id="line">&nbsp;</b><span id="next">&nbsp;</span></p>
+    <div class="bar">
+      <button id="back" aria-label="Previous song"><svg><use href="#i-back"/></svg></button>
+      <button id="play" aria-label="Play"><svg><use href="#i-play"/></svg></button>
+      <button id="skip" aria-label="Next song"><svg><use href="#i-next"/></svg></button>
+      <span class="where"><span id="part"></span> <span id="clock">0:00</span></span>
+    </div>
+    <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Place in the song">
+  </section>
+</section>
+
+<h2 id="songs">The tape</h2>
+<div class="sides">
+  <section class="side"><h3>Side A</h3><ol id="a"></ol></section>
+  <section class="side"><h3>Side B</h3><ol id="b"></ol></section>
+</div>
+
+<h2>How it's made</h2>
+<div class="how">
+  <div style="--c:var(--lead)"><h3>Written as code</h3><p>Each song is one short file: chords, tune, drums and words. Claude writes it. Joshua listens and says what's wrong.</p></div>
+  <div style="--c:var(--horns)"><h3>Played by recordings</h3><p>Real guitars, basses, horns and strings, recorded note by note. GarageBand plays the drums and keys.</p></div>
+  <div style="--c:var(--guitar)"><h3>Nobody sings yet</h3><p>An instrument plays the singer's part for now. The words light up, so you can sing it yourself.</p></div>
+</div>
+</main>
+<footer>
+  <canvas id="strings" role="img" aria-label="Six guitar strings. Run a finger across to play them."></canvas>
+  <div class="foot">
+    <div class="dir">
+      <div class="logo"><img src="/icon.svg" alt="" width="48" height="48"><span>Mixtape<small>Songs they never wrote.</small></span></div>
+      <div><h3>Listen</h3><a href="#deck">Player</a><a href="#songs">All songs</a></div>
+      <div><h3>Source</h3><a href="https://github.com/nulljosh/mixtape">Code</a><a href="https://github.com/nulljosh/mixtape/tree/main/studio/songs">The scores</a></div>
+      <div><h3>More</h3><a href="https://jaybulb.com">Jaybulb</a><a href="https://journal.jaybulb.com">Journal</a></div>
+    </div>
+    <p class="fine">Songs &copy; 2026 Joshua Trommel. The artists named had nothing to do with these songs and don't endorse them. No melody, words or recording of theirs is used.</p>
+  </div>
+</footer>
+<div class="mini" aria-label="Now playing"><a href="#deck" id="mini-title"></a><button id="mini-play" aria-label="Pause"><svg><use href="#i-pause"/></svg></button><button id="mini-skip" aria-label="Next song"><svg><use href="#i-next"/></svg></button></div>
+<audio id="audio" preload="none"></audio>
+<script src="/player.js" defer></script>
+<script src="/strings.js" defer></script>
+</body>
+</html>

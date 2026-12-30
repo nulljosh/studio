@@ -1,0 +1,128 @@
+// Plays a song and draws its real notes, one row for each instrument.
+(() => {
+  const $ = id => document.getElementById(id), audio = $("audio"), roll = $("roll"), pen = roll.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)"), style = getComputedStyle(document.documentElement);
+  const KINDS = ["lead", "voices", "guitar", "keys", "bells", "horns", "bass", "drums"];
+  const COLOUR = Object.fromEntries(KINDS.map(k => [k, style.getPropertyValue("--" + k).trim()]));
+  const SPAN = 7, HEAD = .3; // seconds on screen, and where "now" sits
+  let songs = [], at = 0, score = null, wanted = 0, frame = 0;
+
+  const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  const icon = (button, name) => button.querySelector("use").setAttribute("href", "#i-" + name);
+  // the last entry that has started, found by halving
+  const latest = (list, t) => { let lo = 0, hi = list.length; while (lo < hi) { const m = (lo + hi) >> 1; if (list[m][0] <= t) lo = m + 1; else hi = m; } return lo - 1; };
+
+  function prepare(data) {
+    for (const track of data.tracks) {
+      const flat = track.notes, notes = [];
+      let low = 127, high = 0, longest = 0;
+      for (let i = 0; i < flat.length; i += 3) {
+        notes.push([flat[i], flat[i + 1], flat[i + 2]]);
+        low = Math.min(low, flat[i + 2]); high = Math.max(high, flat[i + 2]); longest = Math.max(longest, flat[i + 1]);
+      }
+      Object.assign(track, { notes, low, high: Math.max(high, low + 6), longest });
+    }
+    data.tracks.sort((a, b) => KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind));
+    return data;
+  }
+
+  function draw() {
+    const ratio = Math.min(devicePixelRatio || 1, 2), w = roll.clientWidth, h = roll.clientHeight;
+    if (roll.width !== Math.round(w * ratio) || roll.height !== Math.round(h * ratio)) { roll.width = Math.round(w * ratio); roll.height = Math.round(h * ratio); }
+    pen.setTransform(ratio, 0, 0, ratio, 0, 0);
+    pen.clearRect(0, 0, w, h);
+    if (!score) return;
+    const now = audio.currentTime, from = still.matches ? Math.floor(now / SPAN) * SPAN : now - SPAN * HEAD, to = from + SPAN;
+    const gap = 3, row = (h - gap * (score.tracks.length - 1)) / score.tracks.length, x = t => (t / 100 - from) / SPAN * w;
+    score.tracks.forEach((track, i) => {
+      const top = i * (row + gap), colour = COLOUR[track.kind];
+      pen.globalAlpha = .13; pen.fillStyle = colour; pen.fillRect(0, top, w, row);
+      const thick = Math.max(2.5, Math.min(6, (row - 8) / (track.high - track.low + 1)));
+      for (let n = latest(track.notes, to * 100); n >= 0; n--) {
+        const [start, length, pitch] = track.notes[n];
+        if (start + track.longest < from * 100) break;
+        if (start + length < from * 100) continue;
+        const sounding = start <= now * 100 && now * 100 < start + Math.max(length, 12), left = x(start);
+        const y = top + 4 + (row - 8 - thick) * (1 - (pitch - track.low) / (track.high - track.low));
+        pen.globalAlpha = sounding ? 1 : start / 100 < now ? .38 : .78;
+        pen.fillStyle = sounding ? "#fff" : colour;
+        pen.beginPath(); pen.roundRect(left, y, Math.max(3, x(start + length) - left - 1), thick, thick / 2); pen.fill();
+      }
+    });
+    pen.globalAlpha = 1;
+    pen.fillStyle = "#fff"; pen.fillRect(x(now * 100) - 1, 0, 2, h);
+    pen.font = "600 12px " + style.getPropertyValue("--font"); pen.textBaseline = "middle";
+    score.tracks.forEach((track, i) => { // names sit on a dark tab, so notes never run through them
+      const top = i * (row + gap), wide = pen.measureText(track.name).width + 16, tall = Math.min(20, row - 2);
+      pen.globalAlpha = .82; pen.fillStyle = "#14161d"; pen.beginPath(); pen.roundRect(6, top + (row - tall) / 2, wide, tall, 6); pen.fill();
+      pen.globalAlpha = 1; pen.fillStyle = COLOUR[track.kind]; pen.fillText(track.name, 14, top + row / 2 + .5);
+    });
+  }
+
+  function tell() {
+    const now = audio.currentTime, song = songs[at], full = song.seconds, t = now * 100;
+    $("clock").textContent = `${clock(now)} / ${clock(full)}`;
+    if (document.activeElement !== $("seek") || !dragging) $("seek").value = now / full * 1000;
+    $("seek").style.setProperty("--at", `${now / full * 100}%`);
+    $("seek").setAttribute("aria-valuetext", `${clock(now)} of ${clock(full)}`);
+    if (!score) return;
+    const part = score.parts[Math.max(0, latest(score.parts, t))]; $("part").textContent = part[1];
+    const i = latest(score.words, t), on = i >= 0 && t < score.words[i][1], line = on ? score.words[i][2] : "", next = score.words[i + 1];
+    const soon = next && next[0] - t < 1200 ? next[2] : "";
+    if ($("line").textContent !== (line || "\u00a0")) $("line").textContent = line || "\u00a0";
+    if ($("next").textContent !== (soon || "\u00a0")) $("next").textContent = soon || "\u00a0";
+  }
+  const show = () => { draw(); tell(); };
+  function run() { show(); frame = audio.paused ? 0 : requestAnimationFrame(run); }
+
+  async function choose(i, start) {
+    at = (i + songs.length) % songs.length;
+    const song = songs[at], ticket = ++wanted;
+    score = null; audio.src = `/songs/${song.id}.mp3`; dragging = false;
+    $("title").textContent = song.title; $("like").textContent = `In the style of ${song.like}`; $("mini-title").textContent = song.title;
+    $("line").textContent = "\u00a0"; $("next").textContent = song.about || "\u00a0"; $("part").textContent = "";
+    document.querySelectorAll(".side button").forEach(b => b.setAttribute("aria-current", +b.dataset.i === at));
+    if (start) audio.play().catch(stopped);
+    if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: song.title, artist: `In the style of ${song.like}`, album: "Mixtape", artwork: [{ src: "/touch.png", sizes: "512x512", type: "image/png" }] });
+    const answer = await fetch(`/songs/${song.id}.json`);
+    if (!answer.ok) throw new Error(`no notes for ${song.id}`);
+    const data = prepare(await answer.json());
+    if (ticket === wanted) { score = data; show(); if (!start) $("next").textContent = song.about; }
+  }
+  function stopped(error) { if (error.name !== "AbortError") { $("line").textContent = "This song wouldn't play."; $("next").textContent = "Check your connection and press play again."; } }
+  const toggle = () => audio.paused ? audio.play().catch(stopped) : audio.pause();
+
+  let dragging = false;
+  $("seek").addEventListener("input", e => { dragging = true; audio.currentTime = e.target.value / 1000 * songs[at].seconds; show(); });
+  $("seek").addEventListener("change", () => { dragging = false; });
+  for (const id of ["play", "mini-play"]) $(id).onclick = toggle;
+  for (const id of ["skip", "mini-skip"]) $(id).onclick = () => choose(at + 1, true);
+  $("back").onclick = () => { if (audio.currentTime > 4) { audio.currentTime = 0; show(); } else choose(at - 1, !audio.paused); };
+  roll.onclick = toggle;
+  const deck = $("deck"); let away = false;
+  const mini = () => document.body.classList.toggle("playing-away", away && !audio.paused);
+  new IntersectionObserver(([e]) => { away = !e.isIntersecting; mini(); }).observe(deck);
+  audio.addEventListener("play", () => { for (const id of ["play", "mini-play"]) { icon($(id), "pause"); $(id).setAttribute("aria-label", "Pause"); } mark(); mini(); if (!frame) run(); });
+  audio.addEventListener("pause", () => { for (const id of ["play", "mini-play"]) { icon($(id), "play"); $(id).setAttribute("aria-label", "Play"); } mark(); mini(); });
+  audio.addEventListener("seeked", show);
+  audio.addEventListener("ended", () => choose(at + 1, true));
+  audio.addEventListener("error", () => { if (audio.currentSrc) stopped({ name: "load" }); });
+  const mark = () => document.querySelectorAll(".side button").forEach(b => icon(b, +b.dataset.i === at && !audio.paused ? "pause" : "play"));
+  addEventListener("resize", draw);
+  addEventListener("keydown", e => { if (e.code === "Space" && e.target === document.body) { e.preventDefault(); toggle(); } });
+  if ("mediaSession" in navigator) { navigator.mediaSession.setActionHandler("nexttrack", () => choose(at + 1, true)); navigator.mediaSession.setActionHandler("previoustrack", () => choose(at - 1, true)); }
+
+  fetch("/songs/index.json").then(r => r.json()).then(list => {
+    songs = list;
+    const half = Math.ceil(songs.length / 2);
+    songs.forEach((song, i) => {
+      const li = document.createElement("li"), b = document.createElement("button");
+      b.dataset.i = i; b.style.setProperty("--c", `var(--${KINDS[i % KINDS.length]})`);
+      b.innerHTML = `<i><svg aria-hidden="true"><use href="#i-play"/></svg></i><span><b></b><small></small></span><time></time>`;
+      b.querySelector("b").textContent = song.title; b.querySelector("small").textContent = `In the style of ${song.like}`; b.querySelector("time").textContent = clock(song.seconds);
+      b.onclick = () => i === at && (audio.currentTime || !audio.paused) ? toggle() : choose(i, true);
+      li.append(b); $(i < half ? "a" : "b").append(li);
+    });
+    return choose(0, false);
+  }).catch(() => { $("title").textContent = "The songs didn't load"; $("like").textContent = "Reload the page to try again."; });
+})();
