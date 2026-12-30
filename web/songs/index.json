@@ -120,6 +120,14 @@
   "bpm": 118
  },
  {
+  "id": "hendrix",
+  "title": "Lightning Asked Me In",
+  "like": "Jimi Hendrix",
+  "about": "Lightning pulls over and offers a ride.",
+  "seconds": 206,
+  "bpm": 112
+ },
+ {
   "id": "joni",
   "title": "Map of the Lake Road",
   "like": "Joni Mitchell",
@@ -131,7 +139,7 @@
   "id": "kanye",
   "title": "Good Shoes for Church",
   "like": "Kanye West",
-  "about": "Church chords, big drums.",
+  "about": "Chopped soul and church chords.",
   "seconds": 186,
   "bpm": 88
  },
@@ -142,6 +150,14 @@
   "about": "Lazy Sunday, jazzy keys.",
   "seconds": 181,
   "bpm": 78
+ },
+ {
+  "id": "marley",
+  "title": "Leave the Porch Light",
+  "like": "Bob Marley",
+  "about": "Slow reggae for a porch.",
+  "seconds": 235,
+  "bpm": 76
  },
  {
   "id": "marvin",
@@ -160,6 +176,38 @@
   "bpm": 126
  },
  {
+  "id": "neil",
+  "title": "My Father's Good Wrench",
+  "like": "Neil Young",
+  "about": "A wrench passed down.",
+  "seconds": 238,
+  "bpm": 84
+ },
+ {
+  "id": "nirvana",
+  "title": "Picture Day",
+  "like": "Nirvana",
+  "about": "Quiet, then very loud.",
+  "seconds": 182,
+  "bpm": 116
+ },
+ {
+  "id": "otis",
+  "title": "Save Me the Window Seat",
+  "like": "Otis Redding",
+  "about": "Horns, organ and a train seat.",
+  "seconds": 216,
+  "bpm": 88
+ },
+ {
+  "id": "simon",
+  "title": "Last Bus to Saskatoon",
+  "like": "Simon & Garfunkel",
+  "about": "Two voices and a bus across the prairies.",
+  "seconds": 198,
+  "bpm": 104
+ },
+ {
   "id": "sugarray",
   "title": "Your Cat Still Likes Me",
   "like": "Sugar Ray",
@@ -174,5 +222,13 @@
   "about": "Built for a dance floor.",
   "seconds": 177,
   "bpm": 107
+ },
+ {
+  "id": "travis",
+  "title": "Ferris Wheel, 4 A.M.",
+  "like": "Travis Scott",
+  "about": "A carnival after closing time.",
+  "seconds": 214,
+  "bpm": 74
  }
 ]

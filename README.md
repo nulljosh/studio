@@ -24,13 +24,20 @@ They are in [`web/songs`](web/songs): an MP3 and a MIDI file each. Open the MIDI
 | [Three Dots](web/songs/bieber.mp3) | Justin Bieber | 3:19 |
 | [Postcard from the Moon Hotel](web/songs/bowie.mp3) | David Bowie | 4:16 |
 | [Separate Cars](web/songs/fleetwood.mp3) | Fleetwood Mac | 3:06 |
+| [Lightning Asked Me In](web/songs/hendrix.mp3) | Jimi Hendrix | 3:26 |
 | [Map of the Lake Road](web/songs/joni.mp3) | Joni Mitchell | 3:52 |
 | [Good Shoes for Church](web/songs/kanye.mp3) | Kanye West | 3:06 |
 | [Laundry on a Sunday](web/songs/mac.mp3) | Mac Miller | 3:01 |
+| [Leave the Porch Light](web/songs/marley.mp3) | Bob Marley | 3:55 |
 | [Somebody Call My Mother](web/songs/marvin.mp3) | Marvin Gaye | 3:32 |
 | [Blue Hour, Fourth Floor](web/songs/miles.mp3) | Miles Davis | 2:40 |
+| [My Father's Good Wrench](web/songs/neil.mp3) | Neil Young | 3:58 |
+| [Picture Day](web/songs/nirvana.mp3) | Nirvana | 3:02 |
+| [Save Me the Window Seat](web/songs/otis.mp3) | Otis Redding | 3:36 |
+| [Last Bus to Saskatoon](web/songs/simon.mp3) | Simon & Garfunkel | 3:18 |
 | [Your Cat Still Likes Me](web/songs/sugarray.mp3) | Sugar Ray | 3:03 |
 | [Hold the Elevator](web/songs/timberlake.mp3) | Justin Timberlake | 2:57 |
+| [Ferris Wheel, 4 A.M.](web/songs/travis.mp3) | Travis Scott | 3:34 |
 <!-- /songs -->
 
 Nobody sings yet. An instrument plays the singer's part.
