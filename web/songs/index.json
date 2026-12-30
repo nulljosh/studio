@@ -104,6 +104,14 @@
   "bpm": 100
  },
  {
+  "id": "kanye",
+  "title": "Good Shoes for Church",
+  "like": "Kanye West",
+  "about": "Church chords, big drums.",
+  "seconds": 175,
+  "bpm": 88
+ },
+ {
   "id": "mac",
   "title": "Laundry on a Sunday",
   "like": "Mac Miller",
