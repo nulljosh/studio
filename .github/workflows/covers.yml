@@ -1,0 +1,22 @@
+# Takes the cover photographs on a GitHub Mac. Never on the shared iMac: this much graphics work makes its screen hang.
+name: Covers
+on:
+  workflow_dispatch:
+    inputs:
+      groups: { description: 'JSON list, one job each, such as ["mayer,drake","kanye"]', required: true }
+      sheet: { description: "Only a contact sheet to look at", type: boolean, default: true }
+permissions: { contents: read }
+jobs:
+  draw:
+    runs-on: macos-15
+    timeout-minutes: 50
+    strategy: { fail-fast: false, matrix: { group: "${{ fromJSON(inputs.groups) }}" } }
+    env: { GROUP: "${{ matrix.group }}", SHEET: "${{ inputs.sheet }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p shots out && swiftc -O tools/shoot.swift -o shots/shoot
+      - run: |
+          if [ "$SHEET" = true ]; then python3 tools/covers.py --sheet "$GROUP" out/sheet.jpg
+          else python3 tools/covers.py ${GROUP//,/ } && for i in ${GROUP//,/ }; do cp web/covers/$i.jpg web/covers/$i-s.jpg out/; done; fi
+      - uses: actions/upload-artifact@v4
+        with: { name: "covers-${{ strategy.job-index }}", path: out }
