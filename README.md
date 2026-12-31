@@ -38,6 +38,7 @@ They are in [`web/songs`](web/songs): an MP3 and a MIDI file each. Open the MIDI
 | [Green Toothbrush](web/songs/amy.mp3) | Amy Winehouse | 2:59 |
 | [Tuxedo Due on Monday](web/songs/andre.mp3) | André 3000 | 2:53 |
 | [One Shoe in the Dryer](web/songs/aphex.mp3) | Aphex Twin | 2:37 |
+| [Say Over When You're Done](web/songs/arcadefire.mp3) | Arcade Fire | 3:06 |
 | [Save Me the Corner Piece](web/songs/armstrong.mp3) | Louis Armstrong | 2:39 |
 | [The Knot You Tied for Me](web/songs/bacharach.mp3) | Burt Bacharach | 3:26 |
 | [Ninety Miles from the Beach](web/songs/beachboys.mp3) | the Beach Boys | 2:24 |
@@ -67,6 +68,7 @@ They are in [`web/songs`](web/songs): an MP3 and a MIDI file each. Open the MIDI
 | [Separate Cars](web/songs/fleetwood.mp3) | Fleetwood Mac | 3:06 |
 | [Keeper of the Light](web/songs/floyd.mp3) | Pink Floyd | 4:27 |
 | [Sand in the Tent](web/songs/frankocean.mp3) | Frank Ocean | 3:56 |
+| [Somebody Tell the Bees](web/songs/gabriel.mp3) | Peter Gabriel | 3:49 |
 | [Bathtub in the Canal](web/songs/gorillaz.mp3) | Gorillaz | 3:39 |
 | [Three Turns Right](web/songs/gza.mp3) | GZA | 3:36 |
 | [He Never Tasted the Pears](web/songs/harrison.mp3) | George Harrison | 3:28 |
@@ -92,6 +94,7 @@ They are in [`web/songs`](web/songs): an MP3 and a MIDI file each. Open the MIDI
 | [The Horse Came Home Alone](web/songs/morricone.mp3) | Ennio Morricone | 3:20 |
 | [Milk Crate on the Pole](web/songs/nas.mp3) | Nas | 3:40 |
 | [My Father's Good Wrench](web/songs/neil.mp3) | Neil Young | 3:58 |
+| [We're Not Home](web/songs/neworder.mp3) | New Order | 3:04 |
 | [Kite in the Beech Tree](web/songs/nickdrake.mp3) | Nick Drake | 4:10 |
 | [Feed It Slowly](web/songs/nin.mp3) | Nine Inch Nails | 2:54 |
 | [Picture Day](web/songs/nirvana.mp3) | Nirvana | 3:02 |

@@ -144,6 +144,15 @@
   "bpm": 148
  },
  {
+  "id": "arcadefire",
+  "title": "Say Over When You're Done",
+  "like": "Arcade Fire",
+  "about": "An old walkie-talkie gets a battery.",
+  "shelf": "Rock",
+  "seconds": 186,
+  "bpm": 124
+ },
+ {
   "id": "armstrong",
   "title": "Save Me the Corner Piece",
   "like": "Louis Armstrong",
@@ -405,6 +414,15 @@
   "bpm": 72
  },
  {
+  "id": "gabriel",
+  "title": "Somebody Tell the Bees",
+  "like": "Peter Gabriel",
+  "about": "Family news, told to the bees.",
+  "shelf": "Rock",
+  "seconds": 229,
+  "bpm": 92
+ },
+ {
   "id": "gorillaz",
   "title": "Bathtub in the Canal",
   "like": "Gorillaz",
@@ -628,6 +646,15 @@
   "shelf": "Folk",
   "seconds": 238,
   "bpm": 84
+ },
+ {
+  "id": "neworder",
+  "title": "We're Not Home",
+  "like": "New Order",
+  "about": "An answering machine that says we.",
+  "shelf": "Rock",
+  "seconds": 184,
+  "bpm": 124
  },
  {
   "id": "nickdrake",
