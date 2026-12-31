@@ -126,6 +126,15 @@
   "bpm": 116
  },
  {
+  "id": "aphex",
+  "title": "One Shoe in the Dryer",
+  "like": "Aphex Twin",
+  "about": "A dryer gets far too excited.",
+  "shelf": "Electronic",
+  "seconds": 157,
+  "bpm": 148
+ },
+ {
   "id": "armstrong",
   "title": "Save Me the Corner Piece",
   "like": "Louis Armstrong",
@@ -162,6 +171,15 @@
   "bpm": 100
  },
  {
+  "id": "bjork",
+  "title": "Something in the Kitchen Drawer",
+  "like": "Bj\u00f6rk",
+  "about": "A potato puts out a hand.",
+  "shelf": "Electronic",
+  "seconds": 214,
+  "bpm": 84
+ },
+ {
   "id": "bowie",
   "title": "Postcard from the Moon Hotel",
   "like": "David Bowie",
@@ -178,6 +196,24 @@
   "shelf": "Electronic",
   "seconds": 192,
   "bpm": 118
+ },
+ {
+  "id": "dilla",
+  "title": "Four Minutes Fast",
+  "like": "J Dilla",
+  "about": "The stove clock stays wrong.",
+  "shelf": "Hip-hop",
+  "seconds": 205,
+  "bpm": 88
+ },
+ {
+  "id": "doom",
+  "title": "Butter Knife, Any Purpose",
+  "like": "MF DOOM",
+  "about": "It does everything except butter.",
+  "shelf": "Hip-hop",
+  "seconds": 187,
+  "bpm": 92
  },
  {
   "id": "etta",
@@ -225,6 +261,15 @@
   "bpm": 87
  },
  {
+  "id": "gza",
+  "title": "Three Turns Right",
+  "like": "GZA",
+  "about": "A locksmith and his father's lock.",
+  "shelf": "Hip-hop",
+  "seconds": 216,
+  "bpm": 88
+ },
+ {
   "id": "hendrix",
   "title": "Lightning Asked Me In",
   "like": "Jimi Hendrix",
@@ -241,6 +286,15 @@
   "shelf": "Soul",
   "seconds": 179,
   "bpm": 112
+ },
+ {
+  "id": "jayz",
+  "title": "The Folding Table",
+  "like": "JAY-Z",
+  "about": "Socks first, then the whole building.",
+  "shelf": "Hip-hop",
+  "seconds": 211,
+  "bpm": 90
  },
  {
   "id": "joni",
@@ -342,6 +396,15 @@
   "bpm": 116
  },
  {
+  "id": "odb",
+  "title": "One Bad Wheel",
+  "like": "Ol' Dirty Bastard",
+  "about": "A shopping cart that only turns left.",
+  "shelf": "Hip-hop",
+  "seconds": 193,
+  "bpm": 96
+ },
+ {
   "id": "otis",
   "title": "Save Me the Window Seat",
   "like": "Otis Redding",
@@ -349,6 +412,15 @@
   "shelf": "Soul",
   "seconds": 216,
   "bpm": 88
+ },
+ {
+  "id": "outkast",
+  "title": "Box Fan in the Window",
+  "like": "Outkast",
+  "about": "A fan that talks back.",
+  "shelf": "Hip-hop",
+  "seconds": 177,
+  "bpm": 102
  },
  {
   "id": "simon",
@@ -403,6 +475,24 @@
   "shelf": "Hip-hop",
   "seconds": 214,
   "bpm": 74
+ },
+ {
+  "id": "tribe",
+  "title": "Long Orange Cord",
+  "like": "A Tribe Called Quest",
+  "about": "Power from Miss Pearl's window.",
+  "shelf": "Hip-hop",
+  "seconds": 202,
+  "bpm": 94
+ },
+ {
+  "id": "tupac",
+  "title": "Two Boys, One Bike",
+  "like": "2Pac",
+  "about": "One pedals, one rides up front.",
+  "shelf": "Hip-hop",
+  "seconds": 222,
+  "bpm": 90
  },
  {
   "id": "tyler",

@@ -6,7 +6,8 @@ struct Film: Identifiable { let id, title, like, length: String; let shape: CGFl
 @MainActor struct Films: View {
     @EnvironmentObject private var player: Player
     static let all = [Film(id: "umbrellas", title: "The Office of Lost Umbrellas", like: "Wes Anderson", length: "1:36", shape: 1200 / 876), Film(id: "lid", title: "With the Lid", like: "Quentin Tarantino", length: "1:57", shape: 1200 / 502),
-        Film(id: "clock", title: "Four Minutes Fast", like: "David Fincher", length: "1:36", shape: 1200 / 502), Film(id: "egg", title: "Soft Boiled", like: "Christopher Nolan", length: "1:42", shape: 1200 / 838)]
+        Film(id: "clock", title: "Four Minutes Fast", like: "David Fincher", length: "1:36", shape: 1200 / 502), Film(id: "egg", title: "Soft Boiled", like: "Christopher Nolan", length: "1:42", shape: 1200 / 838),
+        Film(id: "deep", title: "The Deep End", like: "James Cameron", length: "1:48", shape: 1200 / 502)]
     var body: some View {
         ScrollView {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 320), spacing: 24, alignment: .top)], spacing: 24) { ForEach(Self.all) { FilmCard(film: $0) } }.padding(16)

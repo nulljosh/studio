@@ -1,6 +1,15 @@
 <img src="docs/demo.gif" alt="A song playing: each instrument's notes scroll past in its own colour while the words light up">
 
-Original songs, each in the style of a different artist. Every song is one short Python file of chords, tune, drums and words. GarageBand and Apple's recorded instruments play it.
+Original songs, each in the style of a different artist. Every song is one short Python file of chords, tune, drums and words. Recorded instruments play it, and the organ and synths are code.
+
+## On iPhone, iPad and Mac
+
+The same songs as native apps, with the notes going by, the words lighting up, the short films and downloads for when there's no signal.
+
+<p>
+<img src="docs/mac.gif" width="68%" alt="The Mac app: covers on the left, the player with its notes on the right">
+<img src="docs/iphone.gif" width="30%" alt="The iPhone app playing a song, each instrument's notes scrolling past">
+</p>
 
 ## The songs
 
@@ -23,19 +32,25 @@ They are in [`web/songs`](web/songs): an MP3 and a MIDI file each. Open the MIDI
 | [Soft Launch](web/songs/clairo.mp3) | Clairo | 3:11 |
 | [Green Toothbrush](web/songs/amy.mp3) | Amy Winehouse | 2:59 |
 | [Tuxedo Due on Monday](web/songs/andre.mp3) | André 3000 | 2:53 |
+| [One Shoe in the Dryer](web/songs/aphex.mp3) | Aphex Twin | 2:37 |
 | [Save Me the Corner Piece](web/songs/armstrong.mp3) | Louis Armstrong | 2:39 |
 | [Ninety Miles from the Beach](web/songs/beachboys.mp3) | the Beach Boys | 2:24 |
 | [I Cut My Own Grass](web/songs/beyonce.mp3) | Beyoncé | 3:19 |
 | [Three Dots](web/songs/bieber.mp3) | Justin Bieber | 3:20 |
+| [Something in the Kitchen Drawer](web/songs/bjork.mp3) | Björk | 3:34 |
 | [Postcard from the Moon Hotel](web/songs/bowie.mp3) | David Bowie | 4:16 |
 | [Still Blinking Twelve](web/songs/daftpunk.mp3) | Daft Punk | 3:12 |
+| [Four Minutes Fast](web/songs/dilla.mp3) | J Dilla | 3:25 |
+| [Butter Knife, Any Purpose](web/songs/doom.mp3) | MF DOOM | 3:07 |
 | [Who's Going to Do My Zipper](web/songs/etta.mp3) | Etta James | 3:35 |
 | [Separate Cars](web/songs/fleetwood.mp3) | Fleetwood Mac | 3:06 |
 | [Keeper of the Light](web/songs/floyd.mp3) | Pink Floyd | 4:27 |
 | [Sand in the Tent](web/songs/frankocean.mp3) | Frank Ocean | 3:56 |
 | [Bathtub in the Canal](web/songs/gorillaz.mp3) | Gorillaz | 3:39 |
+| [Three Turns Right](web/songs/gza.mp3) | GZA | 3:36 |
 | [Lightning Asked Me In](web/songs/hendrix.mp3) | Jimi Hendrix | 3:26 |
 | [Who's Got the Broom](web/songs/jamesbrown.mp3) | James Brown | 2:59 |
+| [The Folding Table](web/songs/jayz.mp3) | JAY-Z | 3:31 |
 | [Map of the Lake Road](web/songs/joni.mp3) | Joni Mitchell | 3:52 |
 | [Good Shoes for Church](web/songs/kanye.mp3) | Kanye West | 3:06 |
 | [Overdue Since April](web/songs/lauryn.mp3) | Lauryn Hill | 3:38 |
@@ -47,13 +62,17 @@ They are in [`web/songs`](web/songs): an MP3 and a MIDI file each. Open the MIDI
 | [Blue Hour, Fourth Floor](web/songs/miles.mp3) | Miles Davis | 2:40 |
 | [My Father's Good Wrench](web/songs/neil.mp3) | Neil Young | 3:58 |
 | [Picture Day](web/songs/nirvana.mp3) | Nirvana | 3:02 |
+| [One Bad Wheel](web/songs/odb.mp3) | Ol' Dirty Bastard | 3:13 |
 | [Save Me the Window Seat](web/songs/otis.mp3) | Otis Redding | 3:36 |
+| [Box Fan in the Window](web/songs/outkast.mp3) | Outkast | 2:57 |
 | [Last Bus to Saskatoon](web/songs/simon.mp3) | Simon & Garfunkel | 3:18 |
 | [Leave the Bottle, Close the Blinds](web/songs/sinatra.mp3) | Frank Sinatra | 2:17 |
 | [Good for It](web/songs/stones.mp3) | the Rolling Stones | 2:37 |
 | [Your Cat Still Likes Me](web/songs/sugarray.mp3) | Sugar Ray | 3:04 |
 | [Hold the Elevator](web/songs/timberlake.mp3) | Justin Timberlake | 2:57 |
 | [Ferris Wheel, 4 A.M.](web/songs/travis.mp3) | Travis Scott | 3:34 |
+| [Long Orange Cord](web/songs/tribe.mp3) | A Tribe Called Quest | 3:22 |
+| [Two Boys, One Bike](web/songs/tupac.mp3) | 2Pac | 3:42 |
 | [Kevin's Birthday Cake](web/songs/tyler.mp3) | Tyler, The Creator | 3:29 |
 | [The Wrong Coat](web/songs/velvet.mp3) | the Velvet Underground | 2:51 |
 | [Weathervane](web/songs/zeppelin.mp3) | Led Zeppelin | 3:22 |
@@ -70,18 +89,18 @@ Nobody sings yet. An instrument plays the singer's part.
          lead=("ld", TUNE), words="There's a light on in your kitchen ...")
    ```
 
-2. `song.py` opens it in GarageBand, sets the faders, colours the tracks and saves the project.
-3. `real.py` plays each part on recorded instruments and mixes them. The backing dips under the tune, and the bass dips under the kick.
-4. `tinny.py` compares the mix with eight released recordings and says if it is tinny or muffled.
+2. `real.py` plays each part on recorded instruments and mixes them. The backing dips under the tune, and the bass dips under the kick.
+3. `tinny.py` compares the mix with eight released recordings and says if it is tinny or muffled.
 
 ## Make one yourself
 
-You need a Mac with GarageBand and its sound library, `ffmpeg` and `uv`. Let your terminal control the Mac in System Settings, under Accessibility.
+You need a Mac with GarageBand's sound library, `ffmpeg` and `uv`. GarageBand stays closed.
 
 ```sh
 cd studio
 python3 song.py --check mayer      # reads the score, no GarageBand
 ./batch.sh mayer                   # builds and mixes it
+./batch.sh band:mayer              # also makes a colour-coded GarageBand project
 python3 ../tools/publish.py        # puts it on the site
 ```
 
