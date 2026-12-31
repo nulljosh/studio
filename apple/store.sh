@@ -2,7 +2,7 @@
 # Signs the apps GitHub built (artifact "store" of the apps workflow) for App Store Connect: store.sh <folder with the two zips> [out folder]
 # GitHub builds them because the store wants the newest Xcode; the certificates never leave this Mac. It doesn't upload or submit.
 set -euo pipefail
-KEYS=${KEYS:-$HOME/.appstoreconnect}; IN=$(cd "$1" && pwd); OUT=$(mkdir -p "${2:-build/store}" && cd "${2:-build/store}" && pwd); ID=com.nulljosh.mixtape; HERE=$(cd "$(dirname "$0")" && pwd)
+KEYS=${KEYS:-$HOME/.appstoreconnect}; IN=$(cd "$1" && pwd); OUT=$(mkdir -p "${2:-build/store}" && cd "${2:-build/store}" && pwd); ID=com.nulljosh.studio; HERE=$(cd "$(dirname "$0")" && pwd)
 WORK=$(mktemp -d); KC="$WORK/sign.keychain-db"; KP=$(uuidgen); PASS="$KEYS/ios/dist.p12.pass"
 BEFORE=$(security list-keychains -d user | tr -d '" ')
 cleanup() { security list-keychains -d user -s $BEFORE; security delete-keychain "$KC" 2>/dev/null || true; rm -rf "${WORK:?}"; }
@@ -23,20 +23,20 @@ keys() {
   cp /bin/ls "$WORK/try"; codesign --force -s "$WHO" "$WORK/try" 2> /dev/null && echo "keychain ready after $n"
 }
 for n in 1 2 3 4 5 6 7 8 9 10; do keys && break; [ $n = 10 ] && { echo "codesign can't use the certificate"; exit 1; }; sleep 15; done
-check() { [ "$(defaults read "$1" CFBundleIdentifier)" = $ID ] || { echo "not Mixtape: $1"; exit 1; }; V=$(defaults read "$1" CFBundleShortVersionString)-$(defaults read "$1" CFBundleVersion); }
+check() { [ "$(defaults read "$1" CFBundleIdentifier)" = $ID ] || { echo "not Studio: $1"; exit 1; }; V=$(defaults read "$1" CFBundleShortVersionString)-$(defaults read "$1" CFBundleVersion); }
 
 echo "iPhone"
-mkdir "$WORK/Payload"; ditto -x -k "$IN/Mixtape-ios.zip" "$WORK/Payload"; APP="$WORK/Payload/Mixtape.app"; check "$APP/Info.plist"
-cp "$KEYS/mixtape/IOS.mobileprovision" "$APP/embedded.mobileprovision"; xattr -cr "$APP"; chmod -R a+rX "$APP"   # the store refuses files only we can read
-security cms -D -i "$KEYS/mixtape/IOS.mobileprovision" > "$WORK/p.plist"; plutil -extract Entitlements xml1 -o "$WORK/e.plist" "$WORK/p.plist"
+mkdir "$WORK/Payload"; ditto -x -k "$IN/Studio-ios.zip" "$WORK/Payload"; APP="$WORK/Payload/Studio.app"; check "$APP/Info.plist"
+cp "$KEYS/studio/IOS.mobileprovision" "$APP/embedded.mobileprovision"; xattr -cr "$APP"; chmod -R a+rX "$APP"   # the store refuses files only we can read
+security cms -D -i "$KEYS/studio/IOS.mobileprovision" > "$WORK/p.plist"; plutil -extract Entitlements xml1 -o "$WORK/e.plist" "$WORK/p.plist"
 codesign --force --timestamp --entitlements "$WORK/e.plist" -s "$WHO" "$APP"; codesign --verify --strict "$APP"
-(cd "$WORK" && rm -f "$OUT/Mixtape-$V.ipa" && zip -qry "$OUT/Mixtape-$V.ipa" Payload); echo "ready: $OUT/Mixtape-$V.ipa"
+(cd "$WORK" && rm -f "$OUT/Studio-$V.ipa" && zip -qry "$OUT/Studio-$V.ipa" Payload); echo "ready: $OUT/Studio-$V.ipa"
 
 echo "Mac"
-mkdir "$WORK/mac"; ditto -x -k "$IN/Mixtape-mac.zip" "$WORK/mac"; APP="$WORK/mac/Mixtape.app"; check "$APP/Contents/Info.plist"
-[ "$(lipo -archs "$APP/Contents/MacOS/Mixtape" | tr ' ' '\n' | sort | xargs)" = "arm64 x86_64" ] || { echo "not a universal build"; exit 1; }
-cp "$KEYS/mixtape/MAC.provisionprofile" "$APP/Contents/embedded.provisionprofile"; xattr -cr "$APP"; chmod -R a+rX "$APP"
-security cms -D -i "$KEYS/mixtape/MAC.provisionprofile" > "$WORK/p.plist"; cp "$HERE/Mac.entitlements" "$WORK/e.plist"; TEAM=$(plutil -extract TeamIdentifier.0 raw "$WORK/p.plist")
+mkdir "$WORK/mac"; ditto -x -k "$IN/Studio-mac.zip" "$WORK/mac"; APP="$WORK/mac/Studio.app"; check "$APP/Contents/Info.plist"
+[ "$(lipo -archs "$APP/Contents/MacOS/Studio" | tr ' ' '\n' | sort | xargs)" = "arm64 x86_64" ] || { echo "not a universal build"; exit 1; }
+cp "$KEYS/studio/MAC.provisionprofile" "$APP/Contents/embedded.provisionprofile"; xattr -cr "$APP"; chmod -R a+rX "$APP"
+security cms -D -i "$KEYS/studio/MAC.provisionprofile" > "$WORK/p.plist"; cp "$HERE/Mac.entitlements" "$WORK/e.plist"; TEAM=$(plutil -extract TeamIdentifier.0 raw "$WORK/p.plist")
 /usr/libexec/PlistBuddy -c "Add :com.apple.application-identifier string $TEAM.$ID" -c "Add :com.apple.developer.team-identifier string $TEAM" "$WORK/e.plist"
 codesign --force --options runtime --timestamp --entitlements "$WORK/e.plist" -s "$WHO" "$APP"; codesign --verify --strict "$APP"
-productbuild --component "$APP" /Applications --sign "$INST" --keychain "$KC" "$OUT/Mixtape-$V.pkg" > /dev/null; echo "ready: $OUT/Mixtape-$V.pkg"
+productbuild --component "$APP" /Applications --sign "$INST" --keychain "$KC" "$OUT/Studio-$V.pkg" > /dev/null; echo "ready: $OUT/Studio-$V.pkg"

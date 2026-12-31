@@ -1,7 +1,7 @@
 #!/bin/bash
 # Pictures of every screen, light and dark: shots.sh <build products> <out folder>. Runs on a GitHub Mac. The apps are muted (see Rehearsal).
 set -u
-P=$1; OUT=$2; APP=com.nulljosh.mixtape; mkdir -p "$OUT"
+P=$1; OUT=$2; APP=com.nulljosh.studio; mkdir -p "$OUT"
 phone() { # name of the device, folder
   D=$(xcrun simctl list devices available -j | WANT="$1" python3 -c "
 import json,os,re,sys
@@ -9,7 +9,7 @@ ds=[(k,d) for k,v in json.load(sys.stdin)['devices'].items() if 'iOS' in k for d
 print(sorted(ds,key=lambda x:([int(n) for n in x[0].split('iOS-')[1].split('-')],x[1]['name']))[-1][1]['udid'])")
   xcrun simctl boot "$D"; xcrun simctl bootstatus "$D" -b | tail -1
   xcrun simctl status_bar "$D" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
-  xcrun simctl install "$D" "$P/Debug-iphonesimulator/Mixtape.app"
+  xcrun simctl install "$D" "$P/Debug-iphonesimulator/Studio.app"
   for t in light dark; do
     xcrun simctl ui "$D" appearance $t
     shoot() { n=$1; shift; xcrun simctl launch --terminate-running-process "$D" $APP "$@" > /dev/null; sleep ${WAIT:-12}; xcrun simctl io "$D" screenshot "$OUT/$KIND-$n-$t.png" > /dev/null 2>&1 && echo "$KIND $n $t"; }
@@ -31,8 +31,8 @@ phone "iPad Pro 13" ipad
 for t in Light Dark; do
   for s in "songs -song crows -at 62" "films -song crows -at 62 -page Films" "small -song crows -at 62 -small 1"; do
     set -- $s; n=$1; shift
-    "$P/Debug/Mixtape.app/Contents/MacOS/Mixtape" -theme $t "$@" > /dev/null 2>&1 & pid=$!; sleep 12
-    osascript -e 'tell application "System Events" to set frontmost of process "Mixtape" to true' 2>/dev/null; sleep 1
+    "$P/Debug/Studio.app/Contents/MacOS/Studio" -theme $t "$@" > /dev/null 2>&1 & pid=$!; sleep 12
+    osascript -e 'tell application "System Events" to set frontmost of process "Studio" to true' 2>/dev/null; sleep 1
     id=$(PID=$pid swift -e 'import CoreGraphics; import Foundation
 let p = Int(ProcessInfo.processInfo.environment["PID"]!)!
 for w in CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as! [[String: Any]] where w["kCGWindowOwnerPID"] as? Int == p && w["kCGWindowLayer"] as? Int == 0 { print(w["kCGWindowNumber"]!); break }')

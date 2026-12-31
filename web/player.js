@@ -84,7 +84,7 @@
     $("line").textContent = "\u00a0"; $("next").textContent = song.about || "\u00a0"; $("part").textContent = "";
     document.querySelectorAll(".tape button").forEach(b => b.setAttribute("aria-current", +b.dataset.i === at));
     if (start) { audio.play().catch(stopped); history.replaceState(null, "", `?song=${song.id}`); } // so the address can be shared
-    if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: song.title, artist: `In the style of ${song.like}`, album: "Mixtape", artwork: [{ src: `/covers/${song.id}.jpg`, sizes: "800x800", type: "image/jpeg" }] });
+    if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: song.title, artist: `In the style of ${song.like}`, album: "Studio", artwork: [{ src: `/covers/${song.id}.jpg`, sizes: "800x800", type: "image/jpeg" }] });
     const answer = await fetch(`/songs/${song.id}.json`);
     if (!answer.ok) throw new Error(`no notes for ${song.id}`);
     const data = prepare(await answer.json());

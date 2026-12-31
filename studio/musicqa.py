@@ -3,7 +3,7 @@ tinny.py's verdict, loudness, peak, length, silent gaps, left against right, how
 import glob, importlib, os, re, subprocess, sys
 import numpy as np
 sys.path[:0] = ["songs", "."]; from repeat import share
-SITE = os.path.expanduser("~/Documents/Josh/Code/mixtape/web/audio"); bad = 0
+SITE = os.path.expanduser("~/Documents/Josh/Code/studio/web/audio"); bad = 0
 def run(*a): r = subprocess.run(a, capture_output=True, text=True); return r.stdout + r.stderr
 names = sys.argv[1:] or sorted(f[6:-3] for f in glob.glob("songs/*.py"))
 for n in names:

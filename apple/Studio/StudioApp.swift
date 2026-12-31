@@ -1,10 +1,10 @@
-// Mixtape for iPhone, iPad and Mac. Narrow windows get tabs and a small player; wide ones get the player beside the covers.
+// Studio for iPhone, iPad and Mac. Narrow windows get tabs and a small player; wide ones get the player beside the covers.
 import SwiftUI
 #if os(macOS)
 import AppKit
 #endif
 
-@main struct MixtapeApp: App {
+@main struct StudioApp: App {
     @StateObject private var library: Library
     @StateObject private var player: Player
     init() { let l = Library(), p = Player(library: l); _library = StateObject(wrappedValue: l); _player = StateObject(wrappedValue: p) }

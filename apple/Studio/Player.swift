@@ -101,7 +101,7 @@ import SwiftUI
     private var art: MPMediaItemArtwork?
     private func tell() {
         guard let song else { return }
-        var i: [String: Any] = [MPMediaItemPropertyTitle: song.title, MPMediaItemPropertyArtist: song.credit, MPMediaItemPropertyAlbumTitle: "Mixtape", MPMediaItemPropertyPlaybackDuration: song.seconds, MPNowPlayingInfoPropertyElapsedPlaybackTime: now, MPNowPlayingInfoPropertyPlaybackRate: playing ? 1.0 : 0.0]
+        var i: [String: Any] = [MPMediaItemPropertyTitle: song.title, MPMediaItemPropertyArtist: song.credit, MPMediaItemPropertyAlbumTitle: "Studio", MPMediaItemPropertyPlaybackDuration: song.seconds, MPNowPlayingInfoPropertyElapsedPlaybackTime: now, MPNowPlayingInfoPropertyPlaybackRate: playing ? 1.0 : 0.0]
         i[MPMediaItemPropertyArtwork] = art
         MPNowPlayingInfoCenter.default().nowPlayingInfo = i
         #if os(macOS)

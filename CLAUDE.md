@@ -1,4 +1,4 @@
-# Mixtape
+# Studio
 
 Original songs written as code, each in the style of one artist, and the site that plays them.
 

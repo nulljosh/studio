@@ -9,7 +9,7 @@ extension Image { init(picture: Picture) { self.init(uiImage: picture) } }
 #endif
 
 @MainActor final class Library: ObservableObject {
-    static let site = URL(string: "https://mixtape.jaybulb.com/")!
+    static let site = URL(string: "https://studio.jaybulb.com/")!
     @Published private(set) var songs: [Song] = []
     @Published private(set) var kept: Set<String> = []       // songs that play with no signal
     @Published private(set) var fetching: Set<String> = []
@@ -18,7 +18,7 @@ extension Image { init(picture: Picture) { self.init(uiImage: picture) } }
 
     private let folder: URL, web: URLSession
     init() {
-        folder = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Mixtape", isDirectory: true)
+        folder = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Studio", isDirectory: true)
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let setup = URLSessionConfiguration.default; setup.urlCache = URLCache(memoryCapacity: 32 << 20, diskCapacity: 256 << 20); setup.timeoutIntervalForRequest = 20
         web = URLSession(configuration: setup)

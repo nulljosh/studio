@@ -1,4 +1,4 @@
-/* Mixtape. One hot orange field, one dark player, and a colour for each kind of instrument, as in GarageBand. */
+/* Studio. One hot orange field, one dark player, and a colour for each kind of instrument, as in GarageBand. */
 :root{color-scheme:light dark;--bg:#fff;--ink:#15171c;--soft:#5b616e;--card:#f3f4f6;--line:#e3e5e9;--press:#d23a16;--on-press:#fff;
 --deck:#14161d;--deck-2:#1e212b;--deck-line:#323746;--deck-ink:#f5f6f8;--deck-soft:#a8afbf;
 --ring:#1a66e8;--mini:#14161d;

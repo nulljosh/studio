@@ -31,7 +31,7 @@ import SwiftUI
         }
         .searchable(text: $look, prompt: "Artist, title or mood")
         .refreshable { await library.refresh() }
-        .navigationTitle("Mixtape")
+        .navigationTitle("Studio")
     }
     private func chip(_ name: String, _ value: String) -> some View {
         let on = shelf == value

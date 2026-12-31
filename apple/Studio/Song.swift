@@ -6,7 +6,7 @@ struct Song: Codable, Identifiable, Hashable {
     let about, shelf: String?
     let seconds: Double
     var credit: String { "In the style of \(like)" }
-    var page: URL { URL(string: "https://mixtape.jaybulb.com/?song=\(id)")! }
+    var page: URL { URL(string: "https://studio.jaybulb.com/?song=\(id)")! }
     func matches(_ words: String) -> Bool {
         words.split(separator: " ").allSatisfy { w in [title, like, about ?? "", shelf ?? ""].contains { $0.localizedStandardContains(w) } }
     }

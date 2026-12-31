@@ -26,7 +26,7 @@ for f in sorted(os.listdir("songs")):
     if not mp3: continue
     if not os.path.exists(f"{HERE}/web/covers/{n}-s.jpg"): print("no cover yet, left out:", n); continue
     tmp = f"{OUT}/{n}.mp3"
-    if os.path.abspath(mp3) != tmp: subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mp3, "-map", "0:a", "-c", "copy", "-map_metadata", "-1", "-metadata", f"title={s.title}", "-metadata", "artist=Mixtape", "-metadata", "album=Mixtape", tmp], check=True)
+    if os.path.abspath(mp3) != tmp: subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mp3, "-map", "0:a", "-c", "copy", "-map_metadata", "-1", "-metadata", f"title={s.title}", "-metadata", "artist=Studio", "-metadata", "album=Studio", tmp], check=True)
     sec = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", tmp], capture_output=True, text=True).stdout); at = lambda b: round((s.sec_of(b) + LATE) * 100)
     tracks = []
     for k, t in s.tracks.items():
