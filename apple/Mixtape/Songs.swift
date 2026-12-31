@@ -1,7 +1,7 @@
 // The wall of covers, with search and shelves.
 import SwiftUI
 
-struct Songs: View {
+@MainActor struct Songs: View {
     @EnvironmentObject private var library: Library
     @EnvironmentObject private var player: Player
     @AppStorage("shelf") private var shelf = ""
@@ -37,7 +37,7 @@ struct Songs: View {
         let on = shelf == value
         return Button { withAnimation(.easeOut(duration: 0.2)) { shelf = value } } label: {
             Text(name).font(.subheadline.weight(.semibold)).padding(.horizontal, 16).frame(minHeight: chipHeight)
-                .foregroundStyle(on ? AnyShapeStyle(Color("OnAccent")) : AnyShapeStyle(.primary)).background(on ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(.primary.opacity(0.08)), in: Capsule())
+                .foregroundStyle(on ? AnyShapeStyle(Color("OnAccent")) : AnyShapeStyle(Color.primary)).background(on ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(Color.primary.opacity(0.08)), in: Capsule())
         }.buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : [])
     }
     #if os(macOS)
@@ -47,7 +47,7 @@ struct Songs: View {
     #endif
 }
 
-private struct Tile: View {
+@MainActor private struct Tile: View {
     @EnvironmentObject private var library: Library
     @EnvironmentObject private var player: Player
     let song: Song, list: [Song]

@@ -2,10 +2,11 @@
 import AVKit
 import SwiftUI
 
-struct Cover: View {
+@MainActor struct Cover: View {
     @EnvironmentObject private var library: Library
-    let id: String; var small = true, radius: CGFloat = 12
+    private let id: String, small: Bool, radius: CGFloat
     @State private var picture: Picture?
+    init(id: String, small: Bool = true, radius: CGFloat = 12) { self.id = id; self.small = small; self.radius = radius }   // other files draw covers, so the initializer has to be theirs to call
     var body: some View {
         Color.primary.opacity(0.08).aspectRatio(1, contentMode: .fit)
             .overlay { if let picture { Image(picture: picture).resizable().scaledToFill().transition(.opacity) } }
@@ -15,10 +16,11 @@ struct Cover: View {
     }
 }
 
-struct Deck: View {
+@MainActor struct Deck: View {
     @EnvironmentObject private var player: Player
     @EnvironmentObject private var library: Library
-    var close: (() -> Void)?
+    private let close: (() -> Void)?
+    init(close: (() -> Void)? = nil) { self.close = close }
     var body: some View {
         VStack(spacing: 0) {
             if let close {
@@ -50,7 +52,7 @@ struct Deck: View {
     }
 }
 
-private struct Words: View {
+@MainActor private struct Words: View {
     @EnvironmentObject private var player: Player
     let about: String
     var body: some View {
@@ -64,7 +66,7 @@ private struct Words: View {
     }
 }
 
-private struct Controls: View {
+@MainActor private struct Controls: View {
     @EnvironmentObject private var player: Player
     @EnvironmentObject private var library: Library
     let song: Song
@@ -109,7 +111,7 @@ private struct Controls: View {
     }
 }
 
-struct KeepButton: View {
+@MainActor struct KeepButton: View {
     @EnvironmentObject private var library: Library
     let song: Song
     var body: some View {
@@ -120,7 +122,7 @@ struct KeepButton: View {
 }
 
 #if os(iOS)
-private struct AirPlay: UIViewRepresentable {
+@MainActor private struct AirPlay: UIViewRepresentable {
     func makeUIView(context: Context) -> AVRoutePickerView { let v = AVRoutePickerView(); v.tintColor = UIColor(Color.deckSoft); v.activeTintColor = UIColor(Kind.lead.colour); v.prioritizesVideoDevices = false; return v }
     func updateUIView(_ v: AVRoutePickerView, context: Context) {}
 }

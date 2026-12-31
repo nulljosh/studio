@@ -31,8 +31,8 @@ targets:
     templates: [App]
     platform: iOS
     info:
-      path: build/Info-iOS.plist
-      properties: { UIBackgroundModes: [audio], UILaunchScreen: {} }
+      path: Info-iOS.plist
+      properties: { UIBackgroundModes: [audio], UILaunchScreen: {}, CFBundleShortVersionString: "$(MARKETING_VERSION)", CFBundleVersion: "$(CURRENT_PROJECT_VERSION)" }
     settings:
       base:
         TARGETED_DEVICE_FAMILY: "1,2"

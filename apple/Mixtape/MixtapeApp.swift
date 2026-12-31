@@ -1,5 +1,8 @@
 // Mixtape for iPhone, iPad and Mac. Narrow windows get tabs and a small player; wide ones get the player beside the covers.
 import SwiftUI
+#if os(macOS)
+import AppKit
+#endif
 
 @main struct MixtapeApp: App {
     @StateObject private var library: Library
@@ -32,7 +35,7 @@ import SwiftUI
 
 enum Page: String, CaseIterable { case songs = "Songs", films = "Films" }
 
-struct Root: View {
+@MainActor struct Root: View {
     @EnvironmentObject private var player: Player
     @State private var page = Rehearsal.page
     @State private var open = Rehearsal.open
@@ -70,7 +73,7 @@ struct Root: View {
     }
 }
 
-struct Mini: View {
+@MainActor struct Mini: View {
     @EnvironmentObject private var player: Player
     let open: () -> Void
     var body: some View {
@@ -94,19 +97,19 @@ struct Mini: View {
 }
 
 /// Puts the app in a set place for pictures: -song crows -at 62 -page Films -open 1. Never makes a sound.
-@MainActor enum Rehearsal {
+enum Rehearsal {
     private static let d = UserDefaults.standard, on = CommandLine.arguments.contains("-song")
     static var page: Page { CommandLine.arguments.contains("-page") ? Page(rawValue: d.string(forKey: "page") ?? "") ?? .songs : .songs }
     static var open: Bool { CommandLine.arguments.contains("-open") && d.bool(forKey: "open") }
     #if os(macOS)
     /// -theme Dark and -small 1, so pictures don't depend on how that Mac is set up
-    static func window() {
+    @MainActor static func window() {
         guard on else { return }
         if let t = d.string(forKey: "theme") { NSApp.appearance = NSAppearance(named: t == "Dark" ? .darkAqua : .aqua) }
         if CommandLine.arguments.contains("-small") { DispatchQueue.main.asyncAfter(deadline: .now() + 1) { NSApp.windows.first?.setContentSize(NSSize(width: 520, height: 720)) } }
     }
     #endif
-    static func run(_ player: Player, _ library: Library) {
+    @MainActor static func run(_ player: Player, _ library: Library) {
         guard on, let s = library.songs.first(where: { $0.id == d.string(forKey: "song") }) else { return }
         player.quiet = true; if player.song?.id != s.id || !player.playing { player.play(s) }
         Task { try? await Task.sleep(for: .seconds(2)); player.seek(d.double(forKey: "at")); print("REHEARSAL", s.id) }
