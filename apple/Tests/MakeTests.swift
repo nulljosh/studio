@@ -49,7 +49,7 @@ final class MakeTests: XCTestCase {
         let drums = Set(p.lanes.indices.filter { p.lanes[$0].kind == .drums }), bass = Set(p.lanes.indices.filter { p.lanes[$0].kind == .bass }), piano = Set(p.lanes.indices.filter { p.lanes[$0].name == "Piano" })
         XCTAssertEqual(read("Make the chorus bigger"), [.size("chorus", 1)]); XCTAssertEqual(read("drums like Kanye"), [.drums("kanye")]); XCTAssertEqual(read("sadder"), [.mood(minor: true)])
         XCTAssertEqual(read("turn the bass up and the drums down"), [.loud(bass, 1.3), .loud(drums, 0.72)]); XCTAssertEqual(read("tempo 120"), [.tempo(120)])
-        XCTAssertEqual(read("remove the drums in the bridge"), [.drop(drums, "bridge")]); XCTAssertEqual(read("change the piano to an organ"), [.voice(piano, .organ)]); XCTAssertEqual(read("different bass"), [.take(bass)]); XCTAssertEqual(read("purple elephant"), [])
+        XCTAssertEqual(read("remove the drums in the bridge"), [.drop(drums, "bridge")]); XCTAssertEqual(read("change the piano to an organ"), [.voice(piano, .organ)]); XCTAssertEqual(read("different bass"), [.take(bass)]); XCTAssertEqual(read("purple elephant"), []); XCTAssertEqual(read("add strings"), [.add(.strings)]); XCTAssertEqual(read("add a sax and some drums"), [.add(.reed), .add(.drums)])
     }
     func testWishesComeTrue() throws {
         let p = Project(try study("crows"), song: song); var q = p; _ = q.grant(.mood(minor: true)); XCTAssertTrue(q.minor)

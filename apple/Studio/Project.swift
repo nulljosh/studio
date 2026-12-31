@@ -15,6 +15,19 @@ enum Voice: String, Codable, CaseIterable, Identifiable {
     case piano = "Piano", keys = "Electric piano", organ = "Organ", acoustic = "Acoustic guitar", electric = "Electric guitar", crunch = "Loud guitar", bass = "Bass guitar", synthBass = "Synth bass"
     case strings = "Strings", choir = "Choir", brass = "Brass", reed = "Sax", flute = "Flute", lead = "Synth lead", pad = "Soft synth", bells = "Vibraphone", drums = "Drums"
     var id: String { rawValue }
+    /// the colour a new track of this sound gets
+    var kind: Kind {
+        switch self {
+        case .piano, .keys, .organ: return .keys
+        case .acoustic, .electric, .crunch: return .guitar
+        case .bass, .synthBass: return .bass
+        case .strings, .choir, .pad: return .voices
+        case .brass, .reed, .flute: return .horns
+        case .lead: return .lead
+        case .bells: return .bells
+        case .drums: return .drums
+        }
+    }
     init(gm: Int, kind: Kind) {
         switch (kind, gm) {
         case (.drums, _): self = .drums

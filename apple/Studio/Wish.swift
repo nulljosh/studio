@@ -4,7 +4,7 @@ import Foundation
 enum Wish: Equatable {
     case tempo(Double), key(Int), mood(minor: Bool)
     case loud(Set<Int>, Double), mute(Set<Int>, Bool), solo(Set<Int>), voice(Set<Int>, Voice), take(Set<Int>)
-    case size(String?, Double), drop(Set<Int>, String), drums(String), song(String)
+    case size(String?, Double), drop(Set<Int>, String), drums(String), song(String), add(Voice)
 }
 
 enum Ask {
@@ -23,13 +23,14 @@ enum Ask {
     static func read(_ text: String, _ p: Project, artist: (String) -> String?) -> [Wish] {
         text.lowercased().replacingOccurrences(of: ", and ", with: ",").replacingOccurrences(of: " and then ", with: ",").replacingOccurrences(of: " then ", with: ",").components(separatedBy: CharacterSet(charactersIn: ",.;\n")).flatMap { s -> [Wish] in
             // "drums louder and bass quieter" is two wishes, "drums and bass louder" is one
-            let bits = s.components(separatedBy: " and "), each = bits.map { one($0, p, artist) }; return bits.count > 1 && each.allSatisfy { !$0.isEmpty } ? each.flatMap { $0 } : one(s, p, artist)
+            let adding = s.trimmingCharacters(in: .whitespaces).hasPrefix("add "), bits = s.components(separatedBy: " and ").map { adding && !$0.contains("add ") ? "add " + $0 : $0 }, each = bits.map { one($0, p, artist) }; return bits.count > 1 && each.allSatisfy { !$0.isEmpty } ? each.flatMap { $0 } : one(s, p, artist)
         }
     }
     private static func one(_ t: String, _ p: Project, _ artist: (String) -> String?) -> [Wish] {
         func has(_ w: String...) -> Bool { w.contains(where: t.contains) }
         let who = lanes(t, p), part = parts.first(where: t.contains).map { $0 == "hook" ? "chorus" : $0 }, much = has("much", "way ", "a lot") ? 2.0 : has("a bit", "a little", "slightly") ? 0.5 : 1
         if let r = t.range(of: " like ") ?? t.range(of: "in the style of "), let a = artist(String(t[r.upperBound...])) { return [has("drum", "beat") ? .drums(a) : .song(a)] }
+        if has("add "), !has("more ", "notes") { if has("drum", "beat") { return [.add(.drums)] }; if let v = sounds.first(where: { t.contains($0.0) })?.1 { return [.add(v)] } }
         if let n = t.split(whereSeparator: { !$0.isNumber }).compactMap({ Double($0) }).first(where: { (40...220).contains($0) }), has("bpm", "tempo", "beats") { return [.tempo(n)] }
         if has("faster", "speed up", "quicker", "upbeat") { return [.tempo((p.bpm * (1 + 0.08 * much)).rounded())] }; if has("slower", "slow ", "slow down") { return [.tempo((p.bpm * (1 - 0.08 * much)).rounded())] }
         if has("sad", "darker", "minor", "moody") { return [.mood(minor: true)] }; if has("happ", "brighter", "major", "cheer") { return [.mood(minor: false)] }
@@ -82,7 +83,7 @@ extension Project {
                 }
             }
             return "\(part.map { "The \($0) is" } ?? "It's") \(x > 0 ? "bigger" : "gentler") now"
-        case .take, .drums, .song: return ""
+        case .take, .drums, .song, .add: return ""
         }
     }
 }

@@ -16,6 +16,7 @@ extension Band {
             case .take(let s): for i in s.sorted() { await again(i, library: library) }; said.append(s.count == 1 ? "New take on \(p.lanes[s.first!].name.lowercased())" : "\(s.count) new takes")
             case .drums(let id): if await drums(like: id, library: library) { said.append("Drums like \(library.songs.first { $0.id == id }?.like ?? "")") } else { said.append("Couldn't use those drums here") }
             case .song(let id): guard let s = library.songs.first(where: { $0.id == id }) else { continue }; _ = await write(like: s, drums: nil, library: library); return "A new song like \(s.like)"
+            case .add(let v): said.append(await add(v, library: library) ? "Added \(v.rawValue.lowercased())" : "Added an empty \(v.rawValue.lowercased()) track")
             default: quick.append(w)
             }
         }
@@ -31,7 +32,7 @@ extension Band {
     private static func plainer(_ text: String, _ p: Project) async -> String? {
         #if canImport(FoundationModels)
         if #available(iOS 26, macOS 26, *), case .available = SystemLanguageModel.default.availability {
-            let session = LanguageModelSession(instructions: "You control a music app. Rewrite the request as one to four short commands separated by commas, using only these: faster, slower, sadder, happier, higher key, lower key, X louder, X quieter, remove X, only X, new take of X, change X to Y, make the PART bigger, make the PART quieter. X is one of: \(p.lanes.map(\.name).joined(separator: ", ")). Y is one of: \(Voice.allCases.map { $0.rawValue.lowercased() }.joined(separator: ", ")). PART is intro, verse, chorus, bridge or outro. Answer with the commands and nothing else.")
+            let session = LanguageModelSession(instructions: "You control a music app. Rewrite the request as one to four short commands separated by commas, using only these: faster, slower, sadder, happier, higher key, lower key, add Y, X louder, X quieter, remove X, only X, new take of X, change X to Y, make the PART bigger, make the PART quieter. X is one of: \(p.lanes.map(\.name).joined(separator: ", ")). Y is one of: \(Voice.allCases.map { $0.rawValue.lowercased() }.joined(separator: ", ")). PART is intro, verse, chorus, bridge or outro. Answer with the commands and nothing else.")
             return try? await session.respond(to: text).content
         }
         #endif

@@ -117,4 +117,43 @@ import SwiftUI
         let seed = UInt64.random(in: 1...999_999), l = await Task.detached { () -> Lane in var w = Writer(main: s, seed: seed); return w.lane(track, of: s, in: p) }.value
         change { if $0.lanes.indices.contains(i) { $0.lanes[i].notes = l.notes } }
     }
+
+    // ---- tracks
+    /// a new track. With a part written for it when somebody in the library plays that sound, empty when nobody does
+    func add(_ v: Voice, library: Library, empty: Bool = false) async -> Bool {
+        guard let p = project, p.lanes.count < Core.lanes else { return false }; busy = true; defer { busy = false }
+        var made: Lane?
+        if !empty {
+            let mine = Set(p.lanes.compactMap(\.from)), shelf = library.songs.first { mine.contains($0.id) }?.shelf
+            var near: (Study, Int)?   // nobody plays it? then a part from the same family, on the sound you asked for
+            func part(_ x: Study, _ k: Int) async -> Lane { let seed = UInt64.random(in: 1...999_999); return await Task.detached { () -> Lane in var w = Writer(main: x, seed: seed); return w.lane(k, of: x, in: p) }.value }
+            for s in library.songs.shuffled().sorted(by: { ($0.shelf == shelf ? 0 : 1) < ($1.shelf == shelf ? 0 : 1) }).prefix(14) {
+                guard let x = try? await library.study(s.id), x.meter == p.meter else { continue }
+                if near == nil, let k = x.tracks.firstIndex(where: { $0.kind != .lead && ($0.kind == v.kind || (v.kind == .lead && $0.kind == .horns)) && $0.notes.count > 40 }) { near = (x, k) }
+                guard let k = x.tracks.firstIndex(where: { $0.kind != .lead && Voice(gm: $0.gm, kind: $0.kind) == v && $0.notes.count > 40 }) else { continue }
+                made = await part(x, k); if made?.notes.isEmpty == false { break }
+            }
+            if made == nil || made!.notes.isEmpty, let near { made = await part(near.0, near.1); made?.voice = v; made?.kind = v.kind }
+        }
+        let has = made?.notes.isEmpty == false; var l = has ? made! : Lane(name: v.rawValue, kind: v.kind, voice: v, notes: []); l.name = Self.fresh(v.rawValue, p); l.volume = max(0.35, l.volume)
+        change { p in p.lanes.insert(l, at: p.lanes.last?.kind == .drums ? p.lanes.count - 1 : p.lanes.count) }; return has
+    }
+    private static func fresh(_ n: String, _ p: Project) -> String { var name = n, i = 2; while p.lanes.contains(where: { $0.name == name }) { name = "\(n) \(i)"; i += 1 }; return name }
+    func copy(_ i: Int) { change { p in guard p.lanes.indices.contains(i), p.lanes.count < Core.lanes else { return }; var l = p.lanes[i]; l.id = UUID(); l.name = Self.fresh(l.name, p); p.lanes.insert(l, at: i + 1) } }
+    func remove(_ i: Int) { change { p in if p.lanes.indices.contains(i) { p.lanes.remove(at: i) } } }
+    func rename(_ id: UUID, _ name: String) {
+        let n = name.trimmingCharacters(in: .whitespacesAndNewlines); guard !n.isEmpty else { return }
+        if project?.id == id { change(notes: false) { $0.title = n } } else if let i = projects.firstIndex(where: { $0.id == id }) { projects[i].title = n; try? JSONEncoder().encode(projects[i]).write(to: place(projects[i]), options: .atomic) }
+    }
+}
+
+struct Rename: ViewModifier {
+    @EnvironmentObject private var band: Band
+    @Binding var project: Project?
+    @State private var words = ""
+    func body(content: Content) -> some View {
+        content.alert("Rename song", isPresented: Binding(get: { project != nil }, set: { if !$0 { project = nil } })) {
+            TextField("Name", text: $words); Button("Cancel", role: .cancel) {}; Button("Rename") { if let p = project { band.rename(p.id, words) } }
+        }.onChange(of: project?.id) { _ in words = project?.title ?? "" }
+    }
 }

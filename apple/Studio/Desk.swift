@@ -9,6 +9,7 @@ import SwiftUI
     @State private var bar = 32.0
     @State private var file: Sent?
     @State private var follow = -1
+    @State private var naming: Project?
     private struct Sent: Identifiable { let url: URL; var id: URL { url } }
     private let row = 72.0, ruler = 32.0
     var body: some View {
@@ -27,11 +28,13 @@ import SwiftUI
         #endif
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
+                Button { naming = band.project } label: { Label("Rename", systemImage: "pencil") }
                 Button { band.undo() } label: { Label("Undo", systemImage: "arrow.uturn.backward") }.disabled(!band.canUndo).keyboardShortcut("z")
                 if let file { ShareLink(item: file.url) { Label("Share the song", systemImage: "square.and.arrow.up") } }
                 else { Button { Task { if let u = await band.export() { file = Sent(url: u) } } } label: { if band.busy { ProgressView().controlSize(.small) } else { Label("Make a sound file", systemImage: "waveform.badge.plus") } }.disabled(band.busy) }
             }
         }
+        .modifier(Rename(project: $naming))
         .onChange(of: band.project?.changed) { _ in file = nil }
         .sheet(isPresented: Binding(get: { editing != nil && band.project?.lanes.indices.contains(editing ?? -1) == true }, set: { if !$0 { editing = nil } })) { if let editing { Notes(lane: editing).fontDesign(.rounded).tint(Color("AccentColor")) } }
         .alert("Something went wrong", isPresented: Binding(get: { band.trouble != nil }, set: { if !$0 { band.trouble = nil } })) { Button("OK") {} } message: { Text(band.trouble ?? "") }
@@ -44,7 +47,10 @@ import SwiftUI
             HStack(alignment: .top, spacing: 0) {
                 VStack(spacing: 0) {
                     Color.clear.frame(height: ruler)
-                    ForEach(Array(p.lanes.enumerated()), id: \.element.id) { i, l in Head(i: i, lane: l, wide: side > 200) { editing = i }.frame(width: side, height: row).background(l.kind.colour.opacity(0.13)).padding(.bottom, 2) }
+                    ForEach(Array(p.lanes.enumerated()), id: \.element.id) { i, l in Head(i: i, lane: l, wide: side > 200) { editing = i }.frame(width: side, height: row).background(l.kind.colour.opacity(0.13)).padding(.bottom, 2).contextMenu { Button("Copy track") { band.copy(i) }; Button("Delete track", role: .destructive) { band.remove(i) } } }
+                    Menu {
+                        ForEach(Voice.allCases) { v in Button(v.rawValue) { Task { _ = await band.add(v, library: library) } } }
+                    } label: { Label("Add track", systemImage: "plus").font(.footnote.weight(.semibold)) }.menuStyle(.borderlessButton).fixedSize().foregroundStyle(.white).padding(.horizontal, 12).frame(width: side, height: 48, alignment: .leading).disabled(band.busy)
                 }.frame(width: side)
                 ScrollViewReader { scroll in
                     ScrollView(.horizontal, showsIndicators: false) {

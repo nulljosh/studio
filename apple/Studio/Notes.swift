@@ -124,6 +124,7 @@ import SwiftUI
             HStack(spacing: 12) {
                 if l.kind != .drums { Menu { Picker("Instrument", selection: Binding(get: { l.voice }, set: { v in band.change { $0.lanes[lane].voice = v } })) { ForEach(Voice.allCases.filter { $0 != .drums }) { Text($0.rawValue).tag($0) } } } label: { Label(l.voice.rawValue, systemImage: "pianokeys").lineLimit(1) }.fixedSize() }
                 Menu { Picker("Grid", selection: $snap) { Text("Beat").tag(1.0); Text("Half beat").tag(0.5); Text("Quarter beat").tag(0.25); Text("Triplet").tag(1.0 / 3) } } label: { Label(snap == 1 ? "Beat" : snap == 0.5 ? "Half" : snap == 0.25 ? "Quarter" : "Triplet", systemImage: "square.grid.3x3") }.fixedSize()
+                Menu { Button("Copy track") { band.copy(lane); dismiss() }; Button("Clear notes") { chosen = nil; band.change { $0.lanes[lane].notes = [] } }; Button("Delete track", role: .destructive) { dismiss(); band.remove(lane) } } label: { Label("Track", systemImage: "ellipsis.circle") }.fixedSize()
                 Spacer(minLength: 0)
                 if l.from != nil { Button { chosen = nil; Task { await band.again(lane, library: library) } } label: { Label("New take", systemImage: "dice") }.buttonStyle(.borderedProminent).foregroundStyle(Color("OnAccent")).disabled(band.busy) }
             }

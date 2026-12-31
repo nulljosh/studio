@@ -117,7 +117,7 @@ enum Rehearsal {
     @MainActor static func make(_ band: Band, _ library: Library) async {
         guard CommandLine.arguments.contains("-make"), let s = library.songs.first(where: { $0.id == d.string(forKey: "make") }) else { return }
         band.quiet = true; for p in band.projects { band.delete(p) }; band.opening = true
-        if await band.write(like: s, drums: nil, library: library, seed: 11) { band.seek(d.double(forKey: "beat")); try? await Task.sleep(for: .seconds(1.5)); band.play(); print("REHEARSAL made", band.project?.title ?? "") } else { print("REHEARSAL failed", band.trouble ?? "") }
+        if await band.write(like: s, drums: nil, library: library, seed: 11) { band.seek(d.double(forKey: "beat")); try? await Task.sleep(for: .seconds(1.5)); band.play(); print("REHEARSAL made", band.project?.title ?? ""); if CommandLine.arguments.contains("-export"), let u = await band.export() { print("REHEARSAL file", u.path) } } else { print("REHEARSAL failed", band.trouble ?? "") }
     }
     #if os(macOS)
     /// -theme Dark and -small 1, so pictures don't depend on how that Mac is set up

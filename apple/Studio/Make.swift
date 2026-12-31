@@ -5,6 +5,7 @@ import SwiftUI
     @EnvironmentObject private var band: Band
     @EnvironmentObject private var player: Player
     @Binding var path: [UUID]
+    @State private var naming: Project?
     @State private var picking = CommandLine.arguments.contains("-pick")
     var body: some View {
         Group {
@@ -24,12 +25,12 @@ import SwiftUI
                                 VStack(alignment: .leading, spacing: 0) { Text(p.title).font(.headline).lineLimit(1); Text(p.about).font(.subheadline).foregroundStyle(.secondary).lineLimit(2) }
                                 Spacer(minLength: 0); Text(clock(p.seconds)).font(.subheadline.monospacedDigit()).foregroundStyle(.secondary)
                             }.padding(.vertical, 4).contentShape(Rectangle())
-                        }.buttonStyle(.plain).contextMenu { Button("Delete", role: .destructive) { band.delete(p) } }
+                        }.buttonStyle(.plain).contextMenu { Button("Rename") { naming = p }; Button("Delete", role: .destructive) { band.delete(p) } }
                     }.onDelete { for p in $0.map({ band.projects[$0] }) { band.delete(p) } }
                 }.listStyle(.plain)
             }
         }
-        .navigationTitle("Make")
+        .navigationTitle("Make").modifier(Rename(project: $naming))
         .toolbar { ToolbarItem(placement: .primaryAction) { Button { picking = true } label: { Label("New song", systemImage: "plus") } } }
         .sheet(isPresented: $picking) { Pick { path = [$0] }.fontDesign(.rounded).tint(Color("AccentColor")) }
     }
