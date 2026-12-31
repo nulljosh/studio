@@ -144,6 +144,15 @@
   "bpm": 108
  },
  {
+  "id": "bacharach",
+  "title": "The Knot You Tied for Me",
+  "like": "Burt Bacharach",
+  "about": "A blue tie, still knotted.",
+  "shelf": "Pop",
+  "seconds": 206,
+  "bpm": 108
+ },
+ {
   "id": "beachboys",
   "title": "Ninety Miles from the Beach",
   "like": "the Beach Boys",
@@ -151,6 +160,15 @@
   "shelf": "Rock",
   "seconds": 144,
   "bpm": 126
+ },
+ {
+  "id": "beck",
+  "title": "Waterbed, Five Dollars",
+  "like": "Beck",
+  "about": "A leaky waterbed from a yard sale.",
+  "shelf": "Rock",
+  "seconds": 202,
+  "bpm": 94
  },
  {
   "id": "beyonce",
@@ -198,6 +216,24 @@
   "bpm": 78
  },
  {
+  "id": "caroleking",
+  "title": "The Chair That Doesn't Match",
+  "like": "Carole King",
+  "about": "One yellow chair, kept for you.",
+  "shelf": "Pop",
+  "seconds": 243,
+  "bpm": 90
+ },
+ {
+  "id": "chuckberry",
+  "title": "One Good Hubcap",
+  "like": "Chuck Berry",
+  "about": "An old Ford with one shiny hubcap.",
+  "shelf": "Rock",
+  "seconds": 209,
+  "bpm": 166
+ },
+ {
   "id": "cohen",
   "title": "The Salt Was the Bishop",
   "like": "Leonard Cohen",
@@ -234,6 +270,15 @@
   "bpm": 84
  },
  {
+  "id": "dolly",
+  "title": "Mama's Egg Money",
+  "like": "Dolly Parton",
+  "about": "Mama's savings in a flour tin.",
+  "shelf": "Folk",
+  "seconds": 190,
+  "bpm": 126
+ },
+ {
   "id": "doom",
   "title": "Butter Knife, Any Purpose",
   "like": "MF DOOM",
@@ -252,6 +297,15 @@
   "bpm": 86
  },
  {
+  "id": "elvis",
+  "title": "Corsage in the Icebox",
+  "like": "Elvis Presley",
+  "about": "A corsage kept next to the milk.",
+  "shelf": "Rock",
+  "seconds": 219,
+  "bpm": 76
+ },
+ {
   "id": "eminem",
   "title": "Nine Volt Battery",
   "like": "Eminem",
@@ -268,6 +322,15 @@
   "shelf": "Soul",
   "seconds": 215,
   "bpm": 84
+ },
+ {
+  "id": "fiona",
+  "title": "You Wrote Miscellaneous",
+  "like": "Fiona Apple",
+  "about": "One word on a cardboard box.",
+  "shelf": "Pop",
+  "seconds": 211,
+  "bpm": 104
  },
  {
   "id": "fleetwood",
@@ -315,6 +378,15 @@
   "bpm": 88
  },
  {
+  "id": "harrison",
+  "title": "He Never Tasted the Pears",
+  "like": "George Harrison",
+  "about": "An old man plants a pear tree.",
+  "shelf": "Rock",
+  "seconds": 208,
+  "bpm": 106
+ },
+ {
   "id": "hendrix",
   "title": "Lightning Asked Me In",
   "like": "Jimi Hendrix",
@@ -339,6 +411,15 @@
   "about": "Socks first, then the whole building.",
   "shelf": "Hip-hop",
   "seconds": 211,
+  "bpm": 90
+ },
+ {
+  "id": "jeffbuckley",
+  "title": "One Blue Button",
+  "like": "Jeff Buckley",
+  "about": "A button she left behind.",
+  "shelf": "Folk",
+  "seconds": 210,
   "bpm": 90
  },
  {
@@ -378,6 +459,15 @@
   "bpm": 126
  },
  {
+  "id": "lennon",
+  "title": "I Baked a Loaf of Bread",
+  "like": "John Lennon",
+  "about": "A first loaf, hard as brick.",
+  "shelf": "Rock",
+  "seconds": 249,
+  "bpm": 88
+ },
+ {
   "id": "mac",
   "title": "Laundry on a Sunday",
   "like": "Mac Miller",
@@ -405,6 +495,33 @@
   "bpm": 94
  },
  {
+  "id": "mbv",
+  "title": "You Drew on the Window",
+  "like": "my bloody valentine",
+  "about": "A face in the kitchen steam.",
+  "shelf": "Rock",
+  "seconds": 197,
+  "bpm": 112
+ },
+ {
+  "id": "mccartney",
+  "title": "A Saucer for a Lid",
+  "like": "Paul McCartney",
+  "about": "The teapot lost its lid.",
+  "shelf": "Rock",
+  "seconds": 213,
+  "bpm": 104
+ },
+ {
+  "id": "metallica",
+  "title": "Blade Down Till Morning",
+  "like": "Metallica",
+  "about": "A snow plough works all night.",
+  "shelf": "Rock",
+  "seconds": 263,
+  "bpm": 98
+ },
+ {
   "id": "michael",
   "title": "Payphone at Two",
   "like": "Michael Jackson",
@@ -421,6 +538,15 @@
   "shelf": "Jazz and film",
   "seconds": 160,
   "bpm": 126
+ },
+ {
+  "id": "morricone",
+  "title": "The Horse Came Home Alone",
+  "like": "Ennio Morricone",
+  "about": "A horse with an empty saddle.",
+  "shelf": "Jazz and film",
+  "seconds": 200,
+  "bpm": 116
  },
  {
   "id": "nas",
@@ -448,6 +574,15 @@
   "shelf": "Folk",
   "seconds": 250,
   "bpm": 84
+ },
+ {
+  "id": "nin",
+  "title": "Feed It Slowly",
+  "like": "Nine Inch Nails",
+  "about": "A shredder eats a whole marriage.",
+  "shelf": "Rock",
+  "seconds": 174,
+  "bpm": 104
  },
  {
   "id": "nirvana",
@@ -495,6 +630,42 @@
   "bpm": 112
  },
  {
+  "id": "queen",
+  "title": "Paper Crown on Boxing Day",
+  "like": "Queen",
+  "about": "A cracker crown he won't take off.",
+  "shelf": "Rock",
+  "seconds": 258,
+  "bpm": 72
+ },
+ {
+  "id": "randynewman",
+  "title": "My Statue Faces the Car Wash",
+  "like": "Randy Newman",
+  "about": "A mayor explains his statue.",
+  "shelf": "Folk",
+  "seconds": 231,
+  "bpm": 96
+ },
+ {
+  "id": "ratm",
+  "title": "Bring Your Own Bucket",
+  "like": "Rage Against the Machine",
+  "about": "Forty tenants return the landlord's bucket.",
+  "shelf": "Rock",
+  "seconds": 248,
+  "bpm": 92
+ },
+ {
+  "id": "sabbath",
+  "title": "Nobody Moves the Anvil",
+  "like": "Black Sabbath",
+  "about": "An anvil outlives the house.",
+  "shelf": "Rock",
+  "seconds": 236,
+  "bpm": 76
+ },
+ {
   "id": "simon",
   "title": "Last Bus to Saskatoon",
   "like": "Simon & Garfunkel",
@@ -513,6 +684,24 @@
   "bpm": 126
  },
  {
+  "id": "sonicyouth",
+  "title": "Put the Cone Back",
+  "like": "Sonic Youth",
+  "about": "A stolen traffic cone goes home.",
+  "shelf": "Rock",
+  "seconds": 200,
+  "bpm": 138
+ },
+ {
+  "id": "soundgarden",
+  "title": "Dish Full of Rain",
+  "like": "Soundgarden",
+  "about": "A satellite dish becomes a birdbath.",
+  "shelf": "Rock",
+  "seconds": 204,
+  "bpm": 114
+ },
+ {
   "id": "stones",
   "title": "Good for It",
   "like": "the Rolling Stones",
@@ -520,6 +709,15 @@
   "shelf": "Rock",
   "seconds": 157,
   "bpm": 122
+ },
+ {
+  "id": "sufjan",
+  "title": "The Canoe in the Garage",
+  "like": "Sufjan Stevens",
+  "about": "Dad's canoe finally meets the lake.",
+  "shelf": "Folk",
+  "seconds": 238,
+  "bpm": 138
  },
  {
   "id": "sugarray",
@@ -583,6 +781,15 @@
   "shelf": "Rock",
   "seconds": 171,
   "bpm": 112
+ },
+ {
+  "id": "willie",
+  "title": "The Dog Won't Take a Side",
+  "like": "Willie Nelson",
+  "about": "The dog shares himself between two houses.",
+  "shelf": "Folk",
+  "seconds": 256,
+  "bpm": 82
  },
  {
   "id": "zeppelin",
