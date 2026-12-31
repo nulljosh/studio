@@ -16,7 +16,7 @@ void A(float d, float i) { if (d < h.x) h = vec2(d, i); }
 #define NL ${o.lights.length}
 const vec4 LP[NL] = vec4[](${o.lights.map(l => `vec4(${l.slice(0, 4).map(x => x.toFixed(4))})`)}); const vec3 LC[NL] = vec3[](${o.lights.map(l => `vec3(${l.slice(4).map(x => x.toFixed(4))})`)});
 ${o.pre || ""}
-vec2 map(vec3 p) { h = vec2(1e9, 0.); ${o.map} return h; }
+vec2 map(vec3 p) { h = vec2(1e9, 0.); { ${o.map} } return h; }
 void mat(float id, vec3 p, inout vec3 n, inout vec3 a, inout float r, inout float m, inout vec3 e) { ${o.mat} }
 vec3 sky(vec3 d) { ${o.sky || "return vec3(0.);"} }
 vec3 gob(vec3 p, int i) { ${o.gob || "return vec3(1.);"} }
