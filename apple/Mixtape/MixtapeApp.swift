@@ -34,7 +34,8 @@ enum Page: String, CaseIterable { case songs = "Songs", films = "Films" }
 
 struct Root: View {
     @EnvironmentObject private var player: Player
-    @State private var page = Rehearsal.page, open = Rehearsal.open
+    @State private var page = Rehearsal.page
+    @State private var open = Rehearsal.open
     var body: some View {
         GeometryReader { g in
             if g.size.width >= 820 {
