@@ -1,22 +1,22 @@
-# Takes the cover photographs on a GitHub Mac. Never on the shared iMac: this much graphics work makes its screen hang.
+# Takes the photographs on the song covers with GitHub's processors. Never on the shared iMac: its graphics chip hangs on this.
+# gh workflow run covers.yml --ref <branch> -f 'groups=["mayer drake","kanye"]' -f secs=300; then gh run download <id> -D covers/negatives and tools/covers.py <ids>.
 name: Covers
 on:
   workflow_dispatch:
     inputs:
-      groups: { description: 'JSON list, one job each, such as ["mayer,drake","kanye"]', required: true }
-      sheet: { description: "Only a contact sheet to look at", type: boolean, default: true }
+      groups: { description: 'JSON list, one job each, such as ["mayer drake","kanye"]', required: true }
+      secs: { description: "Longest time on one photograph", default: "300" }
 permissions: { contents: read }
 jobs:
-  draw:
-    runs-on: macos-15
-    timeout-minutes: 50
+  photograph:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
     strategy: { fail-fast: false, matrix: { group: "${{ fromJSON(inputs.groups) }}" } }
-    env: { GROUP: "${{ matrix.group }}", SHEET: "${{ inputs.sheet }}" }
+    env: { GROUP: "${{ matrix.group }}", SECS: "${{ inputs.secs }}" }
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p shots out && swiftc -O tools/shoot.swift -o shots/shoot
-      - run: |
-          if [ "$SHEET" = true ]; then python3 tools/covers.py --sheet "$GROUP" out/sheet.jpg
-          else python3 tools/covers.py ${GROUP//,/ } && for i in ${GROUP//,/ }; do cp web/covers/$i.jpg web/covers/$i-s.jpg out/; done; fi
-      - uses: actions/upload-artifact@v4
-        with: { name: "covers-${{ strategy.job-index }}", path: out }
+      - run: npm install --no-save playwright-core@1
+      - run: node tools/negatives.mjs $GROUP
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "negatives-${{ strategy.job-index }}", path: covers/negatives, if-no-files-found: ignore }
