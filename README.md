@@ -44,10 +44,12 @@ They are in [`web/songs`](web/songs): an MP3 and a MIDI file each. Open the MIDI
 | [The Good Couch](web/songs/biggie.mp3) | The Notorious B.I.G. | 3:26 |
 | [Something in the Kitchen Drawer](web/songs/bjork.mp3) | Björk | 3:34 |
 | [Postcard from the Moon Hotel](web/songs/bowie.mp3) | David Bowie | 4:16 |
+| [The Salt Was the Bishop](web/songs/cohen.mp3) | Leonard Cohen | 3:42 |
 | [Still Blinking Twelve](web/songs/daftpunk.mp3) | Daft Punk | 3:12 |
 | [Four Minutes Fast](web/songs/dilla.mp3) | J Dilla | 3:25 |
 | [Water in the Basement](web/songs/djshadow.mp3) | DJ Shadow | 3:59 |
 | [Butter Knife, Any Purpose](web/songs/doom.mp3) | MF DOOM | 3:07 |
+| [Key to Somebody's Kitchen](web/songs/elliott.mp3) | Elliott Smith | 4:04 |
 | [Nine Volt Battery](web/songs/eminem.mp3) | Eminem | 4:09 |
 | [Who's Going to Do My Zipper](web/songs/etta.mp3) | Etta James | 3:35 |
 | [Separate Cars](web/songs/fleetwood.mp3) | Fleetwood Mac | 3:06 |
@@ -69,10 +71,12 @@ They are in [`web/songs`](web/songs): an MP3 and a MIDI file each. Open the MIDI
 | [Blue Hour, Fourth Floor](web/songs/miles.mp3) | Miles Davis | 2:40 |
 | [Milk Crate on the Pole](web/songs/nas.mp3) | Nas | 3:40 |
 | [My Father's Good Wrench](web/songs/neil.mp3) | Neil Young | 3:58 |
+| [Kite in the Beech Tree](web/songs/nickdrake.mp3) | Nick Drake | 4:10 |
 | [Picture Day](web/songs/nirvana.mp3) | Nirvana | 3:02 |
 | [One Bad Wheel](web/songs/odb.mp3) | Ol' Dirty Bastard | 3:13 |
 | [Save Me the Window Seat](web/songs/otis.mp3) | Otis Redding | 3:36 |
 | [Box Fan in the Window](web/songs/outkast.mp3) | Outkast | 2:57 |
+| [Raymond Still Has My Ladder](web/songs/paulsimon.mp3) | Paul Simon | 3:09 |
 | [Last Bus to Saskatoon](web/songs/simon.mp3) | Simon & Garfunkel | 3:18 |
 | [Leave the Bottle, Close the Blinds](web/songs/sinatra.mp3) | Frank Sinatra | 2:17 |
 | [Good for It](web/songs/stones.mp3) | the Rolling Stones | 2:37 |

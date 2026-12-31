@@ -198,6 +198,15 @@
   "bpm": 78
  },
  {
+  "id": "cohen",
+  "title": "The Salt Was the Bishop",
+  "like": "Leonard Cohen",
+  "about": "A salt shaker plays the missing bishop.",
+  "shelf": "Folk",
+  "seconds": 222,
+  "bpm": 88
+ },
+ {
   "id": "daftpunk",
   "title": "Still Blinking Twelve",
   "like": "Daft Punk",
@@ -232,6 +241,15 @@
   "shelf": "Hip-hop",
   "seconds": 187,
   "bpm": 92
+ },
+ {
+  "id": "elliott",
+  "title": "Key to Somebody's Kitchen",
+  "like": "Elliott Smith",
+  "about": "A key to somebody else's kitchen.",
+  "shelf": "Folk",
+  "seconds": 244,
+  "bpm": 86
  },
  {
   "id": "eminem",
@@ -423,6 +441,15 @@
   "bpm": 84
  },
  {
+  "id": "nickdrake",
+  "title": "Kite in the Beech Tree",
+  "like": "Nick Drake",
+  "about": "A red kite stuck since June.",
+  "shelf": "Folk",
+  "seconds": 250,
+  "bpm": 84
+ },
+ {
   "id": "nirvana",
   "title": "Picture Day",
   "like": "Nirvana",
@@ -457,6 +484,15 @@
   "shelf": "Hip-hop",
   "seconds": 177,
   "bpm": 102
+ },
+ {
+  "id": "paulsimon",
+  "title": "Raymond Still Has My Ladder",
+  "like": "Paul Simon",
+  "about": "A borrowed ladder leans next door.",
+  "shelf": "Folk",
+  "seconds": 189,
+  "bpm": 112
  },
  {
   "id": "simon",
