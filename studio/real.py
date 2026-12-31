@@ -99,4 +99,4 @@ if __name__ == "__main__":
     uv = lambda *a: subprocess.run(["uv", "run", "-q", "--with", "numpy", *a], check=True, stdout=subprocess.PIPE, text=True).stdout.strip().splitlines()[-1]
     for n in sys.argv[1:]:
         s, w = play(n); room = f"build/wav/{n}-real-room.wav"; mp3 = f"build/{s.title} (real instruments).mp3"
-        print("  " + uv("room.py", w, room, ".7")); sections(s); ride(s, room); air(s, room); print("  " + uv("master.py", room, mp3, s.title, "Songs for Joshua"))
+        print("  " + uv("room.py", w, room, ".7")); sections(s); ride(s, room); air(s, room); print("  " + uv("tame.py", room)); print("  " + uv("master.py", room, mp3, s.title, "Songs for Joshua"))
