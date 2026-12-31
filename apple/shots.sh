@@ -1,6 +1,6 @@
 #!/bin/bash
 # Pictures of every screen, light and dark: shots.sh <build products> <out folder>. Runs on a GitHub Mac. The apps are muted (see Rehearsal).
-set -u
+set -um   # m: without it a script's background jobs ignore the signal that stops a recording
 P=$1; OUT=$2; APP=com.nulljosh.studio; mkdir -p "$OUT"
 phone() { # name of the device, folder
   D=$(xcrun simctl list devices available -j | WANT="$1" python3 -c "
@@ -19,7 +19,7 @@ print(sorted(ds,key=lambda x:([int(n) for n in x[0].split('iOS-')[1].split('-')]
     shoot films -song crows -at 62 -page Films
     # a short film of the player with the notes going by
     xcrun simctl launch --terminate-running-process "$D" $APP -song crows -at 58 -open 1 > /dev/null; sleep 8
-    xcrun simctl io "$D" recordVideo --codec h264 --force "$OUT/$KIND-player-$t.mov" > /dev/null 2>&1 & R=$!; sleep 14; kill -INT $R; wait $R
+    xcrun simctl io "$D" recordVideo --codec h264 --force "$OUT/$KIND-player-$t.mov" > /dev/null 2>&1 & R=$!; sleep 14; kill -INT $R; for i in 1 2 3 4 5 6 7 8 9 10; do kill -0 $R 2>/dev/null || break; sleep 1; done; kill -9 $R 2>/dev/null; wait $R 2>/dev/null
     if [ $t = light ]; then
       xcrun simctl ui "$D" content_size accessibility-extra-large; shoot big-songs -song crows -at 62; shoot big-player -song crows -at 62 -open 1; xcrun simctl ui "$D" content_size large
     fi

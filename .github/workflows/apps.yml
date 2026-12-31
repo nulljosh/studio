@@ -16,7 +16,7 @@ defaults:
 jobs:
   apps:
     runs-on: macos-15-intel   # these get a machine far sooner than the Apple chip ones
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Setup
@@ -33,6 +33,7 @@ jobs:
         run: |
           xcodebuild build ARCHS=x86_64 -scheme Studio -destination "generic/platform=iOS Simulator" -derivedDataPath build CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= > ios.log 2>&1 || { grep -E 'error:' ios.log | sort -u | head -30; tail -5 ios.log; exit 1; }
       - name: Pictures
+        timeout-minutes: 35
         run: ./shots.sh build/Build/Products shots
       - name: Store build
         if: github.event_name == 'workflow_dispatch'
