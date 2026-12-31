@@ -15,7 +15,7 @@ defaults:
     working-directory: apple
 jobs:
   apps:
-    runs-on: macos-15
+    runs-on: macos-15-intel   # these get a machine far sooner than the Apple chip ones
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -31,7 +31,7 @@ jobs:
           grep -E "Executed .* tests" mac.log | tail -1
       - name: iPhone app
         run: |
-          xcodebuild build ARCHS=arm64 -scheme Mixtape -destination "generic/platform=iOS Simulator" -derivedDataPath build CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= > ios.log 2>&1 || { grep -E 'error:' ios.log | sort -u | head -30; tail -5 ios.log; exit 1; }
+          xcodebuild build ARCHS=x86_64 -scheme Mixtape -destination "generic/platform=iOS Simulator" -derivedDataPath build CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= > ios.log 2>&1 || { grep -E 'error:' ios.log | sort -u | head -30; tail -5 ios.log; exit 1; }
       - name: Pictures
         run: ./shots.sh build/Build/Products shots
       - name: Store build

@@ -17,6 +17,9 @@ print(sorted(ds,key=lambda x:([int(n) for n in x[0].split('iOS-')[1].split('-')]
     shoot songs -song crows -at 62
     shoot player -song crows -at 62 -open 1
     shoot films -song crows -at 62 -page Films
+    # a short film of the player with the notes going by
+    xcrun simctl launch --terminate-running-process "$D" $APP -song crows -at 58 -open 1 > /dev/null; sleep 8
+    xcrun simctl io "$D" recordVideo --codec h264 --force "$OUT/$KIND-player-$t.mov" > /dev/null 2>&1 & R=$!; sleep 14; kill -INT $R; wait $R
     if [ $t = light ]; then
       xcrun simctl ui "$D" content_size accessibility-extra-large; shoot big-songs -song crows -at 62; shoot big-player -song crows -at 62 -open 1; xcrun simctl ui "$D" content_size large
     fi
