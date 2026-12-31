@@ -83,6 +83,7 @@ They are in [`web/songs`](web/songs): an MP3 and a MIDI file each. Open the MIDI
 | [Overdue Since April](web/songs/lauryn.mp3) | Lauryn Hill | 3:38 |
 | [Everybody Carried That Fridge](web/songs/lcd.mp3) | LCD Soundsystem | 3:11 |
 | [I Baked a Loaf of Bread](web/songs/lennon.mp3) | John Lennon | 4:09 |
+| [Tomatoes on the Fire Escape](web/songs/loureed.mp3) | Lou Reed | 3:13 |
 | [Laundry on a Sunday](web/songs/mac.mp3) | Mac Miller | 3:02 |
 | [Leave the Porch Light](web/songs/marley.mp3) | Bob Marley | 3:55 |
 | [Somebody Call My Mother](web/songs/marvin.mp3) | Marvin Gaye | 3:33 |
