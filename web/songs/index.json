@@ -171,6 +171,15 @@
   "bpm": 100
  },
  {
+  "id": "biggie",
+  "title": "The Good Couch",
+  "like": "The Notorious B.I.G.",
+  "about": "A couch saved for company.",
+  "shelf": "Hip-hop",
+  "seconds": 206,
+  "bpm": 92
+ },
+ {
   "id": "bjork",
   "title": "Something in the Kitchen Drawer",
   "like": "Bj\u00f6rk",
@@ -207,6 +216,15 @@
   "bpm": 88
  },
  {
+  "id": "djshadow",
+  "title": "Water in the Basement",
+  "like": "DJ Shadow",
+  "about": "A box of records, getting wet.",
+  "shelf": "Hip-hop",
+  "seconds": 239,
+  "bpm": 84
+ },
+ {
   "id": "doom",
   "title": "Butter Knife, Any Purpose",
   "like": "MF DOOM",
@@ -214,6 +232,15 @@
   "shelf": "Hip-hop",
   "seconds": 187,
   "bpm": 92
+ },
+ {
+  "id": "eminem",
+  "title": "Nine Volt Battery",
+  "like": "Eminem",
+  "about": "A smoke alarm that won't quit.",
+  "shelf": "Hip-hop",
+  "seconds": 249,
+  "bpm": 84
  },
  {
   "id": "etta",
@@ -376,6 +403,15 @@
   "shelf": "Jazz and film",
   "seconds": 160,
   "bpm": 126
+ },
+ {
+  "id": "nas",
+  "title": "Milk Crate on the Pole",
+  "like": "Nas",
+  "about": "A hoop with a letter behind it.",
+  "shelf": "Hip-hop",
+  "seconds": 220,
+  "bpm": 86
  },
  {
   "id": "neil",

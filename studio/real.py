@@ -80,7 +80,11 @@ def play(n):
         new = json.dumps(j); same = os.path.exists(f"{d}/{k}-dry.wav") and os.path.exists(f"{d}/{k}.json") and open(f"{d}/{k}.json").read() == new
         if made and not (same and os.path.exists(f"{d}/{k}-dry.wav.syn")): open(f"{d}/{k}.json", "w").write(new); synth.play(j, t["gm"], f"{d}/{k}-dry.wav"); open(f"{d}/{k}-dry.wav.syn", "w"); same = True
         same = same or made; exs = exs or made and "our own synth"
-        if not same: open(f"{d}/{k}.json", "w").write(new); r = subprocess.run(["build/render", f"{d}/{k}.json", f"{d}/{k}-dry.wav"], capture_output=True, text=True)
+        for go in range(3):  # the player sometimes dies part way: a broken take is thrown away, never kept for next time
+            if same: break
+            os.path.exists(f"{d}/{k}-dry.wav") and os.remove(f"{d}/{k}-dry.wav"); open(f"{d}/{k}.json", "w").write(new); r = subprocess.run(["build/render", f"{d}/{k}.json", f"{d}/{k}-part.wav"], capture_output=True, text=True)
+            if not r.returncode: os.replace(f"{d}/{k}-part.wav", f"{d}/{k}-dry.wav"); break
+            print(f"  {k}: take {go + 1} stopped ({r.returncode}) {r.stderr.strip()[-160:]}"); os.path.exists(f"{d}/{k}-part.wav") and os.remove(f"{d}/{k}-part.wav")
         if not same and r.returncode or not same and "fallback" in r.stdout: sys.exit(f"  {k}: {exs} did not load")
         if cab: ff("-i", CAB.format(cab), "-af", "aformat=channel_layouts=stereo,atrim=start=0:end=0.12", "-ar", "44100", f"{d}/cab.wav"); ff("-i", f"{d}/{k}-dry.wav", "-i", f"{d}/cab.wav", "-filter_complex", f"[0]{fx}[a];[a][1]afir=dry=1:wet=1,lowpass=f=6500[o]", "-map", "[o]", "-ar", "44100", "-c:a", "pcm_f32le", f"{d}/{k}-fx.wav")
         else: ff("-i", f"{d}/{k}-dry.wav", "-af", fx, "-ar", "44100", "-c:a", "pcm_f32le", f"{d}/{k}-fx.wav")
@@ -92,11 +96,8 @@ def play(n):
         ff("-i", f"{d}/{k}-fx.wav", "-af", f"volume={g:.2f}dB,pan=stereo|c0={l:.3f}*c0|c1={r_:.3f}*c1", "-c:a", "pcm_f32le", f"{d}/{k}.wav"); print(f"  {k:4} {os.path.basename(exs or 'built-in sound')}{f', amp {cab}' if cab else ''}{', an octave down' if down else ''}", flush=True)
     print("  " + subprocess.run(["uv", "run", "-q", "--with", "numpy", "duck.py", d, *used], check=True, stdout=subprocess.PIPE, text=True).stdout.strip())
     out = f"build/wav/{n}-real.wav"; ff(*sum((["-i", f"{d}/{k}.wav"] for k in used), []), "-filter_complex", f"amix=inputs={len(used)}:normalize=0,volume=-3dB", "-c:a", "pcm_f32le", out); return s, out
-def air(s, wav):
-    """a mix that tinny.py calls muffled gets a little more top: s.air in dB"""
-    if getattr(s, "air", 0): ff("-i", wav, "-af", f"treble=g={s.air}:f=3500", "-c:a", "pcm_f32le", wav + ".air.wav"); os.replace(wav + ".air.wav", wav)
 if __name__ == "__main__":
     uv = lambda *a: subprocess.run(["uv", "run", "-q", "--with", "numpy", *a], check=True, stdout=subprocess.PIPE, text=True).stdout.strip().splitlines()[-1]
     for n in sys.argv[1:]:
         s, w = play(n); room = f"build/wav/{n}-real-room.wav"; mp3 = f"build/{s.title} (real instruments).mp3"
-        print("  " + uv("room.py", w, room, ".7")); sections(s); ride(s, room); air(s, room); print("  " + uv("tame.py", room)); print("  " + uv("master.py", room, mp3, s.title, "Songs for Joshua"))
+        print("  " + uv("room.py", w, room, ".7")); sections(s); ride(s, room); print("  " + uv("air.py", room, str(getattr(s, "air", 0)))); print("  " + uv("tame.py", room)); print("  " + uv("master.py", room, mp3, s.title, "Songs for Joshua"))

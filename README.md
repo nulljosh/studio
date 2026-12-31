@@ -37,11 +37,14 @@ They are in [`web/songs`](web/songs): an MP3 and a MIDI file each. Open the MIDI
 | [Ninety Miles from the Beach](web/songs/beachboys.mp3) | the Beach Boys | 2:24 |
 | [I Cut My Own Grass](web/songs/beyonce.mp3) | Beyoncé | 3:19 |
 | [Three Dots](web/songs/bieber.mp3) | Justin Bieber | 3:20 |
+| [The Good Couch](web/songs/biggie.mp3) | The Notorious B.I.G. | 3:26 |
 | [Something in the Kitchen Drawer](web/songs/bjork.mp3) | Björk | 3:34 |
 | [Postcard from the Moon Hotel](web/songs/bowie.mp3) | David Bowie | 4:16 |
 | [Still Blinking Twelve](web/songs/daftpunk.mp3) | Daft Punk | 3:12 |
 | [Four Minutes Fast](web/songs/dilla.mp3) | J Dilla | 3:25 |
+| [Water in the Basement](web/songs/djshadow.mp3) | DJ Shadow | 3:59 |
 | [Butter Knife, Any Purpose](web/songs/doom.mp3) | MF DOOM | 3:07 |
+| [Nine Volt Battery](web/songs/eminem.mp3) | Eminem | 4:09 |
 | [Who's Going to Do My Zipper](web/songs/etta.mp3) | Etta James | 3:35 |
 | [Separate Cars](web/songs/fleetwood.mp3) | Fleetwood Mac | 3:06 |
 | [Keeper of the Light](web/songs/floyd.mp3) | Pink Floyd | 4:27 |
@@ -60,6 +63,7 @@ They are in [`web/songs`](web/songs): an MP3 and a MIDI file each. Open the MIDI
 | [Somebody Call My Mother](web/songs/marvin.mp3) | Marvin Gaye | 3:33 |
 | [Payphone at Two](web/songs/michael.mp3) | Michael Jackson | 2:45 |
 | [Blue Hour, Fourth Floor](web/songs/miles.mp3) | Miles Davis | 2:40 |
+| [Milk Crate on the Pole](web/songs/nas.mp3) | Nas | 3:40 |
 | [My Father's Good Wrench](web/songs/neil.mp3) | Neil Young | 3:58 |
 | [Picture Day](web/songs/nirvana.mp3) | Nirvana | 3:02 |
 | [One Bad Wheel](web/songs/odb.mp3) | Ol' Dirty Bastard | 3:13 |
@@ -93,6 +97,7 @@ Original stories, each in the style of one director. Every frame is drawn in cod
 | [Four Minutes Fast](web/films/clock.mp4) | David Fincher | 1:36 |
 | [Soft Boiled](web/films/egg.mp4) | Christopher Nolan | 1:42 |
 | [The Deep End](web/films/deep.mp4) | James Cameron | 1:48 |
+| [Now Serving](web/films/number.mp4) | Stanley Kubrick | 1:36 |
 
 [See how each one is made](https://studio.jaybulb.com/making/) while it plays: the shot, the script, the colours and the score. The drawings are in `web/making/films`, the music and sound effects in `films/score`. `python3 films/tools/film.py umbrellas out.mp4` makes the movie file.
 

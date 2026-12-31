@@ -7,7 +7,7 @@ const rnd = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x 
 const stills = new Map();
 // Things that never move are drawn once and kept.
 function still(key, w, h, c, paint) {
-  const k = Math.min(3, Math.abs(c.getTransform().a) || 1), id = `${key}@${k.toFixed(2)}`; let s = stills.get(id);
+  const k = Math.min(3, Math.ceil((Math.abs(c.getTransform().a) || 1) * 2) / 2), id = `${key}@${k.toFixed(2)}`; let s = stills.get(id);
   if (!s) { s = document.createElement("canvas"); s.width = Math.ceil(w * k); s.height = Math.ceil(h * k); const g = s.getContext("2d"); g.scale(k, k); paint(g); stills.set(id, s); if (stills.size > 90) stills.delete(stills.keys().next().value); }
   return s;
 }

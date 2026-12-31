@@ -33,7 +33,7 @@ def until(page, js, seconds=12):
 E = "document.getElementById"
 def visit(n, w, h, film="umbrellas", zoom=1): ask("open", n, url=f"{url}?film={film}", w=w, h=h, zoom=zoom, script=QUIET); return until(n, "window.ready === true", 20)
 FAST = "(()=>{const t=[],f=film,n=60;for(let i=0;i<n;i++){const a=performance.now();f.seek(%s+i/30);t.push(performance.now()-a)}t.sort((a,b)=>a-b);return Math.round(t[n*.9|0]*10)/10})()"
-TEST = {"umbrellas": (37.5, "Pym It was my wife's.", 48, (6, 14, 48, 86), 9, 22), "lid": (79.8, "Loretta Which Sunday, Glen?", 64, (3, 13, 30, 76), 8, 20), "clock": (18.4, "Marrow What time is it?", 86, (3, 12, 46, 68), 8, 20), "egg": (14.8, "Ada Four minutes.", 60, (3, 18, 34, 78), 5, 9), "deep": (12.8, "Roz Pim. That's the deep end.", 60, (3, 25, 79, 88), 5, 9)}
+TEST = {"umbrellas": (37.5, "Pym It was my wife's.", 48, (6, 14, 48, 86), 9, 22), "lid": (79.8, "Loretta Which Sunday, Glen?", 64, (3, 13, 30, 76), 8, 20), "clock": (18.4, "Marrow What time is it?", 86, (3, 12, 46, 68), 8, 20), "egg": (14.8, "Ada Four minutes.", 60, (3, 18, 34, 78), 5, 9), "deep": (12.8, "Roz Pim. That's the deep end.", 60, (3, 25, 79, 88), 5, 9), "number": (36.8, "Voss Then you're next.", 47, (3, 30, 50, 88), 7, 20)}
 for n, (film, name, w, h) in enumerate([(f, d, w, h) for f in TEST for d, w, h in (("desk", 1280, 900), ("phone", 390, 844))], 10):
     jump, words, rig, busy, row, past = TEST[film]; name = f"{film}-{name}"
     J = lambda js: ask("eval", n, js=js); shot = lambda i: ask("shot", n, out=f"{SHOTS}/{name}-{i}.jpg"); now = lambda: J("film.now")
