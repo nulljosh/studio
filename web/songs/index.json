@@ -96,6 +96,22 @@
   "bpm": 84
  },
  {
+  "id": "amy",
+  "title": "Green Toothbrush",
+  "like": "Amy Winehouse",
+  "about": "He left it. She cleans taps.",
+  "seconds": 179,
+  "bpm": 134
+ },
+ {
+  "id": "andre",
+  "title": "Tuxedo Due on Monday",
+  "like": "Andr\u00e9 3000",
+  "about": "A rented tux goes to the dentist.",
+  "seconds": 173,
+  "bpm": 116
+ },
+ {
   "id": "armstrong",
   "title": "Save Me the Corner Piece",
   "like": "Louis Armstrong",
@@ -110,6 +126,14 @@
   "about": "No ocean, just a garden hose.",
   "seconds": 144,
   "bpm": 126
+ },
+ {
+  "id": "beyonce",
+  "title": "I Cut My Own Grass",
+  "like": "Beyonc\u00e9",
+  "about": "She starts the mower herself.",
+  "seconds": 199,
+  "bpm": 100
  },
  {
   "id": "bieber",
@@ -128,6 +152,22 @@
   "bpm": 78
  },
  {
+  "id": "daftpunk",
+  "title": "Still Blinking Twelve",
+  "like": "Daft Punk",
+  "about": "The VCR says it's midnight. Dance.",
+  "seconds": 192,
+  "bpm": 118
+ },
+ {
+  "id": "etta",
+  "title": "Who's Going to Do My Zipper",
+  "like": "Etta James",
+  "about": "A blue dress and nobody home.",
+  "seconds": 215,
+  "bpm": 84
+ },
+ {
   "id": "fleetwood",
   "title": "Separate Cars",
   "like": "Fleetwood Mac",
@@ -144,11 +184,35 @@
   "bpm": 68
  },
  {
+  "id": "frankocean",
+  "title": "Sand in the Tent",
+  "like": "Frank Ocean",
+  "about": "Six-year-old sand on the living room floor.",
+  "seconds": 236,
+  "bpm": 72
+ },
+ {
+  "id": "gorillaz",
+  "title": "Bathtub in the Canal",
+  "like": "Gorillaz",
+  "about": "A sunk bathtub tells its story.",
+  "seconds": 219,
+  "bpm": 87
+ },
+ {
   "id": "hendrix",
   "title": "Lightning Asked Me In",
   "like": "Jimi Hendrix",
   "about": "Lightning pulls over and offers a ride.",
   "seconds": 206,
+  "bpm": 112
+ },
+ {
+  "id": "jamesbrown",
+  "title": "Who's Got the Broom",
+  "like": "James Brown",
+  "about": "The man who swept now owns it.",
+  "seconds": 179,
   "bpm": 112
  },
  {
@@ -166,6 +230,22 @@
   "about": "Chopped soul and church chords.",
   "seconds": 186,
   "bpm": 88
+ },
+ {
+  "id": "lauryn",
+  "title": "Overdue Since April",
+  "like": "Lauryn Hill",
+  "about": "She wants her library book back.",
+  "seconds": 218,
+  "bpm": 92
+ },
+ {
+  "id": "lcd",
+  "title": "Everybody Carried That Fridge",
+  "like": "LCD Soundsystem",
+  "about": "Six friends, one fridge, twenty years.",
+  "seconds": 191,
+  "bpm": 126
  },
  {
   "id": "mac",
@@ -278,6 +358,14 @@
   "about": "A carnival after closing time.",
   "seconds": 214,
   "bpm": 74
+ },
+ {
+  "id": "tyler",
+  "title": "Kevin's Birthday Cake",
+  "like": "Tyler, The Creator",
+  "about": "Half price, with someone else's name.",
+  "seconds": 209,
+  "bpm": 86
  },
  {
   "id": "velvet",
