@@ -75,15 +75,16 @@
   const show = () => { draw(); tell(); };
   function run() { show(); frame = audio.paused ? 0 : requestAnimationFrame(run); }
 
+  const small = song => `/covers/${song.id}-s.jpg`;
   async function choose(i, start) {
     at = (i + songs.length) % songs.length;
     const song = songs[at], ticket = ++wanted;
     score = null; audio.src = `/songs/${song.id}.mp3`; dragging = false;
-    $("title").textContent = song.title; $("like").textContent = `In the style of ${song.like}`; $("mini-title").textContent = song.title;
+    $("title").textContent = song.title; $("like").textContent = `In the style of ${song.like}`; $("mini-title").textContent = song.title; $("cover").src = $("mini-cover").src = small(song);
     $("line").textContent = "\u00a0"; $("next").textContent = song.about || "\u00a0"; $("part").textContent = "";
-    document.querySelectorAll(".side button").forEach(b => b.setAttribute("aria-current", +b.dataset.i === at));
+    document.querySelectorAll(".tape button").forEach(b => b.setAttribute("aria-current", +b.dataset.i === at));
     if (start) audio.play().catch(stopped);
-    if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: song.title, artist: `In the style of ${song.like}`, album: "Mixtape", artwork: [{ src: "/touch.png", sizes: "512x512", type: "image/png" }] });
+    if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: song.title, artist: `In the style of ${song.like}`, album: "Mixtape", artwork: [{ src: `/covers/${song.id}.jpg`, sizes: "800x800", type: "image/jpeg" }] });
     const answer = await fetch(`/songs/${song.id}.json`);
     if (!answer.ok) throw new Error(`no notes for ${song.id}`);
     const data = prepare(await answer.json());
@@ -110,21 +111,20 @@
   audio.addEventListener("seeked", show);
   audio.addEventListener("ended", () => choose(at + 1, true));
   audio.addEventListener("error", () => { if (audio.currentSrc) stopped({ name: "load" }); });
-  const mark = () => document.querySelectorAll(".side button").forEach(b => icon(b, +b.dataset.i === at && !audio.paused ? "pause" : "play"));
+  const mark = () => document.querySelectorAll(".tape button").forEach(b => icon(b, +b.dataset.i === at && !audio.paused ? "pause" : "play"));
   addEventListener("resize", draw);
   addEventListener("keydown", e => { if (e.code === "Space" && e.target === document.body) { e.preventDefault(); toggle(); } });
   if ("mediaSession" in navigator) { navigator.mediaSession.setActionHandler("nexttrack", () => choose(at + 1, true)); navigator.mediaSession.setActionHandler("previoustrack", () => choose(at - 1, true)); }
 
   fetch("/songs/index.json").then(r => r.json()).then(list => {
     songs = list;
-    const half = Math.ceil(songs.length / 2);
     songs.forEach((song, i) => {
       const li = document.createElement("li"), b = document.createElement("button");
-      b.dataset.i = i; b.style.setProperty("--c", `var(--${KINDS[i % KINDS.length]})`);
-      b.innerHTML = `<i><svg aria-hidden="true"><use href="#i-play"/></svg></i><span><b></b><small></small></span><time></time>`;
-      b.querySelector("b").textContent = song.title; b.querySelector("small").textContent = `In the style of ${song.like}`; b.querySelector("time").textContent = clock(song.seconds);
+      b.dataset.i = i;
+      b.innerHTML = `<i><img alt="" width="400" height="400" loading="lazy"><svg aria-hidden="true"><use href="#i-play"/></svg></i><b></b><small></small>`;
+      b.querySelector("img").src = small(song); b.querySelector("b").textContent = song.title; b.querySelector("small").textContent = `In the style of ${song.like}`;
       b.onclick = () => i === at && (audio.currentTime || !audio.paused) ? toggle() : choose(i, true);
-      li.append(b); $(i < half ? "a" : "b").append(li);
+      li.append(b); $("tape").append(li);
     });
     return choose(0, false);
   }).catch(() => { $("title").textContent = "The songs didn't load"; $("like").textContent = "Reload the page to try again."; });

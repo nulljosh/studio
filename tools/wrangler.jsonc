@@ -4,5 +4,5 @@
   "compatibility_date": "2026-12-17",
   "observability": { "enabled": true },
   "routes": [{ "pattern": "mixtape.jaybulb.com", "custom_domain": true }],
-  "assets": { "directory": "../web", "binding": "ASSETS", "run_worker_first": ["/songs/*.mp3"] }
+  "assets": { "directory": "../web", "binding": "ASSETS", "run_worker_first": ["/songs/*.mp3", "/films/*.mp4"] }
 }

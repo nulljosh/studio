@@ -30,7 +30,7 @@ def until(page, js, seconds=12):
         if ask("eval", page, js=js): return True
         time.sleep(.15)
     return False
-E = "document.getElementById"; READY = f"document.querySelectorAll('.side button').length > 5 && {E}('part').textContent.length > 0"
+E = "document.getElementById"; READY = f"document.querySelectorAll('.tape button').length > 5 && {E}('part').textContent.length > 0"
 def visit(n, w, h, dark=False, zoom=1): ask("open", n, url=url, w=w, h=h, zoom=zoom, script=QUIET, dark=dark); return until(n, READY)
 for n, name, w, h, dark in ((1, "desk", 1280, 860, False), (2, "phone", 390, 844, True)):
     J = lambda js: ask("eval", n, js=js); shot = lambda i: ask("shot", n, out=f"{SHOTS}/{name}-{i}.jpg"); now = lambda: J(f"{E}('audio').currentTime")
@@ -38,7 +38,8 @@ for n, name, w, h, dark in ((1, "desk", 1280, 860, False), (2, "phone", 390, 844
     J(f"{E}('play').click()"); check(until(n, f"{E}('audio').currentTime > .4"), f"{name}: play works ({now():.1f}s)")
     J(f"{E}('audio').currentTime = 62"); check(until(n, f"{E}('audio').currentTime > 62.3 && !{E}('audio').seeking"), f"{name}: jumping ahead works ({now():.1f}s)")
     check(until(n, f"{E}('line').textContent.trim().length > 0", 5), f"{name}: words light up: {J(E + chr(40) + chr(39) + 'line' + chr(39) + ').textContent')!r}"); shot(2)
-    J("document.querySelectorAll('.side button')[3].click()"); want = J("document.querySelectorAll('.side button b')[3].textContent"); check(until(n, f"{E}('title').textContent === {json.dumps(want)} && {E}('audio').currentTime > .2"), f"{name}: picking a song plays it ({want})")
+    J("document.querySelectorAll('.tape button')[3].click()"); want = J("document.querySelectorAll('.tape button b')[3].textContent"); check(until(n, f"{E}('title').textContent === {json.dumps(want)} && {E}('audio').currentTime > .2"), f"{name}: picking a song plays it ({want})")
+    J("document.getElementById('songs').scrollIntoView()"); J("document.querySelectorAll('.tape img').forEach(i => i.loading = 'eager')"); check(until(n, "[...document.querySelectorAll('.tape img')].every(i => i.complete && i.naturalWidth === 400)"), f"{name}: every song has its cover"); time.sleep(.5); shot(7)
     J("document.querySelector('.how').scrollIntoView({block:'end'})"); check(until(n, "document.body.classList.contains('playing-away')", 4), f"{name}: small player shows when the big one is off screen"); time.sleep(.5); shot(3)
     J("document.getElementById('films').scrollIntoView()"); time.sleep(.8); shot(5); V = f"{E}('film-lid')"; J(f"{V}.play()"); check(until(n, f"{V}.currentTime > .4 && {E}('audio').paused"), f"{name}: a film plays and the song stops"); J(f"{V}.currentTime = 80"); check(until(n, f"{V}.currentTime > 80.2"), f"{name}: jumping ahead in a film works"); shot(6); J(f"{E}('play').click()"); check(until(n, f"{V}.paused && !{E}('audio').paused"), f"{name}: a song stops the film")
     J("scrollTo(0, 99999)"); time.sleep(.6); shot(4); check(J("document.documentElement.scrollWidth <= innerWidth"), f"{name}: nothing hangs off the side"); e = J("errs"); check(not e, f"{name}: no errors {e[:3]}"); ask("close", n)

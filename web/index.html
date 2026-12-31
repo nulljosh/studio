@@ -31,7 +31,7 @@
     <p>All original, each in the style of a different artist. Press play and watch the real notes go by.</p>
   </div>
   <section class="deck" id="deck" aria-label="Player">
-    <header><h2 id="title">Loading the songs</h2><p id="like">&nbsp;</p></header>
+    <header><img id="cover" src="/icon.svg" alt="" width="72" height="72"><div><h2 id="title">Loading the songs</h2><p id="like">&nbsp;</p></div></header>
     <canvas id="roll" role="img" aria-label="The notes of the song, one row for each instrument"></canvas>
     <p class="words" style="margin:0"><b id="line">&nbsp;</b><span id="next">&nbsp;</span></p>
     <div class="bar">
@@ -45,10 +45,7 @@
 </section>
 
 <h2 id="songs">The tape</h2>
-<div class="sides">
-  <section class="side"><h3>Side A</h3><ol id="a"></ol></section>
-  <section class="side"><h3>Side B</h3><ol id="b"></ol></section>
-</div>
+<ol class="tape" id="tape"></ol>
 
 <h2 id="films">Films they never made</h2>
 <div class="films">
@@ -75,7 +72,7 @@
     <p class="fine">Songs &copy; 2026 Joshua Trommel. The artists and directors named had nothing to do with these songs and films and don't endorse them. No melody, words or recording of theirs is used.</p>
   </div>
 </footer>
-<div class="mini" aria-label="Now playing"><a href="#deck" id="mini-title"></a><button id="mini-play" aria-label="Pause"><svg><use href="#i-pause"/></svg></button><button id="mini-skip" aria-label="Next song"><svg><use href="#i-next"/></svg></button></div>
+<div class="mini" aria-label="Now playing"><img id="mini-cover" src="/icon.svg" alt="" width="44" height="44"><a href="#deck" id="mini-title"></a><button id="mini-play" aria-label="Pause"><svg><use href="#i-pause"/></svg></button><button id="mini-skip" aria-label="Next song"><svg><use href="#i-next"/></svg></button></div>
 <audio id="audio" preload="none"></audio>
 <script src="/player.js" defer></script>
 <script src="/strings.js" defer></script>
