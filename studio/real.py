@@ -3,23 +3,25 @@ python3 real.py mayer  -> build/wav/<song>-real.wav, then the room, the faders a
 import glob, importlib, json, math, os, random, re, statistics, subprocess, sys
 try: import numpy
 except ImportError: os.execvp("uv", ["uv", "run", "-q", "--with", "numpy", "python", *sys.argv])  # start again with numpy, whoever called us
-sys.path.insert(0, "songs"); import band as B; from human import human; import kits, numpy as np; from ride import ride
+sys.path.insert(0, "songs"); import band as B; from human import human; import kits, synth, numpy as np; from ride import ride
 LIB, CAB = B.LIB, "/Library/Audio/Impulse Responses/Apple/05 Warped/06 Speakers/Amp Cabinet Speaker {}.SDIR"
 def find(*words):
     f = [x for x in glob.glob(LIB + "**/*.exs", recursive=True) if all(w.lower() in x.lower() for w in words)]; return sorted(f, key=len)[0] if f else None
 BASS = find("02 Electric Bass", "finger") or find("02 Electric Bass", "p-bass") or find("02 Electric Bass"); PIANO = find("Steinway Grand Piano 2"); AC = find("Classical Acoustic Guitar")  # "Acoustic Guitar.exs" will not load outside Logic
-REAL = {11: "Mallets/Vibraphone", 48: "09 Strings/String Ensemble", 49: "09 Strings/String Ensemble", 52: "Choir/Classical Ensemble+", 53: "Choir/Chamber Ensemble+", 54: "Mellotron/Mellotron", 56: "Brass/Trumpets+", 57: "Brass/Trombones+", 59: "Vision and Verse/Midtown Summer Trumpet", 60: "Brass/French Horns+", 61: "Brass/Full Brass+", 65: "Woodwinds/Alto Sax", 66: "Woodwinds/Alto Sax", 73: "Woodwinds/Flute Solo+", 68: "Woodwinds/Oboe Solo+", 71: "Woodwinds/Clarinet Solo+"}
+REAL = {0: "Acoustic Pianos/Yamaha Grand Piano", 1: "Acoustic Pianos/Yamaha Grand Piano", 2: "Keyboard Collection/Amplified Piano", 3: "Keyboard Collection/Rusty Piano", 4: "Keyboard Collection/Flea Market Wurli", 5: "Producer Packs/Shimmering Electric Piano", 7: "Keyboard Collection/Different Phases Clav", 19: "Pipe Organ/Full Organ", 11: "Mallets/Vibraphone", 48: "09 Strings/String Ensemble", 49: "09 Strings/String Ensemble", 52: "Choir/Classical Ensemble+", 53: "Choir/Chamber Ensemble+", 54: "Producer Packs/Mellotron Flutes", 56: "Brass/Trumpets+", 57: "Brass/Trombones+", 59: "Vision and Verse/Midtown Summer Trumpet", 60: "Brass/French Horns+", 61: "Brass/Full Brass+", 65: "Woodwinds/Alto Sax", 66: "Woodwinds/Alto Sax", 73: "Woodwinds/Flute Solo+", 68: "Woodwinds/Oboe Solo+", 71: "Woodwinds/Clarinet Solo+"}
+TR808 = find("Electronic Drum Kits/Modern 808"); SWAP = {53: (51, 1), 50: (47, 1), 70: (42, .5), 48: (47, 1), 35: (36, 1)}  # drums this machine does not have
 def voice(k, t):
     """(instrument, amp speaker or None, effects) for a track"""
     g, n = t["gm"], t["name"].lower()
-    if k == "dr": return t["exs"], None, "highpass=f=32,equalizer=f=350:t=q:w=1:g=-2,acompressor=threshold=-22dB:ratio=3.5:attack=14:release=110:makeup=2"
+    if k == "dr": return (TR808 if t["gm"] == 25 else t["exs"]), None, "highpass=f=32,equalizer=f=350:t=q:w=1:g=-2,acompressor=threshold=-22dB:ratio=3.5:attack=14:release=110:makeup=2"
+    if g in synth.CAN: return None, None, "highpass=f=32" if g in (38, 39) else "highpass=f=90"
     if 32 <= g < 38: return BASS, None, "highpass=f=36,asoftclip=type=tanh,acompressor=threshold=-24dB:ratio=4:attack=12:release=140:makeup=2,lowpass=f=4500"
     if g in (24, 25): return AC, None, "highpass=f=85,equalizer=f=220:t=q:w=1:g=-2,equalizer=f=2600:t=q:w=1.2:g=-1.5,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=120"
     if 26 <= g < 32:
         lead = k in ("ld", "so", "gt", "fz"); drive = 9 if g >= 29 else 4.5 if lead else 2
         return (B.WARM if lead or k.endswith("2") else B.STRAT), 14 if lead else 13 if k.endswith("2") else 7, f"highpass=f=80,acompressor=threshold=-26dB:ratio=3:attack=5:release=150:makeup=3,volume={drive}dB,asoftclip=type=tanh:oversample=4"
-    if g < 4: return None, None, "highpass=f=60,acompressor=threshold=-24dB:ratio=2:attack=20:release=200"
-    if 16 <= g < 20: return None, None, "highpass=f=90,lowpass=f=5000"
+    if g < 4: return find(REAL[g] + ".exs"), None, "highpass=f=60,acompressor=threshold=-24dB:ratio=2:attack=20:release=200"
+    if 16 <= g < 19: return None, None, "highpass=f=90,lowpass=f=5000"
     return (find(REAL[g] + ".exs") if g in REAL else None), None, "highpass=f=90,lowpass=f=10000,acompressor=threshold=-24dB:ratio=2:attack=20:release=200"
 def ff(*a): subprocess.run(["ffmpeg", "-y", "-v", "error", *a], check=True)
 def lufs(f): return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", subprocess.run(["ffmpeg", "-hide_banner", "-i", f, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr)[-1])
@@ -28,11 +30,13 @@ def sections(s):
     base = getattr(s, "ride", {}) or {}; s.ride = {w[0]: base.get(w[0], 0) + max(-7, 45 * math.log10(x[3])) for x, w in zip(s.secs, s.sheet)}
 SONGS = os.path.expanduser("~/Music/Songs")  # GarageBand always exports to the folder it used last
 def gb(*a): subprocess.run(["./gb.sh", *a], check=True, stdout=subprocess.DEVNULL)
+def t_name(s, k): return f"{s.tracks[k]['name']} (sound {s.tracks[k]['gm']})"
 def stem(s, k, wav):
     """one track played by GarageBand on its own: its drum kits and its organ are the real thing, and will not load anywhere else"""
     keep = s.tracks, s.fader; s.tracks, s.fader = {k: s.tracks[k]}, {}; m = os.path.abspath(f"{os.path.dirname(wav)}/{k} alone.mid"); s.midi(m); s.tracks, s.fader = keep; key = m + ".key"
     now = open(m, "rb").read().hex(); mark = wav + ".key"
     if os.path.exists(wav) and os.path.exists(mark) and open(mark).read() == now: return
+    if not os.environ.get("OPEN_GARAGEBAND"): sys.exit(f"  {k}: no instrument here for {t_name(s, k)}, and GarageBand stays shut")
     gb("discard"); gb("open", m); gb("export", SONGS, f"{k} alone"); gb("discard"); gb("hide"); ff("-i", f"{SONGS}/{k} alone.wav", "-af", "adelay=250:all=1", "-ar", "44100", "-c:a", "pcm_f32le", wav); open(mark, "w").write(now); os.remove(f"{SONGS}/{k} alone.wav")
 def hands(s, k, ns, bends):
     """a tune played by a hand: notes run into each other, some are slid into, long ones get a slow wobble that comes in late"""
@@ -60,6 +64,7 @@ def play(n):
         exs, cab, fx = voice(k, t); down = -12 if k == "ld" and 24 <= t["gm"] < 32 and statistics.median(x[2] for x in ns) > 65 else 0; used.append(k)
         j = {"length": L, "band": {k: [t["gm"], 0, 1]}, "samples": {k: exs} if exs else {}, "lift": {k: t["lift"]}, "wet": 0, "room": 0, "cc": [], "pb": [[i, round(s.sec_of(max(0, b)) + .25, 4), x] for i, b, x in s.pb if i == k],
              "notes": [[k, round(s.sec_of(b) + .25, 4), round(max(.05, s.sec_of(b + dd) - s.sec_of(b)), 4), p + down, v] for b, dd, p, v in ns]}
+        if k == "dr" and t["gm"] == 25: j["notes"] = [[a, b, max(c, .5) if p in (35, 36) else c, SWAP.get(p, (p, 1))[0], max(1, int(v * SWAP.get(p, (p, 1))[1]))] for a, b, c, p, v in j["notes"]]
         if k == "dr" and t["gm"] != 25:  # a real kit, hit by hit; 25 is the 808, which should sound like a machine
             hits = [[round(s.sec_of(b) + .25, 4), p, v] for b, dd, p, v in ns]; y, miss, seen = kits.play(os.path.basename(t["exs"])[:-4], hits, L, s.bpm); y *= min(1, .9 / np.abs(y).max())
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", "44100", "-ac", "2", "-i", "-", "-c:a", "pcm_f32le", f"{d}/{k}-dry.wav"], input=y.astype(np.float32).tobytes(), check=True)
@@ -67,11 +72,14 @@ def play(n):
             open(f"{d}/{k}.json", "w").write(json.dumps(j)); print(f"  {len(hits)} drum hits from {len(seen)} recordings" + (f", none for {miss}" if miss else "")); exs = t["exs"]
         if k == "smp":  # a sample of one of our own songs
             import chop; made = chop.stem(s, f"{d}/{k}-dry.wav", L); open(f"{d}/{k}.json", "w").write(json.dumps(j)); print(f"  {made[0]} cuts from our own record, {made[1]} different"); exs = "our own record"
-        alone = k == "dr" and t["gm"] == 25 or not exs  # anything without a recording of its own
+        made = k != "smp" and k != "dr" and t["gm"] in synth.CAN  # an organ or a synth: worked out here, see synth.py
+        alone = not exs and not made  # anything without a recording of its own: only this still opens GarageBand
         if alone: stem(s, k, f"{d}/{k}-dry.wav"); open(f"{d}/{k}.json", "w").write(json.dumps(j)); exs = "GarageBand's own"
         if k in ("ld", "so", "sx") and (24 <= t["gm"] < 32 or 64 <= t["gm"] < 68) and not alone:
             hn, pb = hands(s, k, ns, j["pb"]); j["pb"] = j["pb"] or pb; j["notes"] = [[k, round(s.sec_of(b) + .25, 4), round(max(.05, s.sec_of(b + dd) - s.sec_of(b)), 4), p + down, v] for b, dd, p, v in hn]
         new = json.dumps(j); same = os.path.exists(f"{d}/{k}-dry.wav") and os.path.exists(f"{d}/{k}.json") and open(f"{d}/{k}.json").read() == new
+        if made and not (same and os.path.exists(f"{d}/{k}-dry.wav.syn")): open(f"{d}/{k}.json", "w").write(new); synth.play(j, t["gm"], f"{d}/{k}-dry.wav"); open(f"{d}/{k}-dry.wav.syn", "w"); same = True
+        same = same or made; exs = exs or made and "our own synth"
         if not same: open(f"{d}/{k}.json", "w").write(new); r = subprocess.run(["build/render", f"{d}/{k}.json", f"{d}/{k}-dry.wav"], capture_output=True, text=True)
         if not same and r.returncode or not same and "fallback" in r.stdout: sys.exit(f"  {k}: {exs} did not load")
         if cab: ff("-i", CAB.format(cab), "-af", "aformat=channel_layouts=stereo,atrim=start=0:end=0.12", "-ar", "44100", f"{d}/cab.wav"); ff("-i", f"{d}/{k}-dry.wav", "-i", f"{d}/cab.wav", "-filter_complex", f"[0]{fx}[a];[a][1]afir=dry=1:wet=1,lowpass=f=6500[o]", "-map", "[o]", "-ar", "44100", "-c:a", "pcm_f32le", f"{d}/{k}-fx.wav")
