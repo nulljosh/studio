@@ -14,7 +14,7 @@ import SwiftUI
             if library.shelves.count > 1 {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) { chip("All", ""); ForEach(library.shelves, id: \.self) { chip($0, $0) } }.padding(.horizontal, 16)
-                }.padding(.bottom, 8)
+                }.padding(.vertical, 8)
             }
             if let t = library.trouble { Label(t, systemImage: "wifi.slash").font(.subheadline).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 16).padding(.bottom, 8) }
             if list.isEmpty {
