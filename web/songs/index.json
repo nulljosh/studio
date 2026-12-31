@@ -252,6 +252,15 @@
   "bpm": 166
  },
  {
+  "id": "clash",
+  "title": "Padlock on the Pool",
+  "like": "The Clash",
+  "about": "Forty kids and one locked pool.",
+  "shelf": "Rock",
+  "seconds": 163,
+  "bpm": 148
+ },
+ {
   "id": "cohen",
   "title": "The Salt Was the Bishop",
   "like": "Leonard Cohen",
@@ -457,6 +466,15 @@
   "shelf": "Folk",
   "seconds": 232,
   "bpm": 86
+ },
+ {
+  "id": "joydivision",
+  "title": "Glove on the Railing",
+  "like": "Joy Division",
+  "about": "A lost glove outside the mill.",
+  "shelf": "Rock",
+  "seconds": 170,
+  "bpm": 136
  },
  {
   "id": "kanye",
@@ -675,6 +693,15 @@
   "bpm": 112
  },
  {
+  "id": "pixies",
+  "title": "The Leg Grew a Leaf",
+  "like": "Pixies",
+  "about": "A wooden leg comes into leaf.",
+  "shelf": "Rock",
+  "seconds": 153,
+  "bpm": 138
+ },
+ {
   "id": "queen",
   "title": "Paper Crown on Boxing Day",
   "like": "Queen",
@@ -702,6 +729,15 @@
   "bpm": 92
  },
  {
+  "id": "rem",
+  "title": "They Spelled It Wrong",
+  "like": "R.E.M.",
+  "about": "A water tower with one extra E.",
+  "shelf": "Rock",
+  "seconds": 168,
+  "bpm": 126
+ },
+ {
   "id": "sabbath",
   "title": "Nobody Moves the Anvil",
   "like": "Black Sabbath",
@@ -727,6 +763,15 @@
   "shelf": "Jazz and film",
   "seconds": 137,
   "bpm": 126
+ },
+ {
+  "id": "smiths",
+  "title": "Hot Water Bottle at the Dance",
+  "like": "The Smiths",
+  "about": "A hot water bottle goes dancing.",
+  "shelf": "Rock",
+  "seconds": 174,
+  "bpm": 122
  },
  {
   "id": "sonicyouth",
@@ -790,6 +835,15 @@
   "shelf": "Rock",
   "seconds": 184,
   "bpm": 104
+ },
+ {
+  "id": "talkingheads",
+  "title": "I Bought a Label Maker",
+  "like": "Talking Heads",
+  "about": "A label nobody will read him.",
+  "shelf": "Rock",
+  "seconds": 181,
+  "bpm": 116
  },
  {
   "id": "theband",
