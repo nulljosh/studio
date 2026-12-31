@@ -270,6 +270,15 @@
   "bpm": 88
  },
  {
+  "id": "cure",
+  "title": "Balloon on the Ceiling",
+  "like": "The Cure",
+  "about": "A birthday balloon slowly comes down.",
+  "shelf": "Rock",
+  "seconds": 221,
+  "bpm": 104
+ },
+ {
   "id": "daftpunk",
   "title": "Still Blinking Twelve",
   "like": "Daft Punk",
@@ -700,6 +709,15 @@
   "shelf": "Rock",
   "seconds": 153,
   "bpm": 138
+ },
+ {
+  "id": "police",
+  "title": "Change for the Meter",
+  "like": "The Police",
+  "about": "Coins in a stranger's parking meter.",
+  "shelf": "Rock",
+  "seconds": 176,
+  "bpm": 142
  },
  {
   "id": "queen",

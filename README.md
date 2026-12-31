@@ -52,6 +52,7 @@ They are in [`web/songs`](web/songs): an MP3 and a MIDI file each. Open the MIDI
 | [One Good Hubcap](web/songs/chuckberry.mp3) | Chuck Berry | 3:29 |
 | [Padlock on the Pool](web/songs/clash.mp3) | The Clash | 2:43 |
 | [The Salt Was the Bishop](web/songs/cohen.mp3) | Leonard Cohen | 3:42 |
+| [Balloon on the Ceiling](web/songs/cure.mp3) | The Cure | 3:41 |
 | [Still Blinking Twelve](web/songs/daftpunk.mp3) | Daft Punk | 3:12 |
 | [Four Minutes Fast](web/songs/dilla.mp3) | J Dilla | 3:25 |
 | [Water in the Basement](web/songs/djshadow.mp3) | DJ Shadow | 3:59 |
@@ -100,6 +101,7 @@ They are in [`web/songs`](web/songs): an MP3 and a MIDI file each. Open the MIDI
 | [Raymond Still Has My Ladder](web/songs/paulsimon.mp3) | Paul Simon | 3:09 |
 | [Nobody Mentions the Suitcase](web/songs/petty.mp3) | Tom Petty | 3:55 |
 | [The Leg Grew a Leaf](web/songs/pixies.mp3) | Pixies | 2:33 |
+| [Change for the Meter](web/songs/police.mp3) | The Police | 2:56 |
 | [Paper Crown on Boxing Day](web/songs/queen.mp3) | Queen | 4:18 |
 | [My Statue Faces the Car Wash](web/songs/randynewman.mp3) | Randy Newman | 3:51 |
 | [Bring Your Own Bucket](web/songs/ratm.mp3) | Rage Against the Machine | 4:08 |
