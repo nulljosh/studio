@@ -129,15 +129,18 @@ import SwiftUI
         var made: Lane?
         if !empty {
             let mine = Set(p.lanes.compactMap(\.from)), shelf = library.songs.first { mine.contains($0.id) }?.shelf
-            var near: (Study, Int)?   // nobody plays it? then a part from the same family, on the sound you asked for
+            var near: [(Study, Int)] = [], spare: [(Study, Int)] = []   // spare: any busy piano or guitar, for sounds few songs use.  Near: nobody plays it? then a part from the same family, on the sound you asked for
+            let enough = 32   // some parts only play in one section, which sounds like nothing was added. Keep the busiest, stop at one that really plays
+            func keep(_ l: Lane) { if l.notes.count > made?.notes.count ?? 0 { made = l } }
             func part(_ x: Study, _ k: Int) async -> Lane { let seed = UInt64.random(in: 1...999_999); return await Task.detached { () -> Lane in var w = Writer(main: x, seed: seed); return w.lane(k, of: x, in: p) }.value }
-            for s in library.songs.shuffled().sorted(by: { ($0.shelf == shelf ? 0 : 1) < ($1.shelf == shelf ? 0 : 1) }).prefix(14) {
+            for s in library.songs.shuffled().sorted(by: { ($0.shelf == shelf ? 0 : 1) < ($1.shelf == shelf ? 0 : 1) }).prefix(36) {
                 guard let x = try? await library.study(s.id), x.meter == p.meter else { continue }
-                if near == nil, let k = x.tracks.firstIndex(where: { $0.kind != .lead && ($0.kind == v.kind || (v.kind == .lead && $0.kind == .horns)) && $0.notes.count > 40 }) { near = (x, k) }
+                if near.count < 6, let k = x.tracks.firstIndex(where: { $0.kind != .lead && ($0.kind == v.kind || (v.kind == .lead && $0.kind == .horns)) && $0.notes.count > 40 }) { near.append((x, k)) }
+                if spare.count < 6, let k = x.tracks.firstIndex(where: { ($0.kind == .keys || $0.kind == .guitar) && $0.notes.count > 200 }) { spare.append((x, k)) }
                 guard let k = x.tracks.firstIndex(where: { $0.kind != .lead && Voice(gm: $0.gm, kind: $0.kind) == v && $0.notes.count > 40 }) else { continue }
-                made = await part(x, k); if made?.notes.isEmpty == false { break }
+                keep(await part(x, k)); if made?.notes.count ?? 0 >= enough { break }
             }
-            if made == nil || made!.notes.isEmpty, let near { made = await part(near.0, near.1); made?.voice = v; made?.kind = v.kind }
+            for (x, k) in near + (v == .drums ? [] : spare) where made?.notes.count ?? 0 < enough { var l = await part(x, k); l.voice = v; l.kind = v.kind; keep(l) }
         }
         let has = made?.notes.isEmpty == false; var l = has ? made! : Lane(name: v.rawValue, kind: v.kind, voice: v, notes: []); l.name = Self.fresh(v.rawValue, p); l.volume = max(0.35, l.volume)
         change { p in p.lanes.insert(l, at: p.lanes.last?.kind == .drums ? p.lanes.count - 1 : p.lanes.count) }; return has

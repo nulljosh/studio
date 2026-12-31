@@ -91,9 +91,9 @@ import SwiftUI
                         Menu(drums?.like ?? "The same artist") { Button("The same artist") { drums = nil }; ForEach(library.songs.sorted { $0.like < $1.like }) { s in Button(s.like) { drums = s } } }.fixedSize()
                     }.font(.subheadline)
                     Button { guard let style else { return }; player.pause(); Task { if await band.write(like: style, drums: drums, library: library), let id = band.project?.id { dismiss(); made(id) } } } label: {
-                        HStack(spacing: 8) { if band.busy { ProgressView().controlSize(.small) }; Text(style.map { "Write one like \($0.like)" } ?? "Pick an artist").lineLimit(1).minimumScaleFactor(0.7) }.font(.headline).frame(maxWidth: .infinity, minHeight: 36)
-                    }.buttonStyle(.borderedProminent).controlSize(.large).foregroundStyle(style == nil ? Color.secondary : Color("OnAccent")).disabled(style == nil || band.busy)
-                }.padding(16).background(.bar)
+                        HStack(spacing: 8) { if band.busy { ProgressView().controlSize(.small) }; Text(style.map { "Write one like \($0.like)" } ?? "Pick an artist").lineLimit(1).minimumScaleFactor(0.7) }.font(.headline).foregroundStyle(style == nil ? Color.primary : Color("OnAccent")).frame(maxWidth: .infinity, minHeight: 48).background(style == nil ? Color.primary.opacity(0.1) : Color("AccentColor"), in: Capsule()).contentShape(Capsule())
+                    }.buttonStyle(.plain).disabled(band.busy).accessibilityHint(style == nil ? "Choose one from the pictures above first" : "")
+                }.padding(16).background(.background)
             }
             #if os(iOS)
             .navigationTitle("Who should it sound like?")

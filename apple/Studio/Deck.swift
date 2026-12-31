@@ -21,6 +21,14 @@ import SwiftUI
     @EnvironmentObject private var library: Library
     private let close: (() -> Void)?
     init(close: (() -> Void)? = nil) { self.close = close }
+    /// beside the songs on an iPad it stops below the clock and battery, which are black there and would vanish
+    private var under: Edge.Set {
+        #if os(iOS)
+        return close == nil ? [.bottom, .horizontal] : .all
+        #else
+        return .all
+        #endif
+    }
     var body: some View {
         VStack(spacing: 0) {
             if let close {
@@ -46,7 +54,7 @@ import SwiftUI
         }
         .foregroundStyle(.white)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.deck.ignoresSafeArea())
+        .background(Color.deck.ignoresSafeArea(edges: under))
         .environment(\.colorScheme, .dark)
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
     }

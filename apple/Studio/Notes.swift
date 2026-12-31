@@ -23,7 +23,7 @@ import SwiftUI
                     let bars = g.size.width > 700 ? 4 : 2, pages = max(1, (p.bars + bars - 1) / bars), at = min(page, pages - 1)
                     VStack(spacing: 0) {
                         grid(p, l, from: Double(at * bars * p.meter), beats: Double(bars * p.meter)).padding(.bottom, 8)
-                        turn(p, at: at, pages: pages, bars: bars); tools(l, wide: g.size.width > 700)
+                        turn(p, at: at, pages: pages, bars: bars); tools(l)
                     }.onAppear { if !turned { turned = true; page = Int(Rehearsal.edit != nil ? 6 : band.beat / Double(p.meter)) / bars } }
                 }
                 .foregroundStyle(.white).background(Color.deck.ignoresSafeArea())
@@ -119,16 +119,23 @@ import SwiftUI
             Button { page = min(pages - 1, at + 1); chosen = nil } label: { Image(systemName: "chevron.right").frame(width: 44, height: 44).contentShape(Rectangle()) }.disabled(at == pages - 1).accessibilityLabel("Later bars")
         }.buttonStyle(.plain).padding(.horizontal, 8)
     }
-    private func tools(_ l: Lane, wide: Bool) -> some View {
+    private func tools(_ l: Lane) -> some View {
         VStack(spacing: 8) {
-            HStack(spacing: 12) {
-                if l.kind != .drums { Menu { Picker("Instrument", selection: Binding(get: { l.voice }, set: { v in band.change { $0.lanes[lane].voice = v } })) { ForEach(Voice.allCases.filter { $0 != .drums }) { Text($0.rawValue).tag($0) } } } label: { Label(l.voice.rawValue, systemImage: "pianokeys").lineLimit(1) }.fixedSize() }
-                Menu { Picker("Grid", selection: $snap) { Text("Beat").tag(1.0); Text("Half beat").tag(0.5); Text("Quarter beat").tag(0.25); Text("Triplet").tag(1.0 / 3) } } label: { Label(snap == 1 ? "Beat" : snap == 0.5 ? "Half" : snap == 0.25 ? "Quarter" : "Triplet", systemImage: "square.grid.3x3") }.fixedSize()
-                Menu { Button("Copy track") { band.copy(lane); dismiss() }; Button("Clear notes") { chosen = nil; band.change { $0.lanes[lane].notes = [] } }; Button("Delete track", role: .destructive) { dismiss(); band.remove(lane) } } label: { Label("Track", systemImage: "ellipsis.circle") }.fixedSize()
-                Spacer(minLength: 0)
-                if l.from != nil { Button { chosen = nil; Task { await band.again(lane, library: library) } } label: { Label("New take", systemImage: "dice") }.buttonStyle(.borderedProminent).foregroundStyle(Color("OnAccent")).disabled(band.busy) }
-            }
+            ViewThatFits(in: .horizontal) { buttons(l, tight: false); buttons(l, tight: true) }
             HStack(spacing: 8) { Image(systemName: "speaker.wave.2.fill").foregroundStyle(Color.deckSoft).accessibilityHidden(true); Volume(i: lane, lane: l) }
         }.font(.subheadline.weight(.semibold)).padding(.horizontal, 16).padding(.vertical, 12)
+    }
+    @ViewBuilder private func tag(_ name: String, _ icon: String, tight: Bool) -> some View {
+        if tight { Label(name, systemImage: icon).labelStyle(.iconOnly).frame(width: 44, height: 44).contentShape(Rectangle()) } else { Label(name, systemImage: icon) }
+    }
+    /// tight: a phone has no room for every word, so two of the buttons are only pictures there
+    private func buttons(_ l: Lane, tight: Bool) -> some View {
+            HStack(spacing: tight ? 4 : 12) {
+                if l.kind != .drums { Menu { Picker("Instrument", selection: Binding(get: { l.voice }, set: { v in band.change { $0.lanes[lane].voice = v } })) { ForEach(Voice.allCases.filter { $0 != .drums }) { Text($0.rawValue).tag($0) } } } label: { Label(l.voice.rawValue, systemImage: "pianokeys").lineLimit(1) }.fixedSize(horizontal: !tight, vertical: true) }
+                Menu { Picker("Grid", selection: $snap) { Text("Beat").tag(1.0); Text("Half beat").tag(0.5); Text("Quarter beat").tag(0.25); Text("Triplet").tag(1.0 / 3) } } label: { tag(snap == 1 ? "Beat" : snap == 0.5 ? "Half" : snap == 0.25 ? "Quarter" : "Triplet", "square.grid.3x3", tight: tight) }.fixedSize()
+                Menu { Button("Copy track") { band.copy(lane); dismiss() }; Button("Clear notes") { chosen = nil; band.change { $0.lanes[lane].notes = [] } }; Button("Delete track", role: .destructive) { dismiss(); band.remove(lane) } } label: { tag("Track", "ellipsis.circle", tight: tight) }.fixedSize()
+                Spacer(minLength: 0)
+                if l.from != nil { Button { chosen = nil; Task { await band.again(lane, library: library) } } label: { Label("New take", systemImage: "dice").lineLimit(1).fixedSize() }.buttonStyle(.borderedProminent).foregroundStyle(Color("OnAccent")).disabled(band.busy) }
+            }
     }
 }

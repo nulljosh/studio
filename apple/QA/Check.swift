@@ -84,6 +84,9 @@ import SwiftUI
         let kind = { (p: Project, k: Kind) in p.lanes.first { $0.kind == k } }
         await ask("a bit faster") { $1.bpm > $0.bpm }; await ask("make it sadder") { !$0.minor && $1.minor }; await ask("no drums in the bridge") { kind($1, .drums)!.notes.count < kind($0, .drums)!.notes.count }
         await ask("change the piano to an organ") { a, b in b.lanes.first { $0.name == "Piano" }?.voice == .organ }; await ask("add a flute") { $1.lanes.count == $0.lanes.count + 1 && $1.lanes.contains { $0.voice == .flute && $0.notes.count > 20 } }
+        // a new part is picked by chance, so once proves nothing: every sound, four times each
+        var thin: [String] = []; for v in Voice.allCases { for _ in 0..<4 { let was = band.project!; _ = await band.add(v, library: library); let n = band.project!.lanes.first { l in !was.lanes.contains { $0.id == l.id } }?.notes.count ?? 0; if n <= 20 { thin.append("\(v.rawValue) \(n)") }; band.undo() } }
+        say(thin.isEmpty, "every new track really plays: \(Voice.allCases.count) sounds, four times each \(thin.joined(separator: ", "))")
         await ask("give me a different bass line") { kind($1, .bass)!.notes != kind($0, .bass)!.notes }; await ask("drums like Drake") { kind($1, .drums)!.from == "drake" }; await ask("turn the guitars down a little and the bass up") { kind($1, .guitar)!.volume < kind($0, .guitar)!.volume && kind($1, .bass)!.volume > kind($0, .bass)!.volume }
         await ask("bigger chorus please") { $1.lanes.map(\.notes.count).reduce(0, +) > $0.lanes.map(\.notes.count).reduce(0, +) }; await ask("fold my laundry") { $0.lanes == $1.lanes }
         // tracks, names, saving

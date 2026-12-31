@@ -11,12 +11,12 @@ import SwiftUI
     @State private var follow = -1
     @State private var naming: Project?
     private struct Sent: Identifiable { let url: URL; var id: URL { url } }
-    private let row = 72.0, ruler = 32.0
+    private let ruler = 32.0
     var body: some View {
         GeometryReader { g in
             let side = g.size.width > 700 ? 248.0 : 124.0
             VStack(spacing: 0) {
-                if let p = band.project { tracks(p, side); AskBar(); transport(p, wide: g.size.width > 700) }
+                if let p = band.project { tracks(p, side, row: tall(g.size.height, p.lanes.count)); AskBar(); transport(p, wide: g.size.width > 700) }
             }
         }
         .foregroundStyle(.white).background(Color.deck.ignoresSafeArea()).environment(\.colorScheme, .dark).dynamicTypeSize(...DynamicTypeSize.accessibility1)
@@ -36,12 +36,17 @@ import SwiftUI
         }
         .modifier(Rename(project: $naming))
         .onChange(of: band.project?.changed) { _ in file = nil }
-        .sheet(isPresented: Binding(get: { editing != nil && band.project?.lanes.indices.contains(editing ?? -1) == true }, set: { if !$0 { editing = nil } })) { if let editing { Notes(lane: editing).fontDesign(.rounded).tint(Color("AccentColor")) } }
+        .modifier(Editor(open: Binding(get: { editing != nil && band.project?.lanes.indices.contains(editing ?? -1) == true }, set: { if !$0 { editing = nil } }), lane: editing))
         .alert("Something went wrong", isPresented: Binding(get: { band.trouble != nil }, set: { if !$0 { band.trouble = nil } })) { Button("OK") {} } message: { Text(band.trouble ?? "") }
         .onAppear { band.shown = true }.onDisappear { band.close() }
     }
 
-    private func tracks(_ p: Project, _ side: Double) -> some View {
+    /// Tracks grow to fill a big screen, and scroll on a small one
+    private func tall(_ height: Double, _ count: Int) -> Double {
+        let room: Double = height - 144 - ruler - 48
+        return max(72, min(128, (room / Double(max(1, count)) - 2).rounded(.down)))
+    }
+    private func tracks(_ p: Project, _ side: Double, row: Double) -> some View {
         let beat = bar / Double(p.meter), wide = p.beats * beat
         return ScrollView(.vertical) {
             HStack(alignment: .top, spacing: 0) {
@@ -90,6 +95,20 @@ import SwiftUI
             }.buttonStyle(.plain).background(.white.opacity(0.08), in: Capsule())
         }.padding(.horizontal, 16).padding(.vertical, 8).background(Color.deck)
     }
+}
+
+/// The notes fill the screen on iPhone and iPad, so dragging a note down never closes them. A Mac shows them in a sheet
+@MainActor private struct Editor: ViewModifier {
+    @Binding var open: Bool
+    let lane: Int?
+    func body(content: Content) -> some View {
+        #if os(iOS)
+        content.fullScreenCover(isPresented: $open) { notes }
+        #else
+        content.sheet(isPresented: $open) { notes }
+        #endif
+    }
+    @ViewBuilder private var notes: some View { if let lane { Notes(lane: lane).fontDesign(.rounded).tint(Color("AccentColor")) } }
 }
 
 @MainActor private struct Head: View {
