@@ -23,6 +23,6 @@ else:
     ids = sys.argv[1:] or [x["id"] for x in json.load(open(f"{HERE}/web/songs/index.json"))]
     for i, d in enumerate(ids):
         big = f"{HERE}/shots/cover.png"; draw(i + 1, "?id=" + d, 600, 600, big)
-        for size, end in ((800, ""), (400, "-s")): subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "82", "-z", str(size), str(size), big, "--out", f"{OUT}/{d}{end}.jpg"], check=True, stdout=subprocess.DEVNULL)
+        for size, end in ((800, ""), (400, "-s")): subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "70", "-z", str(size), str(size), big, "--out", f"{OUT}/{d}{end}.jpg"], check=True, stdout=subprocess.DEVNULL)
     print(len(ids), "covers")
 s.stdin.close()
