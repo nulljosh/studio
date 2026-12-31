@@ -63,7 +63,7 @@
     const now = audio.currentTime, song = songs[at], full = song.seconds, t = now * 100;
     $("clock").textContent = `${clock(now)} / ${clock(full)}`;
     if (document.activeElement !== $("seek") || !dragging) $("seek").value = now / full * 1000;
-    $("seek").style.setProperty("--at", `${now / full * 100}%`);
+    $("seek").style.setProperty("--at", `${now / full * 100}%`); $("mini").style.setProperty("--at", `${now / full * 100}%`);
     $("seek").setAttribute("aria-valuetext", `${clock(now)} of ${clock(full)}`);
     if (!score) return;
     const part = score.parts[Math.max(0, latest(score.parts, t))]; $("part").textContent = part[1];
@@ -80,10 +80,10 @@
     at = (i + songs.length) % songs.length;
     const song = songs[at], ticket = ++wanted;
     score = null; audio.src = `/songs/${song.id}.mp3`; dragging = false;
-    $("title").textContent = song.title; $("like").textContent = `In the style of ${song.like}`; $("mini-title").textContent = song.title; $("cover").src = $("mini-cover").src = small(song);
+    $("title").textContent = song.title; $("like").textContent = `In the style of ${song.like}`; $("mini-title").textContent = song.title; $("mini-like").textContent = `In the style of ${song.like}`; $("cover").src = $("mini-cover").src = small(song);
     $("line").textContent = "\u00a0"; $("next").textContent = song.about || "\u00a0"; $("part").textContent = "";
     document.querySelectorAll(".tape button").forEach(b => b.setAttribute("aria-current", +b.dataset.i === at));
-    if (start) audio.play().catch(stopped);
+    if (start) { audio.play().catch(stopped); history.replaceState(null, "", `?song=${song.id}`); } // so the address can be shared
     if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: song.title, artist: `In the style of ${song.like}`, album: "Mixtape", artwork: [{ src: `/covers/${song.id}.jpg`, sizes: "800x800", type: "image/jpeg" }] });
     const answer = await fetch(`/songs/${song.id}.json`);
     if (!answer.ok) throw new Error(`no notes for ${song.id}`);
@@ -91,14 +91,34 @@
     if (ticket === wanted) { score = data; show(); if (!start) $("next").textContent = song.about; }
   }
   function stopped(error) { if (error.name !== "AbortError") { $("line").textContent = "This song wouldn't play."; $("next").textContent = "Check your connection and press play again."; } }
+
+  // Finding a song: words typed in the box, and one kind of music. Next and back stay inside what is showing.
+  let shelf = "", shown = [];
+  const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  function find() {
+    const words = plain($("look").value).split(/\s+/).filter(Boolean);
+    shown = songs.map((_, i) => i).filter(i => { const s = songs[i], all = plain(`${s.title} ${s.like} ${s.about} ${s.shelf}`); return (!shelf || s.shelf === shelf) && words.every(w => all.includes(w)); });
+    const see = new Set(shown); [...$("tape").children].forEach((li, i) => { li.hidden = !see.has(i); });
+    for (const b of $("shelves").children) b.setAttribute("aria-pressed", b.dataset.shelf === shelf);
+    $("none").hidden = shown.length > 0; $("count").textContent = shown.length ? `${shown.length} ${shown.length === 1 ? "song" : "songs"}` : "";
+  }
+  function step(by) { const list = shown.length ? shown : songs.map((_, i) => i), i = list.indexOf(at); return i < 0 ? list[0] : list[(i + by + list.length) % list.length]; }
+  $("look").oninput = find;
+  $("all").onclick = () => { $("look").value = ""; shelf = ""; find(); $("look").focus(); };
+  $("any").onclick = () => { const list = (shown.length > 1 ? shown : songs.map((_, i) => i)).filter(i => i !== at); choose(list[Math.floor(Math.random() * list.length)], true); };
+  $("share").onclick = async () => {
+    const s = songs[at], link = { title: s.title, text: `${s.title}. In the style of ${s.like}.`, url: `${location.origin}/?song=${s.id}` };
+    try { if (navigator.share) return await navigator.share(link); await navigator.clipboard.writeText(link.url); $("next").textContent = "Link copied."; $("share").setAttribute("aria-label", "Link copied"); setTimeout(() => $("share").setAttribute("aria-label", "Share this song"), 2500); } catch {}
+  };
+
   const toggle = () => audio.paused ? audio.play().catch(stopped) : audio.pause();
 
   let dragging = false;
   $("seek").addEventListener("input", e => { dragging = true; audio.currentTime = e.target.value / 1000 * songs[at].seconds; show(); });
   $("seek").addEventListener("change", () => { dragging = false; });
   for (const id of ["play", "mini-play"]) $(id).onclick = toggle;
-  for (const id of ["skip", "mini-skip"]) $(id).onclick = () => choose(at + 1, true);
-  $("back").onclick = () => { if (audio.currentTime > 4) { audio.currentTime = 0; show(); } else choose(at - 1, !audio.paused); };
+  for (const id of ["skip", "mini-skip"]) $(id).onclick = () => choose(step(1), true);
+  $("back").onclick = () => { if (audio.currentTime > 4) { audio.currentTime = 0; show(); } else choose(step(-1), !audio.paused); };
   roll.onclick = toggle;
   const deck = $("deck"); let away = false;
   const mini = () => document.body.classList.toggle("playing-away", away && !audio.paused);
@@ -109,12 +129,12 @@
   audio.addEventListener("play", () => { for (const id of ["play", "mini-play"]) { icon($(id), "pause"); $(id).setAttribute("aria-label", "Pause"); } mark(); mini(); if (!frame) run(); });
   audio.addEventListener("pause", () => { for (const id of ["play", "mini-play"]) { icon($(id), "play"); $(id).setAttribute("aria-label", "Play"); } mark(); mini(); });
   audio.addEventListener("seeked", show);
-  audio.addEventListener("ended", () => choose(at + 1, true));
+  audio.addEventListener("ended", () => choose(step(1), true));
   audio.addEventListener("error", () => { if (audio.currentSrc) stopped({ name: "load" }); });
   const mark = () => document.querySelectorAll(".tape button").forEach(b => icon(b, +b.dataset.i === at && !audio.paused ? "pause" : "play"));
   addEventListener("resize", draw);
   addEventListener("keydown", e => { if (e.code === "Space" && e.target === document.body) { e.preventDefault(); toggle(); } });
-  if ("mediaSession" in navigator) { navigator.mediaSession.setActionHandler("nexttrack", () => choose(at + 1, true)); navigator.mediaSession.setActionHandler("previoustrack", () => choose(at - 1, true)); }
+  if ("mediaSession" in navigator) { navigator.mediaSession.setActionHandler("nexttrack", () => choose(step(1), true)); navigator.mediaSession.setActionHandler("previoustrack", () => choose(step(-1), true)); }
 
   fetch("/songs/index.json").then(r => r.json()).then(list => {
     songs = list;
@@ -126,6 +146,8 @@
       b.onclick = () => i === at && (audio.currentTime || !audio.paused) ? toggle() : choose(i, true);
       li.append(b); $("tape").append(li);
     });
-    return choose(0, false);
+    for (const name of ["", ...new Set(songs.map(s => s.shelf).sort())]) { const b = document.createElement("button"); b.dataset.shelf = name; b.textContent = name || "All"; b.onclick = () => { shelf = name; find(); }; $("shelves").append(b); }
+    find();
+    return choose(Math.max(0, songs.findIndex(s => s.id === new URLSearchParams(location.search).get("song"))), false);
   }).catch(() => { $("title").textContent = "The songs didn't load"; $("like").textContent = "Reload the page to try again."; });
 })();

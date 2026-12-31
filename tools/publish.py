@@ -3,7 +3,7 @@ For each song in studio/songs it copies the MP3 and writes the notes, sections a
 import importlib, json, os, re, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ARGS = sys.argv[1:]; HOLD = ARGS[ARGS.index('--hold') + 1:] if '--hold' in ARGS else []; ARGS = ARGS[:ARGS.index('--hold')] if '--hold' in ARGS else ARGS; SRC = os.path.abspath(ARGS[0]) if ARGS else f"{HERE}/studio/build"
 os.chdir(f"{HERE}/studio"); sys.path[:0] = ["songs", "."]; OUT = f"{HERE}/web/songs"; os.makedirs(OUT, exist_ok=True); LATE = .25  # each recording starts a quarter second in
-BLURB = json.load(open(f"{HERE}/studio/about.json"))  # one line a song
+BLURB = json.load(open(f"{HERE}/studio/about.json")); SHELF = json.load(open(f"{HERE}/studio/shelves.json"))  # one line a song, and the kind of music it is
 def kind(k, t):
     g = t["gm"]
     if k == "ld": return "lead"
@@ -37,6 +37,6 @@ for f in sorted(os.listdir("songs")):
         parts.append([at(t0), name]); lines = [x.strip() for x in w.strip().splitlines() if x.strip() and not x.strip().startswith("(")]
         for i, x in enumerate(lines): words.append([at(t0 + i * bars * s.m / len(lines)), at(t0 + (i + 1) * bars * s.m / len(lines)), x])
     who = s.by.replace("In the spirit of ", ""); json.dump({"tracks": tracks, "parts": parts, "words": words}, open(f"{OUT}/{n}.json", "w"), separators=(",", ":")); s.midi(f"{OUT}/{n}.mid")
-    index.append({"id": n, "title": s.title, "like": who, "about": BLURB.get(n, ""), "seconds": round(sec), "bpm": round(s.bpm)}); print(f"{n:11} {s.title} ({who}) {sec:.0f}s, {len(tracks)} tracks, {len(words)} lines")
+    index.append({"id": n, "title": s.title, "like": who, "about": BLURB.get(n, ""), "shelf": SHELF[n], "seconds": round(sec), "bpm": round(s.bpm)}); print(f"{n:11} {s.title} ({who}) {sec:.0f}s, {len(tracks)} tracks, {len(words)} lines")
 ORDER = ["mayer", "drake", "dylan", "wilco", "stevie", "toliver", "beatles", "polite", "prince", "radiohead", "crows", "clairo"]; index.sort(key=lambda x: ORDER.index(x["id"]) if x["id"] in ORDER else 99)
 json.dump(index, open(f"{OUT}/index.json", "w"), indent=1); print(len(index), "songs")

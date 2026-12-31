@@ -4,6 +4,7 @@
   "title": "Half a Mile of Headlights",
   "like": "John Mayer",
   "about": "Late-night drive, clean guitar.",
+  "shelf": "Rock",
   "seconds": 232,
   "bpm": 82
  },
@@ -12,6 +13,7 @@
   "title": "Winter Tires",
   "like": "Drake",
   "about": "Slow, cold and a bit lonely.",
+  "shelf": "Hip-hop",
   "seconds": 187,
   "bpm": 74
  },
@@ -20,6 +22,7 @@
   "title": "The Ferryman's Receipt",
   "like": "Bob Dylan",
   "about": "Waltz-time folk with a clarinet.",
+  "shelf": "Folk",
   "seconds": 237,
   "bpm": 126
  },
@@ -28,6 +31,7 @@
   "title": "Paper Weather",
   "like": "Wilco",
   "about": "Soft and sad, in a nice way.",
+  "shelf": "Rock",
   "seconds": 186,
   "bpm": 108
  },
@@ -36,6 +40,7 @@
   "title": "Sunday Shoes on Monday",
   "like": "Stevie Wonder",
   "about": "Clavinet, horns, sax solo.",
+  "shelf": "Soul",
   "seconds": 184,
   "bpm": 98
  },
@@ -44,6 +49,7 @@
   "title": "Keys to the Valet",
   "like": "Don Toliver",
   "about": "Hazy, late and smooth.",
+  "shelf": "Hip-hop",
   "seconds": 196,
   "bpm": 68
  },
@@ -52,6 +58,7 @@
   "title": "Postman's Holiday",
   "like": "The Beatles",
   "about": "Bright, bouncy, slightly silly.",
+  "shelf": "Rock",
   "seconds": 157,
   "bpm": 116
  },
@@ -60,6 +67,7 @@
   "title": "Polite",
   "like": "Kendrick Lamar",
   "about": "Hard drums, tense strings.",
+  "shelf": "Hip-hop",
   "seconds": 239,
   "bpm": 76
  },
@@ -68,6 +76,7 @@
   "title": "Velvet Traffic",
   "like": "Prince",
   "about": "Scratchy funk guitar and synths.",
+  "shelf": "Soul",
   "seconds": 144,
   "bpm": 112
  },
@@ -76,6 +85,7 @@
   "title": "Quiet Alarm",
   "like": "Radiohead",
   "about": "Uneasy guitars that keep climbing.",
+  "shelf": "Rock",
   "seconds": 182,
   "bpm": 132
  },
@@ -84,6 +94,7 @@
   "title": "Two Cups Out",
   "like": "Counting Crows",
   "about": "A bridge about two coffee cups.",
+  "shelf": "Rock",
   "seconds": 205,
   "bpm": 88
  },
@@ -92,6 +103,7 @@
   "title": "Soft Launch",
   "like": "Clairo",
   "about": "Quiet bedroom pop.",
+  "shelf": "Pop",
   "seconds": 191,
   "bpm": 84
  },
@@ -100,6 +112,7 @@
   "title": "Green Toothbrush",
   "like": "Amy Winehouse",
   "about": "He left it. She cleans taps.",
+  "shelf": "Soul",
   "seconds": 179,
   "bpm": 134
  },
@@ -108,6 +121,7 @@
   "title": "Tuxedo Due on Monday",
   "like": "Andr\u00e9 3000",
   "about": "A rented tux goes to the dentist.",
+  "shelf": "Hip-hop",
   "seconds": 173,
   "bpm": 116
  },
@@ -116,6 +130,7 @@
   "title": "Save Me the Corner Piece",
   "like": "Louis Armstrong",
   "about": "One pan, one corner piece.",
+  "shelf": "Jazz and film",
   "seconds": 159,
   "bpm": 108
  },
@@ -124,6 +139,7 @@
   "title": "Ninety Miles from the Beach",
   "like": "the Beach Boys",
   "about": "No ocean, just a garden hose.",
+  "shelf": "Rock",
   "seconds": 144,
   "bpm": 126
  },
@@ -132,6 +148,7 @@
   "title": "I Cut My Own Grass",
   "like": "Beyonc\u00e9",
   "about": "She starts the mower herself.",
+  "shelf": "Pop",
   "seconds": 199,
   "bpm": 100
  },
@@ -140,6 +157,7 @@
   "title": "Three Dots",
   "like": "Justin Bieber",
   "about": "Waiting on a text.",
+  "shelf": "Pop",
   "seconds": 200,
   "bpm": 100
  },
@@ -148,6 +166,7 @@
   "title": "Postcard from the Moon Hotel",
   "like": "David Bowie",
   "about": "A postcard from the moon.",
+  "shelf": "Rock",
   "seconds": 256,
   "bpm": 78
  },
@@ -156,6 +175,7 @@
   "title": "Still Blinking Twelve",
   "like": "Daft Punk",
   "about": "The VCR says it's midnight. Dance.",
+  "shelf": "Electronic",
   "seconds": 192,
   "bpm": 118
  },
@@ -164,6 +184,7 @@
   "title": "Who's Going to Do My Zipper",
   "like": "Etta James",
   "about": "A blue dress and nobody home.",
+  "shelf": "Soul",
   "seconds": 215,
   "bpm": 84
  },
@@ -172,6 +193,7 @@
   "title": "Separate Cars",
   "like": "Fleetwood Mac",
   "about": "Two exes, two cars, one road.",
+  "shelf": "Rock",
   "seconds": 186,
   "bpm": 118
  },
@@ -180,6 +202,7 @@
   "title": "Keeper of the Light",
   "like": "Pink Floyd",
   "about": "A lighthouse keeper, replaced.",
+  "shelf": "Rock",
   "seconds": 267,
   "bpm": 68
  },
@@ -188,6 +211,7 @@
   "title": "Sand in the Tent",
   "like": "Frank Ocean",
   "about": "Six-year-old sand on the living room floor.",
+  "shelf": "Soul",
   "seconds": 236,
   "bpm": 72
  },
@@ -196,6 +220,7 @@
   "title": "Bathtub in the Canal",
   "like": "Gorillaz",
   "about": "A sunk bathtub tells its story.",
+  "shelf": "Electronic",
   "seconds": 219,
   "bpm": 87
  },
@@ -204,6 +229,7 @@
   "title": "Lightning Asked Me In",
   "like": "Jimi Hendrix",
   "about": "Lightning pulls over and offers a ride.",
+  "shelf": "Rock",
   "seconds": 206,
   "bpm": 112
  },
@@ -212,6 +238,7 @@
   "title": "Who's Got the Broom",
   "like": "James Brown",
   "about": "The man who swept now owns it.",
+  "shelf": "Soul",
   "seconds": 179,
   "bpm": 112
  },
@@ -220,6 +247,7 @@
   "title": "Map of the Lake Road",
   "like": "Joni Mitchell",
   "about": "Open guitar and a flute.",
+  "shelf": "Folk",
   "seconds": 232,
   "bpm": 86
  },
@@ -228,6 +256,7 @@
   "title": "Good Shoes for Church",
   "like": "Kanye West",
   "about": "Chopped soul and church chords.",
+  "shelf": "Hip-hop",
   "seconds": 186,
   "bpm": 88
  },
@@ -236,6 +265,7 @@
   "title": "Overdue Since April",
   "like": "Lauryn Hill",
   "about": "She wants her library book back.",
+  "shelf": "Soul",
   "seconds": 218,
   "bpm": 92
  },
@@ -244,6 +274,7 @@
   "title": "Everybody Carried That Fridge",
   "like": "LCD Soundsystem",
   "about": "Six friends, one fridge, twenty years.",
+  "shelf": "Electronic",
   "seconds": 191,
   "bpm": 126
  },
@@ -252,6 +283,7 @@
   "title": "Laundry on a Sunday",
   "like": "Mac Miller",
   "about": "Lazy Sunday, jazzy keys.",
+  "shelf": "Hip-hop",
   "seconds": 182,
   "bpm": 78
  },
@@ -260,6 +292,7 @@
   "title": "Leave the Porch Light",
   "like": "Bob Marley",
   "about": "Slow reggae for a porch.",
+  "shelf": "Soul",
   "seconds": 235,
   "bpm": 76
  },
@@ -268,6 +301,7 @@
   "title": "Somebody Call My Mother",
   "like": "Marvin Gaye",
   "about": "Warm soul with a sax lead.",
+  "shelf": "Soul",
   "seconds": 213,
   "bpm": 94
  },
@@ -276,6 +310,7 @@
   "title": "Payphone at Two",
   "like": "Michael Jackson",
   "about": "A payphone that keeps ringing.",
+  "shelf": "Pop",
   "seconds": 165,
   "bpm": 116
  },
@@ -284,6 +319,7 @@
   "title": "Blue Hour, Fourth Floor",
   "like": "Miles Davis",
   "about": "No words. Trumpet, sax, piano.",
+  "shelf": "Jazz and film",
   "seconds": 160,
   "bpm": 126
  },
@@ -292,6 +328,7 @@
   "title": "My Father's Good Wrench",
   "like": "Neil Young",
   "about": "A wrench passed down.",
+  "shelf": "Folk",
   "seconds": 238,
   "bpm": 84
  },
@@ -300,6 +337,7 @@
   "title": "Picture Day",
   "like": "Nirvana",
   "about": "Quiet, then very loud.",
+  "shelf": "Rock",
   "seconds": 182,
   "bpm": 116
  },
@@ -308,6 +346,7 @@
   "title": "Save Me the Window Seat",
   "like": "Otis Redding",
   "about": "Horns, organ and a train seat.",
+  "shelf": "Soul",
   "seconds": 216,
   "bpm": 88
  },
@@ -316,6 +355,7 @@
   "title": "Last Bus to Saskatoon",
   "like": "Simon & Garfunkel",
   "about": "Two voices and a bus across the prairies.",
+  "shelf": "Folk",
   "seconds": 198,
   "bpm": 104
  },
@@ -324,6 +364,7 @@
   "title": "Leave the Bottle, Close the Blinds",
   "like": "Frank Sinatra",
   "about": "Last call with a big band.",
+  "shelf": "Jazz and film",
   "seconds": 137,
   "bpm": 126
  },
@@ -332,6 +373,7 @@
   "title": "Good for It",
   "like": "the Rolling Stones",
   "about": "He owes everybody money.",
+  "shelf": "Rock",
   "seconds": 157,
   "bpm": 122
  },
@@ -340,6 +382,7 @@
   "title": "Your Cat Still Likes Me",
   "like": "Sugar Ray",
   "about": "Sunny, and about a cat.",
+  "shelf": "Rock",
   "seconds": 184,
   "bpm": 104
  },
@@ -348,6 +391,7 @@
   "title": "Hold the Elevator",
   "like": "Justin Timberlake",
   "about": "Built for a dance floor.",
+  "shelf": "Pop",
   "seconds": 177,
   "bpm": 107
  },
@@ -356,6 +400,7 @@
   "title": "Ferris Wheel, 4 A.M.",
   "like": "Travis Scott",
   "about": "A carnival after closing time.",
+  "shelf": "Hip-hop",
   "seconds": 214,
   "bpm": 74
  },
@@ -364,6 +409,7 @@
   "title": "Kevin's Birthday Cake",
   "like": "Tyler, The Creator",
   "about": "Half price, with someone else's name.",
+  "shelf": "Hip-hop",
   "seconds": 209,
   "bpm": 86
  },
@@ -372,6 +418,7 @@
   "title": "The Wrong Coat",
   "like": "the Velvet Underground",
   "about": "He took the wrong coat home.",
+  "shelf": "Rock",
   "seconds": 171,
   "bpm": 112
  },
@@ -380,6 +427,7 @@
   "title": "Weathervane",
   "like": "Led Zeppelin",
   "about": "Starts on a porch, ends in a storm.",
+  "shelf": "Rock",
   "seconds": 202,
   "bpm": 90
  }
