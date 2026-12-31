@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matinee: short films they never made</title>
+<meta name="description" content="Original short films drawn in code, each in the style of one director. Watch one, then watch how every shot works.">
+<link rel="canonical" href="https://matinee.jaybulb.com/">
+<meta property="og:title" content="Matinee: short films they never made">
+<meta property="og:description" content="Original short films drawn in code, each in the style of one director.">
+<meta property="og:image" content="https://matinee.jaybulb.com/og.png">
+<meta property="og:url" content="https://matinee.jaybulb.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f2b5b0">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="touch.png">
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="mark" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="a" d="M3 12h34v5a3 3 0 0 0 0 6v5H3v-5a3 3 0 0 0 0-6z"/><path class="b" d="M16 14.500v11l10-5.500z"/></svg>Matinee</a>
+  <p>Films they never made.</p>
+</header>
+<main>
+  <h1 id="title"></h1>
+  <p class="like" id="like"></p>
+  <section class="room">
+    <div class="screen" id="screen">
+      <canvas id="film" role="img" aria-label="The film"></canvas>
+      <button id="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg>Play the film</button>
+      <div class="bar">
+        <button id="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M7 4.500v15l12.500-7.500z"/><path class="off" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg></button>
+        <span id="clock">0:00</span>
+        <button id="rig" class="pill" aria-pressed="false">Show the rig</button>
+        <button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ln" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+      </div>
+    </div>
+    <div class="reel" id="reel" role="slider" tabindex="0" aria-label="Position in the film" aria-valuemin="0"></div>
+    <aside>
+      <div class="card now"><h2 id="shot"></h2><p id="lens"></p>
+        <div class="read"><div><b id="sym">0%</b><span id="symwhat">the same left and right</span></div><div class="chips" id="chips" aria-label="Colours on screen now"></div></div></div>
+      <div class="card"><h3>Script</h3><ol id="script" tabindex="0" aria-label="Script. Press a line to go to it."></ol></div>
+      <div class="card"><h3>Score</h3><canvas id="score" role="img" aria-label="The instruments playing now"></canvas></div>
+    </aside>
+  </section>
+  <section class="more"><h2>Now showing</h2><div id="films"></div></section>
+  <section class="how">
+    <div><b id="n1"></b><span>shots, all drawn in code</span></div>
+    <div><b id="n2"></b><span>notes in the score</span></div>
+    <div><b>0</b><span>cameras, actors or video files</span></div>
+  </section>
+</main>
+<footer>
+  <p>Original stories, characters and music. Directors are named only to say what style a film is in. They had no part in it.</p>
+  <p>Made by <a href="https://jaybulb.com">Joshua Trommel</a>. Music from the same workshop as <a href="https://studio.jaybulb.com">Studio</a>.</p>
+</footer>
+<script src="stage.js"></script>
+<script src="films/umbrellas.js"></script>
+<script src="films/lid.js"></script>
+<script src="films/clock.js"></script>
+<script src="films/egg.js"></script>
+<script src="films/deep.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

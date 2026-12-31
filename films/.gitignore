@@ -1,0 +1,5 @@
+shots/
+build/
+.wrangler/
+__pycache__/
+.DS_Store

@@ -1,0 +1,8 @@
+{
+  "name": "matinee",
+  "main": "../web/worker.js",
+  "compatibility_date": "2026-12-17",
+  "observability": { "enabled": true },
+  "routes": [{ "pattern": "matinee.jaybulb.com", "custom_domain": true }],
+  "assets": { "directory": "../web", "binding": "ASSETS", "run_worker_first": ["/audio/*.mp3"] }
+}
