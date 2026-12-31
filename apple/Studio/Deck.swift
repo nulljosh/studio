@@ -69,6 +69,7 @@ import SwiftUI
 @MainActor private struct Controls: View {
     @EnvironmentObject private var player: Player
     @EnvironmentObject private var library: Library
+    @EnvironmentObject private var band: Band
     let song: Song
     @State private var drag: Double?
     var body: some View {
@@ -100,7 +101,9 @@ import SwiftUI
             HStack {
                 KeepButton(song: song).font(.footnote.weight(.semibold)).foregroundStyle(Color.deckSoft)
                 Spacer()
+                Button { player.pause(); Task { _ = await band.remix(song, library: library); if let t = band.trouble { library.trouble = t } } } label: { Label("Remix", systemImage: "slider.horizontal.3").frame(minHeight: 44).contentShape(Rectangle()) }.buttonStyle(.plain).font(.footnote.weight(.semibold)).foregroundStyle(Color.deckSoft).disabled(band.busy)
                 #if os(iOS)
+                Spacer()
                 AirPlay().frame(width: 44, height: 44).accessibilityLabel("Play on another speaker")
                 #endif
             }.frame(minHeight: 44)

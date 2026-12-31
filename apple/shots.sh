@@ -19,6 +19,9 @@ print(sorted(ds,key=lambda x:([int(n) for n in x[0].split('iOS-')[1].split('-')]
     shoot songs -song crows -at 62
     shoot player -song crows -at 62 -open 1
     shoot films -song crows -at 62 -page Films
+    shoot pick -page Make -pick 1
+    shoot make -page Make -make crows -beat 60
+    shoot notes -page Make -make crows -beat 60 -edit 0
     # a short film of the player with the notes going by
     xcrun simctl launch --terminate-running-process "$D" $APP -song crows -at 58 -open 1 > /dev/null; sleep 20
     xcrun simctl io "$D" recordVideo --codec h264 --force "$OUT/$KIND-player-$t.mov" > /dev/null 2>&1 & R=$!; sleep 14; kill -INT $R; for i in 1 2 3 4 5 6 7 8 9 10; do kill -0 $R 2>/dev/null || break; sleep 1; done; kill -9 $R 2>/dev/null; wait $R 2>/dev/null
@@ -31,7 +34,7 @@ print(sorted(ds,key=lambda x:([int(n) for n in x[0].split('iOS-')[1].split('-')]
 phone "iPhone .* Pro Max" iphone
 phone "iPad Pro 13" ipad
 for t in Light Dark; do
-  for s in "songs -song crows -at 62" "films -song crows -at 62 -page Films" "small -song crows -at 62 -small 1"; do
+  for s in "songs -song crows -at 62" "films -song crows -at 62 -page Films" "small -song crows -at 62 -small 1" "make -page Make -make crows -beat 60" "notes -page Make -make crows -beat 60 -edit 0"; do
     set -- $s; n=$1; shift
     "$P/Debug/Studio.app/Contents/MacOS/Studio" -theme $t "$@" > /dev/null 2>&1 & pid=$!; sleep 12
     osascript -e 'tell application "System Events" to set frontmost of process "Studio" to true' 2>/dev/null; sleep 1
@@ -41,4 +44,4 @@ for w in CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as! 
     screencapture -x -o -l "$id" "$OUT/mac-$n-$t.png" && echo "mac $n $t"; kill $pid
   done
 done
-n=$(ls "$OUT"/*.png | wc -l); echo "$n pictures"; [ "$n" -ge 20 ]
+n=$(ls "$OUT"/*.png | wc -l); echo "$n pictures"; [ "$n" -ge 34 ]

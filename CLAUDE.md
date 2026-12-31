@@ -9,6 +9,7 @@ Original songs written as code, each in the style of one artist, and the site th
 - Put finished songs on the site: `python3 tools/publish.py [folder with the MP3s]`.
 - Test the site: `python3 tools/qa.py`. Ship it: `tools/deploy.sh`. A push deploys nothing.
 - Apps (`apple/`: iPhone, iPad, Mac): type-check here with `xcrun swiftc -typecheck -wmo` before pushing; `apps.yml` builds, tests and photographs them on GitHub. `gh workflow run apps.yml` also makes the unsigned store build, which `apple/store.sh` signs here.
+- The apps' Make page: `Writer.swift` writes songs from `web/scores/<id>.json` (made by `tools/scores.py`), `Sounds.swift` makes every instrument from scratch, `Core.swift` is the mixer and runs on the sound thread (no waiting, no making or freeing memory there), `Wish.swift` reads typed requests. Look at it without clicking: `Studio -page Make -make crows -beat 60 [-edit 0] [-ask "sadder"]`, which plays muted and clears saved projects first.
 - Many songs: write to `studio/BRIEF.md`, list the ids in `build/ready.txt`, then `./queue.sh 8`.
 - Covers: one scene a song in `covers/scenes*.js`. Take its photograph on GitHub: `gh workflow run covers.yml -f groups='["id id"]' -f secs=170`, put the JPGs in `covers/negatives`, then `python3 tools/covers.py <id>`. `publish.py` leaves out a song with no cover.
 - Films on the page are MP4s in `web/films`, made by `films/tools/film.py`. Keep each under 25 MB, Cloudflare's limit.

@@ -7,6 +7,7 @@ count() { python3 -c "import json; print(len(json.load(open('web/songs/index.jso
 had=$(count)
 python3 tools/publish.py "$from" "$@"
 [ "$(count)" -ge "$had" ] || { echo "Stopped: fewer songs than before ($(count), was $had). Wrong folder?"; git checkout -- web/songs; exit 1; }
+python3 tools/scores.py   # the apps open these and learn from them
 python3 tools/check.py --write
 git add -A
 git commit -q -m "$note"

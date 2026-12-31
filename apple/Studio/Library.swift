@@ -44,6 +44,11 @@ extension Image { init(picture: Picture) { self.init(uiImage: picture) } }
         if kept.contains(song.id), let saved = try? Data(contentsOf: here) { d = saved } else { d = try await web.data(from: Self.site.appendingPathComponent("songs/\(song.id).json")).0 }
         return try await Task.detached { try JSONDecoder().decode(Score.self, from: d) }.value
     }
+    /// a song as a score in beats, to open as a project or to learn from
+    func study(_ id: String) async throws -> Study {
+        let (d, r) = try await web.data(from: Self.site.appendingPathComponent("scores/\(id).json")); guard (r as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
+        return try await Task.detached { try JSONDecoder().decode(Study.self, from: d) }.value
+    }
     func cover(_ id: String, small: Bool) async -> Picture? {
         let at = Self.site.appendingPathComponent("covers/\(id)\(small ? "-s" : "").jpg")
         if let (d, r) = try? await web.data(from: at), (r as? HTTPURLResponse)?.statusCode == 200, let p = Picture(data: d) { return p }

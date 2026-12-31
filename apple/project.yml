@@ -53,8 +53,14 @@ targets:
     type: bundle.unit-test
     platform: macOS
     sources:
-      - Tests
+      - { path: Tests, excludes: ["*.json"] }
+      - { path: Tests/score-crows.json, buildPhase: resources }
       - Studio/Song.swift
+      - Studio/Project.swift
+      - Studio/Sounds.swift
+      - Studio/Core.swift
+      - Studio/Writer.swift
+      - Studio/Wish.swift
       - { path: ../web/songs/crows.json, buildPhase: resources }
       - { path: ../web/songs/index.json, buildPhase: resources }
     settings: { base: { PRODUCT_NAME: StudioTests, GENERATE_INFOPLIST_FILE: YES } }

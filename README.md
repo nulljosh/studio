@@ -11,6 +11,10 @@ The same songs as native apps, with the notes going by, the words lighting up, t
 <img src="docs/iphone.gif" width="30%" alt="The iPhone app playing a song, each instrument's notes scrolling past">
 </p>
 
+The Make page writes you a new song. Pick an artist and it learns from our score in that style: which chords follow which, how each instrument plays, how the tune moves. Every instrument gets its own track with a mute, a solo and a volume, and you can move any note. Or type what you want: "make the chorus bigger", "drums like Kanye", "sadder".
+
+<img src="docs/make.gif" alt="The Make page: eight instruments on their own coloured tracks, playing">
+
 ## The songs
 
 They are in [`web/songs`](web/songs): an MP3 and a MIDI file each. Open the MIDI in GarageBand to see every part on its own track.
