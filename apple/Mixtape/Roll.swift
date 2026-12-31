@@ -1,7 +1,7 @@
 // The real notes going by, one row for each instrument.
 import SwiftUI
 
-struct Roll: View {
+@MainActor struct Roll: View {
     @EnvironmentObject private var player: Player
     @Environment(\.accessibilityReduceMotion) private var still
     private let span = 7.0, head = 0.3   // seconds on screen, and where "now" sits
@@ -18,7 +18,7 @@ struct Roll: View {
     }
     private func draw(_ score: Score, _ now: Double, _ pen: inout GraphicsContext, _ size: CGSize) {
         let from = still ? (now / span).rounded(.down) * span : now - span * head, to = from + span, gap = 3.0   // with Reduce Motion the page turns instead of sliding
-        let row = (size.height - gap * Double(score.tracks.count - 1)) / Double(max(1, score.tracks.count)), x = { (t: Double) in (t - from) / span * size.width }
+        let row = (size.height - gap * Double(score.tracks.count - 1)) / Double(max(1, score.tracks.count)), x = { (t: Double) -> Double in (t - from) / span * Double(size.width) }
         for t in score.tracks {
             let top = Double(t.id) * (row + gap), colour = t.kind.colour
             pen.fill(Path(CGRect(x: 0, y: top, width: size.width, height: row)), with: .color(colour.opacity(0.13)))

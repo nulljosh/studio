@@ -12,7 +12,7 @@ import SwiftUI
     @AppStorage("shuffle") var shuffle = false
     @AppStorage("lastSong") private var last = ""
     let library: Library
-    private let av = AVPlayer(); private var list: [Song] = [], played: [Song] = [], bag = Set<AnyCancellable>(), watch: AnyCancellable?, loading: Task<Void, Never>?, target: Double?
+    private let av = AVPlayer(); private var list: [Song] = [], played: [Song] = [], bag = Set<AnyCancellable>(), watch: AnyCancellable?, loading: Task<Void, Never>?, target: Double?, seeks = 0
 
     init(library: Library) {
         self.library = library
@@ -79,12 +79,17 @@ import SwiftUI
         load(played.popLast() ?? order[(i - 1 + order.count) % order.count]); if was { start() }
     }
     func seek(_ t: Double) {
-        let t = min(max(0, t), length - 0.2); target = t; objectWillChange.send()
-        av.seek(to: CMTime(seconds: t, preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero) { [weak self] done in Task { @MainActor in if done { self?.target = nil; self?.objectWillChange.send(); self?.tell() } } }
+        let t = min(max(0, t), length - 0.2); target = t; seeks += 1; let mine = seeks; objectWillChange.send()
+        av.seek(to: CMTime(seconds: t, preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                guard let self, seeks == mine else { return }   // only the newest jump decides
+                target = nil; objectWillChange.send(); tell()
+            }
+        }
     }
     private func load(_ s: Song) {
         loading?.cancel(); song = s; score = nil; problem = nil; target = nil; last = s.id
-        let item = AVPlayerItem(asset: AVURLAsset(url: library.sound(s), options: [AVURLAssetPreferPreciseDurationAndTimingKey: true]))
+        let item = AVPlayerItem(url: library.sound(s))
         watch = item.publisher(for: \.status).receive(on: RunLoop.main).sink { [weak self] st in if st == .failed { self?.problem = "This song wouldn't play. Check your connection and press play again."; self?.av.pause() } }
         av.replaceCurrentItem(with: item); art = nil; tell()
         loading = Task {

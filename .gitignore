@@ -8,3 +8,4 @@ __pycache__/
 apple/build/
 apple/*.xcodeproj/
 apple/shots/
+apple/Info-iOS.plist

@@ -3,7 +3,7 @@ import AVKit
 import SwiftUI
 
 struct Film: Identifiable { let id, title, like, length: String; let shape: CGFloat }
-struct Films: View {
+@MainActor struct Films: View {
     @EnvironmentObject private var player: Player
     static let all = [Film(id: "umbrellas", title: "The Office of Lost Umbrellas", like: "Wes Anderson", length: "1:36", shape: 1200 / 876), Film(id: "lid", title: "With the Lid", like: "Quentin Tarantino", length: "1:57", shape: 1200 / 502)]
     var body: some View {
@@ -12,7 +12,7 @@ struct Films: View {
         }.navigationTitle("Films")
     }
 }
-private struct FilmCard: View {
+@MainActor private struct FilmCard: View {
     @EnvironmentObject private var player: Player
     let film: Film
     @State private var screen: AVPlayer?
