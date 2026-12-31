@@ -37,7 +37,7 @@ import SwiftUI
         let on = shelf == value
         return Button { withAnimation(.easeOut(duration: 0.2)) { shelf = value } } label: {
             Text(name).font(.subheadline.weight(.semibold)).padding(.horizontal, 16).frame(minHeight: chipHeight)
-                .foregroundStyle(on ? AnyShapeStyle(Color("OnAccent")) : AnyShapeStyle(Color.primary)).background(on ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(Color.primary.opacity(0.08)), in: Capsule())
+                .foregroundStyle(on ? AnyShapeStyle(Color("OnAccent")) : AnyShapeStyle(Color.primary)).background(on ? AnyShapeStyle(Color("AccentColor")) : AnyShapeStyle(Color.primary.opacity(0.08)), in: Capsule())
         }.buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : [])
     }
     #if os(macOS)
@@ -60,7 +60,7 @@ import SwiftUI
                     .overlay(alignment: .bottomTrailing) {
                         if on || over { Image(systemName: on && player.playing ? "pause.fill" : "play.fill").font(.body).foregroundStyle(Kind.lead.colour).frame(width: 40, height: 40).background(Color.deck, in: Circle()).padding(8) }
                     }
-                    .overlay { if on { RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Color.accentColor, lineWidth: 3).padding(-5) } }
+                    .overlay { if on { RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Color("AccentColor"), lineWidth: 3).padding(-5) } }
                     .padding(.bottom, 4)
                 Text(song.title).font(.subheadline.weight(.semibold)).lineLimit(2)
                 Text(song.credit).font(.caption).foregroundStyle(.secondary).lineLimit(2)

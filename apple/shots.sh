@@ -12,13 +12,15 @@ print(sorted(ds,key=lambda x:([int(n) for n in x[0].split('iOS-')[1].split('-')]
   xcrun simctl install "$D" "$P/Debug-iphonesimulator/Studio.app"
   for t in light dark; do
     xcrun simctl ui "$D" appearance $t
-    shoot() { n=$1; shift; xcrun simctl launch --terminate-running-process "$D" $APP "$@" > /dev/null; sleep ${WAIT:-12}; xcrun simctl io "$D" screenshot "$OUT/$KIND-$n-$t.png" > /dev/null 2>&1 && echo "$KIND $n $t"; }
+    shoot() { n=$1; shift; xcrun simctl launch --terminate-running-process "$D" $APP "$@" > /dev/null; sleep 8; f="$OUT/$KIND-$n-$t.png"
+      # a slow machine can still be showing the empty launch screen, which makes a tiny picture
+      for i in 1 2 3 4 5 6 7 8; do sleep 4; xcrun simctl io "$D" screenshot "$f" > /dev/null 2>&1; [ "$(stat -f %z "$f")" -gt 200000 ] && break; done; [ "$(stat -f %z "$f")" -gt 200000 ] && echo "$KIND $n $t"; }
     KIND=$2
     shoot songs -song crows -at 62
     shoot player -song crows -at 62 -open 1
     shoot films -song crows -at 62 -page Films
     # a short film of the player with the notes going by
-    xcrun simctl launch --terminate-running-process "$D" $APP -song crows -at 58 -open 1 > /dev/null; sleep 8
+    xcrun simctl launch --terminate-running-process "$D" $APP -song crows -at 58 -open 1 > /dev/null; sleep 20
     xcrun simctl io "$D" recordVideo --codec h264 --force "$OUT/$KIND-player-$t.mov" > /dev/null 2>&1 & R=$!; sleep 14; kill -INT $R; for i in 1 2 3 4 5 6 7 8 9 10; do kill -0 $R 2>/dev/null || break; sleep 1; done; kill -9 $R 2>/dev/null; wait $R 2>/dev/null
     if [ $t = light ]; then
       xcrun simctl ui "$D" content_size accessibility-extra-large; shoot big-songs -song crows -at 62; shoot big-player -song crows -at 62 -open 1; xcrun simctl ui "$D" content_size large

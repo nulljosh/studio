@@ -5,7 +5,8 @@ import SwiftUI
 struct Film: Identifiable { let id, title, like, length: String; let shape: CGFloat }
 @MainActor struct Films: View {
     @EnvironmentObject private var player: Player
-    static let all = [Film(id: "umbrellas", title: "The Office of Lost Umbrellas", like: "Wes Anderson", length: "1:36", shape: 1200 / 876), Film(id: "lid", title: "With the Lid", like: "Quentin Tarantino", length: "1:57", shape: 1200 / 502)]
+    static let all = [Film(id: "umbrellas", title: "The Office of Lost Umbrellas", like: "Wes Anderson", length: "1:36", shape: 1200 / 876), Film(id: "lid", title: "With the Lid", like: "Quentin Tarantino", length: "1:57", shape: 1200 / 502),
+        Film(id: "clock", title: "Four Minutes Fast", like: "David Fincher", length: "1:36", shape: 1200 / 502), Film(id: "egg", title: "Soft Boiled", like: "Christopher Nolan", length: "1:42", shape: 1200 / 838)]
     var body: some View {
         ScrollView {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 320), spacing: 24, alignment: .top)], spacing: 24) { ForEach(Self.all) { FilmCard(film: $0) } }.padding(16)
@@ -26,7 +27,7 @@ struct Film: Identifiable { let id, title, like, length: String; let shape: CGFl
                         Image(systemName: "play.fill").font(.title).foregroundStyle(Color.deck).frame(width: 64, height: 64).background(Kind.lead.colour, in: Circle())
                     }.buttonStyle(.plain).accessibilityLabel("Play \(film.title)")
                 }
-            }.aspectRatio(1200 / 876, contentMode: .fit).clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous)).padding(.bottom, 4)
+            }.aspectRatio(film.shape, contentMode: .fit).clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous)).padding(.bottom, 4)
             Text(film.title).font(.headline)
             Text("In the style of \(film.like). \(film.length)").font(.subheadline).foregroundStyle(.secondary)
         }

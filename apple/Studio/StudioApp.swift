@@ -10,7 +10,7 @@ import AppKit
     init() { let l = Library(), p = Player(library: l); _library = StateObject(wrappedValue: l); _player = StateObject(wrappedValue: p) }
     var body: some Scene {
         WindowGroup {
-            Root().environmentObject(library).environmentObject(player).fontDesign(.rounded)
+            Root().environmentObject(library).environmentObject(player).fontDesign(.rounded).tint(Color("AccentColor"))
                 .task { player.ready(); Rehearsal.run(player, library); await library.refresh(); player.ready() }
                 .onOpenURL { url in if let id = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "song" })?.value, let s = library.songs.first(where: { $0.id == id }), player.song?.id != id || !player.playing { player.play(s) } }
             #if os(macOS)
