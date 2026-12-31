@@ -36,7 +36,7 @@ private struct Maker {
         case .bass: return done(low(add(pluck(f, 3, bright: 0.24, hold: 0.9982), sine(f, 3, fall: 1.3), 0.75), 1500), p, 0.07, 1.15)
         case .synthBass: return held(sweep(saws(f, 2, [0, 0.03], sub: 0.8), from: 1500, to: 380, in: 0.22), p, from: 0.8, to: 1.8, 0.06, 1.1)
         case .strings: return held(low(soft(saws(f, 4, [-0.09, -0.04, 0, 0.05, 0.1]), 0.16), min(5200, 1400 + f * 2.4)), p, from: 1, to: 3.6, 0.32)
-        case .choir: return held(throat(soft(saws(f, 4, [-0.1, -0.03, 0.04, 0.11]), 0.2)), p, from: 1, to: 3.6, 0.35)
+        case .choir: return held(low(throat(soft(saws(f, 4, [-0.1, -0.03, 0.04, 0.11]), 0.2)), 3800), p, from: 1, to: 3.6, 0.35)
         case .brass: return held(sweep(soft(saws(f, 2.6, [-0.02, 0.025]), 0.03), from: 500 + f, to: 1500 + f * 2.2, in: 0.09), p, from: 0.7, to: 2.3, 0.1)
         case .reed: return held(reed(f), p, from: 0.8, to: 2.6, 0.1)
         case .flute: return held(flute(f), p, from: 0.8, to: 2.6, 0.12, 0.9)
@@ -123,8 +123,8 @@ private struct Maker {
             var v = 2 * ph - 1; if ph < dt { let k = ph / dt; v -= k + k - k * k - 1 } else if ph > 1 - dt { let k = (ph - 1) / dt; v -= k * k + k + k + 1 }; return v * 0.6 + 0.5 * sin(2 * .pi * ph) }
     }
     private mutating func reed(_ f: Double) -> [Double] {
-        let x = drive(wobble(f, 2.8), 1.6); let air = low((0..<x.count).map { _ in noise() }, 3000); let a = band(x, 620, 1.4), b = band(x, 1350, 2)
-        return soft(low(x.indices.map { x[$0] * 0.4 + a[$0] * 1.2 + b[$0] * 0.7 + air[$0] * 0.05 }, 3800), 0.035)
+        let x = wobble(f, 2.8); let air = low((0..<x.count).map { _ in noise() }, 3000); let a = band(x, 620, 1.4), b = band(x, 1350, 2)
+        return soft(low(x.indices.map { x[$0] * 0.4 + a[$0] * 1.2 + b[$0] * 0.4 + air[$0] * 0.05 }, min(3000, 800 + f * 1.6)), 0.035)
     }
     private mutating func flute(_ f: Double) -> [Double] {
         let air = band((0..<Int(2.8 * sr)).map { _ in noise() }, f * 2, 1.2)
@@ -146,7 +146,8 @@ private struct Maker {
         case 42, 44: let n = high(rush(0.09), 6500); return hit(0.09, 0.3) { t in at(n, t) * exp(-t * 62) }
         case 46: let n = high(rush(0.6), 6000); return hit(0.6, 0.32) { t in at(n, t) * exp(-t * 7.5) }
         case 49, 57, 55, 52: let n = high(rush(2.2), 3200); return hit(2.2, 0.46) { t in at(n, t) * (exp(-t * 2.1) + 0.8 * exp(-t * 18)) }
-        case 51, 53, 59: let n = high(rush(1.2), 5200); return hit(1.2, 0.3) { t in var ring = 0.0; for f in [3170.0, 4120.0, 5480.0, 6830.0] { ring += sin(2 * Double.pi * f * t) }; let wash: Double = at(n, t) * 0.4 * exp(-t * 4), stick: Double = 0.12 * exp(-t * 3.4) + 0.2 * exp(-t * 40); return wash + ring * stick }
+        case 51, 53, 59: let n = high(rush(1.2), 4200), bronze = (0..<18).map { _ in 2300 + abs(noise()) * 7400 };   // many small tones, so no single one whistles
+            return hit(1.2, 0.3) { t in var ring = 0.0; for f in bronze { ring += sin(2 * Double.pi * f * t + f) }; let wash: Double = at(n, t) * 0.4 * exp(-t * 4), stick: Double = 0.035 * exp(-t * 3.4) + 0.09 * exp(-t * 40); return wash + ring * stick }
         case 41, 43, 45, 47, 48, 50: let f = 70 * pow(2, Double(p - 41) / 11); return hit(0.7, 0.85) { t in let turn: Double = f * t + 1.5 * (1 - exp(-t * 26)); return sin(2 * Double.pi * turn) * exp(-t * 6.5) }
         case 54, 69, 70, 82: let n = high(rush(0.16), 5000); return hit(0.16, 0.28) { t in at(n, t) * min(1, t * 120) * exp(-t * 24) }
         case 56: return hit(0.3, 0.35) { t in let a: Double = sin(2 * Double.pi * 562 * t) > 0 ? 1 : -1, b: Double = sin(2 * Double.pi * 845 * t) > 0 ? 1 : -1; return (a + b) * exp(-t * 14) }

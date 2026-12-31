@@ -48,7 +48,8 @@ import SwiftUI
     private func refresh() {
         guard let p = project else { return }; p.levels(core); work?.cancel(); if p.lanes.contains(where: { !heard.contains($0.voice) }) { busy = true }
         if bpm != p.bpm, bpm > 0 { core.seek(Int(Double(core.frame) * bpm / p.bpm)) }; bpm = p.bpm   // a new tempo stays on the same beat
-        work = Task { let r = await Task.detached(priority: .userInitiated) { p.reel() }.value; if Task.isCancelled { return }; core.load(r); heard.formUnion(p.lanes.map(\.voice)); busy = false }
+        work = Task { let r = await Task.detached(priority: .userInitiated) { p.reel() }.value; if Task.isCancelled { return }; core.load(r); heard.formUnion(p.lanes.map(\.voice)); busy = false
+            try? await Task.sleep(for: .seconds(0.4)); if Task.isCancelled { return }; let t = await Task.detached(priority: .utility) { p.tone(r) }.value; if !Task.isCancelled { core.set(t) } }
     }
     private var heard = Set<Voice>()
 
@@ -61,7 +62,10 @@ import SwiftUI
         guard wake() else { return }; core.run(true); playing = true
         watch?.invalidate(); watch = Timer.scheduledTimer(withTimeInterval: 0.2, repeats: true) { [weak self] _ in Task { @MainActor [weak self] in guard let self, self.playing, let p = self.project, self.beat >= p.beats - 0.02 else { return }; self.stop(); self.seek(0) } }
     }
-    func stop() { core.run(false); if playing { playing = false }; watch?.invalidate(); watch = nil }
+    func stop() { core.run(false); if playing { playing = false }; watch?.invalidate(); watch = nil; rest() }
+    /// lets the last notes ring out, then turns the sound off so a paused song costs no battery
+    private func rest() { resting?.cancel(); resting = Task { try? await Task.sleep(for: .seconds(4)); if !Task.isCancelled, !playing { engine.pause() } } }
+    private var resting: Task<Void, Never>?
     @discardableResult private func wake() -> Bool {
         if !wired {
             let c = core, shape = AVAudioFormat(standardFormatWithSampleRate: Sounds.rate, channels: 2)!
@@ -79,7 +83,7 @@ import SwiftUI
     }
     /// one note, now, so you hear what you touch
     func tap(_ lane: Int, _ pitch: Int) {
-        guard let p = project, p.lanes.indices.contains(lane), wake() else { return }; let v = p.lanes[lane].voice, c = core
+        guard let p = project, p.lanes.indices.contains(lane), wake() else { return }; if !playing { rest() }; let v = p.lanes[lane].voice, c = core
         Task.detached(priority: .userInitiated) { c.tap(Project.hit(v, pitch, 0.75, at: 0, length: Int(0.35 * Sounds.rate), lane: lane)) }
     }
 
@@ -88,7 +92,7 @@ import SwiftUI
         guard let p = project else { return nil }; busy = true; defer { busy = false }
         let to = FileManager.default.temporaryDirectory.appendingPathComponent(p.title.replacingOccurrences(of: "/", with: "-") + ".m4a")
         let ok = await Task.detached(priority: .userInitiated) { () -> Bool in
-            let c = Core(), r = p.reel(), n = 4096; c.load(r); p.levels(c); c.run(true); try? FileManager.default.removeItem(at: to)
+            let c = Core(), r = p.reel(), n = 4096; c.load(r); p.levels(c); c.set(p.tone(r)); c.run(true); try? FileManager.default.removeItem(at: to)
             guard let f = try? AVAudioFile(forWriting: to, settings: [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: Sounds.rate, AVNumberOfChannelsKey: 2, AVEncoderBitRateKey: 192_000]), let b = AVAudioPCMBuffer(pcmFormat: f.processingFormat, frameCapacity: AVAudioFrameCount(n)), let ch = b.floatChannelData else { return false }
             b.frameLength = AVAudioFrameCount(n); for _ in 0...(r.end + Int(Sounds.rate * 2)) / n { c.render(n, ch[0], ch[1]); do { try f.write(from: b) } catch { return false } }; return true
         }.value

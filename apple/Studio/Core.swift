@@ -1,4 +1,5 @@
 // The mixing desk. It runs on the sound thread, so it never waits, never makes anything, and never frees anything.
+import Accelerate
 import Foundation
 import os
 
@@ -12,9 +13,9 @@ final class Core: @unchecked Sendable {
     private let many = 128, voices: UnsafeMutablePointer<Sounding>, level: UnsafeMutablePointer<Float>, now: UnsafeMutablePointer<Float>, spot: UnsafeMutablePointer<Int>, send: UnsafeMutablePointer<Float>
     private let lock: UnsafeMutablePointer<os_unfair_lock>
     // left for the sound thread to pick up, behind the lock
-    private var fresh: Reel?, jump = -1, wanted = false, taps: [Hit] = [], old: [Reel] = []
+    private var fresh: Reel?, jump = -1, wanted = false, taps: [Hit] = [], old: [Reel] = [], newTone: Tone?
     // the sound thread's own
-    private var reel: Reel?, cursor = 0, running = false, turn = 0, room = Room()
+    private var reel: Reel?, cursor = 0, running = false, turn = 0, room = Room(), tone = Tone(), dips = (Dip(), Dip(), Dip(), Dip())
 
     init() {
         voices = .allocate(capacity: many); voices.initialize(repeating: Sounding(), count: many)
@@ -30,6 +31,7 @@ final class Core: @unchecked Sendable {
     func tap(_ h: Hit) { hold { if taps.count < 60 { taps.append(h) } } }
     func set(_ lane: Int, volume: Double, pan: Double) { guard lane < Self.lanes else { return }; let a = (max(-1, min(1, pan)) + 1) * .pi / 4; level[lane * 2] = Float(volume * cos(a) * 1.41); level[lane * 2 + 1] = Float(volume * sin(a) * 1.41) }
     var frame: Int { spot.pointee }
+    func set(_ t: Tone) { hold { newTone = t } }
 
     private func find(_ f: Int) -> Int { guard let reel else { return 0 }; var lo = 0, hi = reel.hits.count; while lo < hi { let m = (lo + hi) / 2; if reel.hits[m].at < f { lo = m + 1 } else { hi = m } }; return lo }
     private func start(_ h: Hit, _ wait: Int) {
@@ -40,8 +42,8 @@ final class Core: @unchecked Sendable {
 
     private var under: (Float, Float) = (0, 0), top: (Float, Float) = (0, 0)
     private func finish(_ x: Float, _ side: Int) -> Float {
-        if side == 0 { under.0 += 0.0212 * (x - under.0); top.0 += 0.35 * (x - top.0); return 1.05 * (x * 0.45 + top.0 * 0.55) + 0.5 * under.0 }
-        under.1 += 0.0212 * (x - under.1); top.1 += 0.35 * (x - top.1); return 1.05 * (x * 0.45 + top.1 * 0.55) + 0.5 * under.1
+        if side == 0 { under.0 += 0.0212 * (x - under.0); top.0 += 0.35 * (x - top.0); return 1.05 * (top.0 + (x - top.0) * tone.shine) + 0.5 * under.0 }
+        under.1 += 0.0212 * (x - under.1); top.1 += 0.35 * (x - top.1); return 1.05 * (top.1 + (x - top.1) * tone.shine) + 0.5 * under.1
     }
 
     func render(_ n: Int, _ L: UnsafeMutablePointer<Float>, _ R: UnsafeMutablePointer<Float>) {
@@ -51,6 +53,7 @@ final class Core: @unchecked Sendable {
             if let f = fresh { reel = f; fresh = nil; cursor = find(spot.pointee) }
             if jump >= 0 { spot.pointee = jump; jump = -1; hush(); cursor = find(spot.pointee) }
             if wanted != running { running = wanted; if !running { hush() } }
+            if let t = newTone { tone = t; newTone = nil; dips.0.set(t.a); dips.1.set(t.a); dips.2.set(t.b); dips.3.set(t.b) }
             for h in taps { start(h, 0) }; taps.removeAll(keepingCapacity: true)
             os_unfair_lock_unlock(lock)
         }
@@ -76,7 +79,7 @@ final class Core: @unchecked Sendable {
         for i in 0..<Self.lanes * 2 { now[i] = level[i] }
         room.add(n, send, L, R)
         // the finish: a little more weight underneath, the glare above 3 kHz eased back, and a soft ceiling
-        for i in 0..<n { L[i] = tanhf(finish(L[i], 0)); R[i] = tanhf(finish(R[i], 1)) }
+        for i in 0..<n { L[i] = tanhf(finish(dips.2.run(dips.0.run(L[i])), 0)); R[i] = tanhf(finish(dips.3.run(dips.1.run(R[i])), 1)) }
     }
 }
 
@@ -108,4 +111,52 @@ extension Project {
         let s = Sounds.shared.sample(v, pitch); return Hit(at: at, length: length, lane: lane, sample: s, rate: s.whole ? 1 : pow(2, Double(pitch - s.root) / 12), gain: Float(pow(force, 1.5)))
     }
     func levels(_ core: Core) { for (i, l) in lanes.enumerated() { core.set(i, volume: loudness(l), pan: l.pan) } }
+    /// listens to bits of the whole song, then sets the brightness and turns down the two pitches that whistle most. Five goes, each listening to the last
+    func tone(_ r: Reel) -> Tone {
+        let c = Core(), n = 1024, size = Ear.size; c.load(r); levels(c); c.run(true); var t = Tone(), l = [Float](repeating: 0, count: n), q = l, bit = [Float](repeating: 0, count: size); let ear = Ear()
+        for _ in 0..<5 {
+            c.set(t); ear.forget()
+            for k in 0..<9 {
+                c.seek(Int(Double(r.end) * (0.06 + Double(k) * 0.1))); for _ in 0..<12 { c.render(n, &l, &q) }   // a moment for the notes to start
+                for _ in 0..<5 { for b in 0..<size / n { c.render(n, &l, &q); for i in 0..<n { bit[b * n + i] = (l[i] + q[i]) / 2 } }; ear.hear(bit) }
+            }
+            guard let warm = ear.level(120, 500), let bite = ear.level(2000, 6000) else { return t }
+            let up: Double = pow(10, (warm - bite - 9.5) / 20); t.shine = Float(min(8, max(0.08, Double(t.shine) * up)))
+            let level: [Double] = Tone.pitches.map { ear.level($0 / 1.122, $0 * 1.122) ?? -120 }; var worst = (at: 1, by: -99.0)
+            for j in 1..<level.count - 1 { let by: Double = level[j] - (level[j - 1] + level[j + 1]) / 2; if by > worst.by { worst = (j, by) } }
+            guard worst.by > 1.1 else { continue }
+            let f = Tone.pitches[worst.at], cut = Float(worst.by - 0.5)
+            if t.a.by == 0 || t.a.pitch == f { t.a = .init(pitch: f, by: t.a.by - cut) } else if t.b.by == 0 || t.b.pitch == f { t.b = .init(pitch: f, by: t.b.by - cut) }
+        }
+        return t
+    }
+}
+/// how a song is finished: how much to let through above 3 kHz, and up to two pitches to turn down (by: decibels)
+struct Tone { struct Cut { var pitch = 2500.0; var by: Float = 0 }; var shine: Float = 0.45, a = Cut(), b = Cut(); static let pitches = [1600.0, 2000, 2500, 3150, 4000, 5000] }
+/// turns one pitch down
+private struct Dip {
+    private var b0 = 1.0, b1 = 0.0, b2 = 0.0, a1 = 0.0, a2 = 0.0, x1 = 0.0, x2 = 0.0, y1 = 0.0, y2 = 0.0
+    mutating func set(_ c: Tone.Cut) { let g = pow(10, Double(max(-14, c.by)) / 40), w = 2 * .pi * c.pitch / Sounds.rate, al = sin(w) / 6, z = 1 + al / g; b0 = (1 + al * g) / z; b1 = -2 * cos(w) / z; b2 = (1 - al * g) / z; a1 = b1; a2 = (1 - al / g) / z }
+    mutating func run(_ v: Float) -> Float { let x = Double(v), y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = x; y2 = y1; y1 = y + 1e-20; return Float(y) }
+}
+/// adds up how loud every pitch is, in the loud moments only
+private final class Ear {
+    static let size = 8192
+    private let plan = vDSP_create_fftsetup(13, FFTRadix(kFFTRadix2))!, half = Ear.size / 2; private var shape = [Float](repeating: 0, count: Ear.size), heard: [[Float]] = []
+    init() { vDSP_hann_window(&shape, vDSP_Length(Ear.size), Int32(vDSP_HANN_NORM)) }
+    deinit { vDSP_destroy_fftsetup(plan) }
+    func forget() { heard = [] }
+    func hear(_ x: [Float]) {
+        var w = [Float](repeating: 0, count: Ear.size), re = [Float](repeating: 0, count: half), im = re, out = re; vDSP_vmul(x, 1, shape, 1, &w, 1, vDSP_Length(Ear.size))
+        re.withUnsafeMutableBufferPointer { a in im.withUnsafeMutableBufferPointer { b in
+            var z = DSPSplitComplex(realp: a.baseAddress!, imagp: b.baseAddress!)
+            w.withUnsafeBytes { vDSP_ctoz($0.bindMemory(to: DSPComplex.self).baseAddress!, 2, &z, 1, vDSP_Length(half)) }
+            vDSP_fft_zrip(plan, &z, 1, 13, FFTDirection(FFT_FORWARD)); vDSP_zvmags(&z, 1, &out, 1, vDSP_Length(half))
+        } }
+        heard.append(out)
+    }
+    func level(_ from: Double, _ to: Double) -> Double? {
+        let all = heard.map { vDSP.sum($0) }, middle = all.sorted()[all.count / 2] * 0.25, step = Sounds.rate / Double(Ear.size), a = max(1, Int((from / step).rounded(.up))), b = min(half, Int((to / step).rounded(.up))); var sum = 0.0
+        for (i, h) in heard.enumerated() where all[i] > middle { sum += Double(vDSP.sum(h[a..<b])) }; return sum > 0 ? 10 * log10(sum) : nil
+    }
 }

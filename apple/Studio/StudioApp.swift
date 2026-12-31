@@ -12,7 +12,7 @@ import AppKit
     var body: some Scene {
         WindowGroup {
             Root().environmentObject(library).environmentObject(player).environmentObject(band).fontDesign(.rounded).tint(Color("AccentColor"))
-                .task { player.ready(); Rehearsal.run(player, library); await Rehearsal.make(band, library); await library.refresh(); player.ready() }
+                .task { player.ready(); Rehearsal.run(player, library); await Rehearsal.make(band, library); await Rehearsal.check(band, library); await library.refresh(); player.ready() }
                 .onOpenURL { url in if let id = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "song" })?.value, let s = library.songs.first(where: { $0.id == id }), player.song?.id != id || !player.playing { player.play(s) } }
             #if os(macOS)
                 .frame(minWidth: 480, minHeight: 560).onAppear { SpaceBar.listen(player, band); Rehearsal.window() }
@@ -111,6 +111,12 @@ enum Rehearsal {
     private static let d = UserDefaults.standard, on = CommandLine.arguments.contains("-song")
     static var page: Page { CommandLine.arguments.contains("-page") ? Page(rawValue: d.string(forKey: "page") ?? "") ?? .songs : .songs }
     static var open: Bool { CommandLine.arguments.contains("-open") && d.bool(forKey: "open") }
+    /// presses every button: only in the build apple/QA/check.sh makes
+    @MainActor static func check(_ band: Band, _ library: Library) async {
+        #if LOCALQA
+        await Check.run(band, library)
+        #endif
+    }
     static var ask: String { d.string(forKey: "ask") ?? "" }
     static var edit: Int? { CommandLine.arguments.contains("-edit") ? d.integer(forKey: "edit") : nil }
     /// -make crows writes a song in that style and opens it, always the same one. -edit 0 opens its first instrument

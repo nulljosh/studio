@@ -24,7 +24,10 @@ struct Writer {
     mutating func song(like: String, groove who: String? = nil) -> Project {
         let k = main.key, tonic = (k.tonic + Int.random(in: -3...3, using: &dice) + 12) % 12, scale = Scale(tonic: tonic, minor: k.minor)
         var parts: [Part] = [], chords: [Chord] = [], loops: [Place: [Chord]] = [:], at = 0.0
-        for (name, place, bars) in Self.form {
+        // a fast song needs more bars to be a whole song
+        let short = Double(Self.form.map(\.2).reduce(0, +) * main.meter) * 60 / main.bpm
+        for (name, place, few) in Self.form {
+            let bars = (place == .verse && short < 140) || (place == .chorus && short < 100) ? few * 2 : few
             parts.append(Part(name: name, start: at, bars: bars))
             let same: Place = place == .intro || place == .outro ? .verse : place
             if loops[same] == nil { loops[same] = loop(same, scale, not: Array(loops.values)) }

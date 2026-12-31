@@ -16,6 +16,7 @@ extension Image { init(picture: Picture) { self.init(uiImage: picture) } }
     @Published var trouble: String?
     var shelves: [String] { var seen: [String] = []; for s in songs { if let x = s.shelf, !seen.contains(x) { seen.append(x) } }; return seen.sorted() }
 
+    private var shelf: [String: Study] = [:]
     private let folder: URL, web: URLSession
     init() {
         folder = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Studio", isDirectory: true)
@@ -45,10 +46,22 @@ extension Image { init(picture: Picture) { self.init(uiImage: picture) } }
         return try await Task.detached { try JSONDecoder().decode(Score.self, from: d) }.value
     }
     /// a song as a score in beats, to open as a project or to learn from
+    /// the scores come inside the app, so this works at once and with no signal. Only a song newer than the app is fetched, and never for longer than ten seconds
     func study(_ id: String) async throws -> Study {
-        let (d, r) = try await web.data(from: Self.site.appendingPathComponent("scores/\(id).json")); guard (r as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
-        return try await Task.detached { try JSONDecoder().decode(Study.self, from: d) }.value
+        if let s = studied[id] { return s }
+        let made: Study
+        if let u = Bundle.main.url(forResource: id, withExtension: "json", subdirectory: "scores") { made = try await Task.detached { try JSONDecoder().decode(Study.self, from: Data(contentsOf: u)) }.value }
+        else {
+            let web = web, from = Self.site.appendingPathComponent("scores/\(id).json")
+            made = try await withThrowingTaskGroup(of: Study.self) { g in
+                g.addTask { let (d, r) = try await web.data(from: from); guard (r as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }; return try JSONDecoder().decode(Study.self, from: d) }
+                g.addTask { try await Task.sleep(for: .seconds(10)); throw URLError(.timedOut) }
+                defer { g.cancelAll() }; return try await g.next()!
+            }
+        }
+        studied[id] = made; return made
     }
+    private var studied: [String: Study] { get { shelf } set { shelf = newValue; if shelf.count > 24 { shelf.removeAll() } } }
     func cover(_ id: String, small: Bool) async -> Picture? {
         let at = Self.site.appendingPathComponent("covers/\(id)\(small ? "-s" : "").jpg")
         if let (d, r) = try? await web.data(from: at), (r as? HTTPURLResponse)?.statusCode == 200, let p = Picture(data: d) { return p }

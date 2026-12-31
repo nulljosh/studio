@@ -14,6 +14,7 @@ targetTemplates:
     type: application
     sources:
       - Studio
+      - { path: ../web/scores, type: folder, buildPhase: resources }  # every score, so writing a song needs no signal
       - { path: ../web/songs/index.json, buildPhase: resources }  # the list as it was on build day, so a first start with no signal still shows the songs
     settings:
       base:
