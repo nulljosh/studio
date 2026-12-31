@@ -9,6 +9,7 @@ Original songs written as code, each in the style of one artist, and the site th
 - Put finished songs on the site: `python3 tools/publish.py [folder with the MP3s]`.
 - Test the site: `python3 tools/qa.py`. Ship it: `tools/deploy.sh`. A push deploys nothing.
 - Apps (`apple/`: iPhone, iPad, Mac): type-check here with `xcrun swiftc -typecheck -wmo` before pushing; `apps.yml` builds, tests and photographs them on GitHub. `gh workflow run apps.yml` also makes the unsigned store build, which `apple/store.sh` signs here.
+- TestFlight: download artifact `store`, `apple/store.sh <folder> <out>`, then `asc builds upload --app 6854753795` with `--ipa` and with `--pkg`. Raise `CURRENT_PROJECT_VERSION` in `apple/project.yml` first. Never submit for review without a yes.
 - The apps' Make page: `Writer.swift` writes songs from `web/scores/<id>.json` (made by `tools/scores.py`), `Sounds.swift` makes every instrument from scratch, `Core.swift` is the mixer and runs on the sound thread (no waiting, no making or freeing memory there), `Wish.swift` reads typed requests. Look at it without clicking: `Studio -page Make -make crows -beat 60 [-edit 0] [-ask "sadder"]`, which plays muted and clears saved projects first.
 - Test the Mac app: `apple/QA/check.sh` runs the unit tests, then presses the real buttons and types requests in a debug build. `MOUSE=1` also borrows the pointer for one real drag. SwiftUI sliders ignore made-up clicks, so test them through accessibility.
 - Many songs: write to `studio/BRIEF.md`, list the ids in `build/ready.txt`, then `./queue.sh 8`.
