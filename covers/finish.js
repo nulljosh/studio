@@ -9,3 +9,11 @@ const FINISH = {
   michael: [{ soft: 1.8, grit: .22, off: 1.6, rough: 0, wear: .06 }, SHELF], stones: [{ rough: 1.9, wear: .3, off: 3 }, OLD], zeppelin: [{ rough: 1.8, wear: .28, off: 1.6, grit: .16 }, OLD], floyd: [{ soft: 2, grit: .28, off: .8, rough: 0, wear: .06 }, OLD], beachboys: [{ dots: 6, off: 3, wear: .16 }, OLD], velvet: [{ rough: 1.6, wear: .3, off: 0, grit: .14 }, OLD], armstrong: [{ dots: 5, off: 2.4, wear: .2 }, OLD],
 };
 const finish = id => { if (HAND.has(id)) return; const f = FINISH[id]; if (!f) return grain(); pressed(f[0]); if (f[1]) worn(f[1]); };
+// The last step for every cover: how loud its colours are. sat: 1 is as drawn. deep: above 1 sinks the middle tones. top: the brightest white allowed. cool: how far the shadows lean blue.
+const MOOD = { day: { sat: .74, deep: 1.3, top: .9, cool: 8 }, dusk: { sat: .62, deep: 1.6, top: .82, cool: 14 }, night: { sat: .55, deep: 1.95, top: .76, cool: 20 }, plain: { sat: .8, deep: 1.1, top: .87, cool: 4 } };
+const WHO = {
+  night: "drake toliver travis miles sinatra michael floyd velvet radiohead polite nas jayz eminem daftpunk cohen djshadow gza nin mbv sabbath metallica joydivision soundgarden jeffbuckley loureed cure morricone",
+  dusk: "mayer dylan crows fleetwood marvin otis neil simon zeppelin prince kanye marley timberlake nirvana stones dilla biggie tupac odb doom etta frankocean elvis nickdrake harrison willie sufjan amy lauryn springsteen petty theband allman vanmorrison elton billyjoel gabriel arcadefire ratm sonicyouth fiona smiths",
+  plain: "lennon elliott lcd aphex",
+};
+const mood = id => { if (PHOTO.has(id)) return; const k = Object.keys(WHO).find(m => WHO[m].split(" ").includes(id)) || "day", { sat, deep, top, cool } = MOOD[k]; each((d, i) => { const l = d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11, dark = 1 - l / 255; for (let q = 0; q < 3; q++) { const v = Math.max(0, l + (d[i + q] - l) * sat) / 255; d[i + q] = Math.pow(v, deep) * 255 * top + [2, 5, 1 + cool][q] * dark; } }); };

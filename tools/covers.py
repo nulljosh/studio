@@ -12,8 +12,12 @@ def ask(op, page, **k):
     return a.get("value")
 def draw(page, q, w, h, out):
     ask("open", page, url=url + q, w=w, h=h, zoom=1, script="window.errs=[];addEventListener('error',e=>errs.push(e.message))")
-    for _ in range(100):
-        if ask("eval", page, js="document.title === 'ready'"): break
+    was, t0 = "", time.time()
+    for _ in range(3000):
+        now = ask("eval", page, js="document.title")
+        if now != was: print(f"{time.time() - t0:6.1f}s {now}", file=sys.stderr, flush=True); was = now
+        if now == "ready": print("        shots/piece size:", ask("eval", page, js="window.took || ''"), file=sys.stderr, flush=True); break
+        if now == "failed": raise SystemExit(f"{q}: {ask('eval', page, js='why')}")
         time.sleep(.1)
     else: raise SystemExit(f"{q}: {ask('eval', page, js='errs')}")
     ask("shot", page, out=out); ask("close", page)
