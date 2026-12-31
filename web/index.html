@@ -23,7 +23,7 @@
 <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 5.200v13.600c0 .8.900 1.300 1.600.8L15 13v6a1.500 1.500 0 0 0 3 0V5a1.500 1.500 0 0 0-3 0v6L5.600 4.400C4.900 3.900 4 4.400 4 5.200z"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 5.200v13.600c0 .8-.9 1.300-1.600.8L9 13v6a1.500 1.500 0 0 1-3 0V5a1.500 1.500 0 0 1 3 0v6l9.400-6.600c.7-.5 1.600 0 1.600.8z"/></symbol>
 </defs></svg>
-<nav aria-label="Site"><a class="brand" href="/"><img src="/icon.svg" alt="" width="30" height="30">Mixtape</a><a href="#songs">Songs</a><a class="code" href="https://github.com/nulljosh/mixtape">GitHub</a></nav>
+<nav aria-label="Site"><a class="brand" href="/"><img src="/icon.svg" alt="" width="30" height="30">Mixtape</a><a href="#songs">Songs</a><a href="#films">Films</a><a class="code" href="https://github.com/nulljosh/mixtape">GitHub</a></nav>
 <main>
 <section class="hero">
   <div class="say">
@@ -50,6 +50,12 @@
   <section class="side"><h3>Side B</h3><ol id="b"></ol></section>
 </div>
 
+<h2 id="films">Films they never made</h2>
+<div class="films">
+  <figure><video id="film-umbrellas" src="/films/umbrellas.mp4" poster="/films/umbrellas.jpg" controls playsinline preload="none" aria-label="The Office of Lost Umbrellas"></video><figcaption><b>The Office of Lost Umbrellas</b><small>In the style of Wes Anderson. 1:36</small><a href="https://matinee.jaybulb.com/?film=umbrellas">See how it's made</a></figcaption></figure>
+  <figure><video id="film-lid" src="/films/lid.mp4" poster="/films/lid.jpg" controls playsinline preload="none" aria-label="With the Lid"></video><figcaption><b>With the Lid</b><small>In the style of Quentin Tarantino. 1:57</small><a href="https://matinee.jaybulb.com/?film=lid">See how it's made</a></figcaption></figure>
+</div>
+
 <h2>How it's made</h2>
 <div class="how">
   <div style="--c:var(--lead)"><h3>Written as code</h3><p>Each song is one short file: chords, tune, drums and words. Claude writes it. Joshua listens and says what's wrong.</p></div>
@@ -62,11 +68,11 @@
   <div class="foot">
     <div class="dir">
       <div class="logo"><img src="/icon.svg" alt="" width="48" height="48"><span>Mixtape<small>Songs they never wrote.</small></span></div>
-      <div><h3>Listen</h3><a href="#deck">Player</a><a href="#songs">All songs</a></div>
+      <div><h3>Listen</h3><a href="#deck">Player</a><a href="#songs">All songs</a><a href="#films">Films</a></div>
       <div><h3>Source</h3><a href="https://github.com/nulljosh/mixtape">Code</a><a href="https://github.com/nulljosh/mixtape/tree/main/studio/songs">The scores</a></div>
       <div><h3>More</h3><a href="https://jaybulb.com">Jaybulb</a><a href="https://journal.jaybulb.com">Journal</a></div>
     </div>
-    <p class="fine">Songs &copy; 2026 Joshua Trommel. The artists named had nothing to do with these songs and don't endorse them. No melody, words or recording of theirs is used.</p>
+    <p class="fine">Songs &copy; 2026 Joshua Trommel. The artists and directors named had nothing to do with these songs and films and don't endorse them. No melody, words or recording of theirs is used.</p>
   </div>
 </footer>
 <div class="mini" aria-label="Now playing"><a href="#deck" id="mini-title"></a><button id="mini-play" aria-label="Pause"><svg><use href="#i-pause"/></svg></button><button id="mini-skip" aria-label="Next song"><svg><use href="#i-next"/></svg></button></div>

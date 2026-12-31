@@ -102,6 +102,9 @@
   const deck = $("deck"); let away = false;
   const mini = () => document.body.classList.toggle("playing-away", away && !audio.paused);
   new IntersectionObserver(([e]) => { away = !e.isIntersecting; mini(); }).observe(deck);
+  const films = [...document.querySelectorAll(".films video")];  // one thing plays at a time
+  films.forEach(v => v.addEventListener("play", () => { audio.pause(); films.forEach(o => o !== v && o.pause()); }));
+  audio.addEventListener("play", () => films.forEach(v => v.pause()));
   audio.addEventListener("play", () => { for (const id of ["play", "mini-play"]) { icon($(id), "pause"); $(id).setAttribute("aria-label", "Pause"); } mark(); mini(); if (!frame) run(); });
   audio.addEventListener("pause", () => { for (const id of ["play", "mini-play"]) { icon($(id), "play"); $(id).setAttribute("aria-label", "Play"); } mark(); mini(); });
   audio.addEventListener("seeked", show);

@@ -21,7 +21,7 @@ def ask(op, page, **k):
     global count; count += 1; safari.stdin.write(json.dumps({"n": count, "op": op, "page": page, **k}) + "\n"); a = json.loads(safari.stdout.readline())
     if "error" in a: raise RuntimeError(f"{op}: {a['error']}")
     return a.get("value")
-QUIET = "window.errs=[];addEventListener('error',e=>errs.push(e.message||'load '+(e.target.src||e.target.href)),true);addEventListener('unhandledrejection',e=>errs.push(String(e.reason)));addEventListener('DOMContentLoaded',()=>document.querySelectorAll('audio').forEach(a=>a.muted=true));"
+QUIET = "window.errs=[];addEventListener('error',e=>errs.push(e.message||'load '+(e.target.src||e.target.href)),true);addEventListener('unhandledrejection',e=>errs.push(String(e.reason)));addEventListener('DOMContentLoaded',()=>document.querySelectorAll('audio,video').forEach(a=>a.muted=true));"
 bad = []
 def check(ok, what): print(("ok   " if ok else "FAIL ") + what, flush=True); ok or bad.append(what)
 def until(page, js, seconds=12):
@@ -40,6 +40,7 @@ for n, name, w, h, dark in ((1, "desk", 1280, 860, False), (2, "phone", 390, 844
     check(until(n, f"{E}('line').textContent.trim().length > 0", 5), f"{name}: words light up: {J(E + chr(40) + chr(39) + 'line' + chr(39) + ').textContent')!r}"); shot(2)
     J("document.querySelectorAll('.side button')[3].click()"); want = J("document.querySelectorAll('.side button b')[3].textContent"); check(until(n, f"{E}('title').textContent === {json.dumps(want)} && {E}('audio').currentTime > .2"), f"{name}: picking a song plays it ({want})")
     J("document.querySelector('.how').scrollIntoView({block:'end'})"); check(until(n, "document.body.classList.contains('playing-away')", 4), f"{name}: small player shows when the big one is off screen"); time.sleep(.5); shot(3)
+    J("document.getElementById('films').scrollIntoView()"); time.sleep(.8); shot(5); V = f"{E}('film-lid')"; J(f"{V}.play()"); check(until(n, f"{V}.currentTime > .4 && {E}('audio').paused"), f"{name}: a film plays and the song stops"); J(f"{V}.currentTime = 80"); check(until(n, f"{V}.currentTime > 80.2"), f"{name}: jumping ahead in a film works"); shot(6); J(f"{E}('play').click()"); check(until(n, f"{V}.paused && !{E}('audio').paused"), f"{name}: a song stops the film")
     J("scrollTo(0, 99999)"); time.sleep(.6); shot(4); check(J("document.documentElement.scrollWidth <= innerWidth"), f"{name}: nothing hangs off the side"); e = J("errs"); check(not e, f"{name}: no errors {e[:3]}"); ask("close", n)
 if "--card" in sys.argv:
     visit(3, 1200, 630); J = lambda js: ask("eval", 3, js=js); J("document.querySelector('nav').remove()"); J("document.querySelector('.hero').style.margin = '24px 0'"); J(f"{E}('play').click()"); J(f"{E}('audio').currentTime = 75"); until(3, f"{E}('audio').currentTime > 75.6"); ask("shot", 3, out=f"{SHOTS}/og.png"); subprocess.run(["sips", "-z", "630", "1200", f"{SHOTS}/og.png", "--out", f"{HERE}/web/og.png"], check=True, stdout=subprocess.DEVNULL); ask("close", 3)

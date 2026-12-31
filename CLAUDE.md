@@ -7,6 +7,8 @@ Original songs written as code, each in the style of one artist, and the site th
 - Build: `cd studio && ./batch.sh <name>`. `real:<name>` redoes the mix only. About 8 minutes a song.
 - Put finished songs on the site: `python3 tools/publish.py [folder with the MP3s]`.
 - Test the site: `python3 tools/qa.py`. Ship it: `tools/deploy.sh`. A push deploys nothing.
+- Many songs: write to `studio/BRIEF.md`, list the ids in `build/ready.txt`, then `./queue.sh 8`.
+- Films on the page are MP4s from the `matinee` repo (`tools/film.py`), in `web/films`. Keep each under 25 MB, Cloudflare's limit.
 
 ## Rules
 - Original tunes and words only. Say "in the style of", never "by". No cloned voices.

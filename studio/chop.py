@@ -1,7 +1,7 @@
 """Samples our own songs the way soul records get sampled: no drums, pitched up, cut into pieces and played back in a new order, with the crackle of the record.
 In a score: s.record = dict(song="marvin", up=3, cuts=[(section, "0:8:A0.0 8:8:A2.0r | ...", "low" or "open", dB, tune or not)]); a cut is step:length:where, where = part letter, bar, beat.
 r plays it backwards. note_in(s) puts the cuts in the score so they show in GarageBand and on the site; stem(s, out, length) makes the sound."""
-import importlib, re, subprocess
+import importlib, os, re, subprocess
 try: import numpy as np
 except ImportError: np = None  # only the sound needs it, not the score
 FS = 44100; NOTE = "C Db D Eb E F Gb G Ab A Bb B".split()
@@ -26,7 +26,9 @@ def stem(s, out, length):
     from human import human
     r = s.record; o, cuts = parse(s); human(o); d = f"build/real/{r['song']}"; slow = s.bpm / o.bpm; pitch = 2 ** (r["up"] / 12); src = {}
     for tune in {c["tune"] for c in cuts}:
-        mix = {"bv": 6, "st": 3, "sx": 0, "ep": 0, "gt": -2, "gt2": -2, "vb": 2, **({"ld": 0} if tune else {})}; files = [k for k in mix]
+        mix = {"bv": 6, "st": 3, "sx": 0, "ep": 0, "gt": -2, "gt2": -2, "vb": 2, **({"ld": 0} if tune else {})}
+        if r["song"] != "marvin": mix = {k: mix.get(k, -1) for k in o.tracks if k not in ("dr", "bs", "up", "smp") and (tune or k != "ld") and os.path.exists(f"{d}/{k}.wav")}
+        files = [k for k in mix]
         graph = ";".join(f"[{i}]volume={mix[k]}dB[a{i}]" for i, k in enumerate(files)) + ";" + "".join(f"[a{i}]" for i in range(len(files))) + f"amix=inputs={len(files)}:normalize=0,highpass=f=150,rubberband=tempo={slow}:pitch={pitch}:formant=shifted:pitchq=quality,acompressor=threshold=-24dB:ratio=3:attack=10:release=160:makeup=3[o]"
         subprocess.run(["ffmpeg", "-y", "-v", "error", *sum((["-i", f"{d}/{k}.wav"] for k in files), []), "-filter_complex", graph, "-map", "[o]", "-ar", str(FS), "-c:a", "pcm_f32le", "build/record.wav"], check=True)
         src[tune, "open"] = read("build/record.wav", "lowpass=f=9500,equalizer=f=1500:t=q:w=1:g=1.5"); src[tune, "low"] = read("build/record.wav", "lowpass=f=1500:p=2,volume=3dB")
