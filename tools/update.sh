@@ -11,5 +11,5 @@ python3 tools/scores.py   # the apps open these and learn from them
 python3 tools/check.py --write
 git add -A
 git commit -q -m "$note"
-git -c http.postBuffer=157286400 push -q
+git -c http.postBuffer=524288000 push -q
 tools/deploy.sh
