@@ -71,6 +71,8 @@ h2{font-size:clamp(30px,6vw,44px);margin:72px 0 24px}
 @media(min-width:940px){.find{grid-template-columns:320px minmax(0,1fr);align-items:center;gap:16px}.shelves{margin:0;padding:4px 0;flex-wrap:wrap}}
 .count{margin:16px 0;color:var(--soft);font-size:15px;line-height:20px}
 .none{text-align:center;padding:48px 0}
+.rest{text-align:center;padding:32px 0 0}
+.rest[hidden]{display:none}
 .none p{margin:0 0 16px;font-size:19px}
 [hidden]{display:none!important}
 .tape{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:24px 16px}
@@ -92,9 +94,11 @@ h2{font-size:clamp(30px,6vw,44px);margin:72px 0 24px}
 .how p{margin:0}
 
 .films{display:grid;gap:16px}
-@media(min-width:760px){.films{grid-template-columns:1fr 1fr}}
+@media(min-width:700px){.films{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.films{grid-template-columns:repeat(3,1fr)}}
 .films figure{margin:0;background:var(--card);border-radius:24px;overflow:hidden}
-.films video{display:block;width:100%;aspect-ratio:48/35;background:#0b0c12;object-fit:contain}
+.films video{display:block;width:100%;aspect-ratio:16/9;background:#0b0c12;object-fit:cover}
+.films video.seen{object-fit:contain}
 .films figcaption{padding:16px 20px 8px}
 .films b{display:block;font-size:19px;line-height:24px}
 .films small{display:block;font-size:15px;line-height:22px;color:var(--soft)}

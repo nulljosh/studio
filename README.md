@@ -34,6 +34,7 @@ They are in [`web/songs`](web/songs): an MP3 and a MIDI file each. Open the MIDI
 | [Quiet Alarm](web/songs/radiohead.mp3) | Radiohead | 3:02 |
 | [Two Cups Out](web/songs/crows.mp3) | Counting Crows | 3:25 |
 | [Soft Launch](web/songs/clairo.mp3) | Clairo | 3:11 |
+| [Never Soap That Skillet](web/songs/allman.mp3) | The Allman Brothers Band | 4:04 |
 | [Green Toothbrush](web/songs/amy.mp3) | Amy Winehouse | 2:59 |
 | [Tuxedo Due on Monday](web/songs/andre.mp3) | André 3000 | 2:53 |
 | [One Shoe in the Dryer](web/songs/aphex.mp3) | Aphex Twin | 2:37 |
@@ -44,6 +45,7 @@ They are in [`web/songs`](web/songs): an MP3 and a MIDI file each. Open the MIDI
 | [I Cut My Own Grass](web/songs/beyonce.mp3) | Beyoncé | 3:19 |
 | [Three Dots](web/songs/bieber.mp3) | Justin Bieber | 3:20 |
 | [The Good Couch](web/songs/biggie.mp3) | The Notorious B.I.G. | 3:26 |
+| [Second Place at Maple Lanes](web/songs/billyjoel.mp3) | Billy Joel | 3:30 |
 | [Something in the Kitchen Drawer](web/songs/bjork.mp3) | Björk | 3:34 |
 | [Postcard from the Moon Hotel](web/songs/bowie.mp3) | David Bowie | 4:16 |
 | [The Chair That Doesn't Match](web/songs/caroleking.mp3) | Carole King | 4:03 |
@@ -55,6 +57,7 @@ They are in [`web/songs`](web/songs): an MP3 and a MIDI file each. Open the MIDI
 | [Mama's Egg Money](web/songs/dolly.mp3) | Dolly Parton | 3:10 |
 | [Butter Knife, Any Purpose](web/songs/doom.mp3) | MF DOOM | 3:07 |
 | [Key to Somebody's Kitchen](web/songs/elliott.mp3) | Elliott Smith | 4:04 |
+| [The Usherette's Torch](web/songs/elton.mp3) | Elton John | 4:01 |
 | [Corsage in the Icebox](web/songs/elvis.mp3) | Elvis Presley | 3:39 |
 | [Nine Volt Battery](web/songs/eminem.mp3) | Eminem | 4:09 |
 | [Who's Going to Do My Zipper](web/songs/etta.mp3) | Etta James | 3:35 |
@@ -71,6 +74,7 @@ They are in [`web/songs`](web/songs): an MP3 and a MIDI file each. Open the MIDI
 | [One Blue Button](web/songs/jeffbuckley.mp3) | Jeff Buckley | 3:30 |
 | [Map of the Lake Road](web/songs/joni.mp3) | Joni Mitchell | 3:52 |
 | [Good Shoes for Church](web/songs/kanye.mp3) | Kanye West | 3:06 |
+| [Number Nine Deck Chair](web/songs/kinks.mp3) | The Kinks | 3:31 |
 | [Overdue Since April](web/songs/lauryn.mp3) | Lauryn Hill | 3:38 |
 | [Everybody Carried That Fridge](web/songs/lcd.mp3) | LCD Soundsystem | 3:11 |
 | [I Baked a Loaf of Bread](web/songs/lennon.mp3) | John Lennon | 4:09 |
@@ -92,6 +96,7 @@ They are in [`web/songs`](web/songs): an MP3 and a MIDI file each. Open the MIDI
 | [Save Me the Window Seat](web/songs/otis.mp3) | Otis Redding | 3:36 |
 | [Box Fan in the Window](web/songs/outkast.mp3) | Outkast | 2:57 |
 | [Raymond Still Has My Ladder](web/songs/paulsimon.mp3) | Paul Simon | 3:09 |
+| [Nobody Mentions the Suitcase](web/songs/petty.mp3) | Tom Petty | 3:55 |
 | [Paper Crown on Boxing Day](web/songs/queen.mp3) | Queen | 4:18 |
 | [My Statue Faces the Car Wash](web/songs/randynewman.mp3) | Randy Newman | 3:51 |
 | [Bring Your Own Bucket](web/songs/ratm.mp3) | Rage Against the Machine | 4:08 |
@@ -100,14 +105,18 @@ They are in [`web/songs`](web/songs): an MP3 and a MIDI file each. Open the MIDI
 | [Leave the Bottle, Close the Blinds](web/songs/sinatra.mp3) | Frank Sinatra | 2:17 |
 | [Put the Cone Back](web/songs/sonicyouth.mp3) | Sonic Youth | 3:20 |
 | [Dish Full of Rain](web/songs/soundgarden.mp3) | Soundgarden | 3:24 |
+| [Jumper Cables in the Trunk](web/songs/springsteen.mp3) | Bruce Springsteen | 3:41 |
+| [The Parrot Knows the Number](web/songs/steelydan.mp3) | Steely Dan | 3:43 |
 | [Good for It](web/songs/stones.mp3) | the Rolling Stones | 2:37 |
 | [The Canoe in the Garage](web/songs/sufjan.mp3) | Sufjan Stevens | 3:58 |
 | [Your Cat Still Likes Me](web/songs/sugarray.mp3) | Sugar Ray | 3:04 |
+| [Bell in the River](web/songs/theband.mp3) | The Band | 4:14 |
 | [Hold the Elevator](web/songs/timberlake.mp3) | Justin Timberlake | 2:57 |
 | [Ferris Wheel, 4 A.M.](web/songs/travis.mp3) | Travis Scott | 3:34 |
 | [Long Orange Cord](web/songs/tribe.mp3) | A Tribe Called Quest | 3:22 |
 | [Two Boys, One Bike](web/songs/tupac.mp3) | 2Pac | 3:42 |
 | [Kevin's Birthday Cake](web/songs/tyler.mp3) | Tyler, The Creator | 3:29 |
+| [Basket of Blackberries](web/songs/vanmorrison.mp3) | Van Morrison | 4:04 |
 | [The Wrong Coat](web/songs/velvet.mp3) | the Velvet Underground | 2:51 |
 | [The Dog Won't Take a Side](web/songs/willie.mp3) | Willie Nelson | 4:16 |
 | [Weathervane](web/songs/zeppelin.mp3) | Led Zeppelin | 3:22 |

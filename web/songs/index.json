@@ -108,6 +108,15 @@
   "bpm": 84
  },
  {
+  "id": "allman",
+  "title": "Never Soap That Skillet",
+  "like": "The Allman Brothers Band",
+  "about": "Grandmother's iron pan, and her rule.",
+  "shelf": "Rock",
+  "seconds": 244,
+  "bpm": 118
+ },
+ {
   "id": "amy",
   "title": "Green Toothbrush",
   "like": "Amy Winehouse",
@@ -196,6 +205,15 @@
   "shelf": "Hip-hop",
   "seconds": 206,
   "bpm": 92
+ },
+ {
+  "id": "billyjoel",
+  "title": "Second Place at Maple Lanes",
+  "like": "Billy Joel",
+  "about": "The worst year wins the trophy.",
+  "shelf": "Rock",
+  "seconds": 210,
+  "bpm": 128
  },
  {
   "id": "bjork",
@@ -295,6 +313,15 @@
   "shelf": "Folk",
   "seconds": 244,
   "bpm": 86
+ },
+ {
+  "id": "elton",
+  "title": "The Usherette's Torch",
+  "like": "Elton John",
+  "about": "She still lights the way down.",
+  "shelf": "Rock",
+  "seconds": 241,
+  "bpm": 76
  },
  {
   "id": "elvis",
@@ -439,6 +466,15 @@
   "shelf": "Hip-hop",
   "seconds": 186,
   "bpm": 88
+ },
+ {
+  "id": "kinks",
+  "title": "Number Nine Deck Chair",
+  "like": "The Kinks",
+  "about": "He pays for two, sits in one.",
+  "shelf": "Rock",
+  "seconds": 211,
+  "bpm": 118
  },
  {
   "id": "lauryn",
@@ -630,6 +666,15 @@
   "bpm": 112
  },
  {
+  "id": "petty",
+  "title": "Nobody Mentions the Suitcase",
+  "like": "Tom Petty",
+  "about": "A suitcase in the hall, never mentioned.",
+  "shelf": "Rock",
+  "seconds": 235,
+  "bpm": 112
+ },
+ {
   "id": "queen",
   "title": "Paper Crown on Boxing Day",
   "like": "Queen",
@@ -702,6 +747,24 @@
   "bpm": 114
  },
  {
+  "id": "springsteen",
+  "title": "Jumper Cables in the Trunk",
+  "like": "Bruce Springsteen",
+  "about": "Walter got the night shift home.",
+  "shelf": "Rock",
+  "seconds": 221,
+  "bpm": 126
+ },
+ {
+  "id": "steelydan",
+  "title": "The Parrot Knows the Number",
+  "like": "Steely Dan",
+  "about": "A parrot heard the safe being opened.",
+  "shelf": "Rock",
+  "seconds": 223,
+  "bpm": 112
+ },
+ {
   "id": "stones",
   "title": "Good for It",
   "like": "the Rolling Stones",
@@ -727,6 +790,15 @@
   "shelf": "Rock",
   "seconds": 184,
   "bpm": 104
+ },
+ {
+  "id": "theband",
+  "title": "Bell in the River",
+  "like": "The Band",
+  "about": "A whole county hauls up a bell.",
+  "shelf": "Rock",
+  "seconds": 254,
+  "bpm": 90
  },
  {
   "id": "timberlake",
@@ -772,6 +844,15 @@
   "shelf": "Hip-hop",
   "seconds": 209,
   "bpm": 86
+ },
+ {
+  "id": "vanmorrison",
+  "title": "Basket of Blackberries",
+  "like": "Van Morrison",
+  "about": "The basket always came home empty.",
+  "shelf": "Folk",
+  "seconds": 244,
+  "bpm": 128
  },
  {
   "id": "velvet",

@@ -93,17 +93,20 @@
   function stopped(error) { if (error.name !== "AbortError") { $("line").textContent = "This song wouldn't play."; $("next").textContent = "Check your connection and press play again."; } }
 
   // Finding a song: words typed in the box, and one kind of music. Next and back stay inside what is showing.
-  let shelf = "", shown = [];
+  let shelf = "", shown = [], open = false;  // the full list starts folded so the films are not a mile down the page
   const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   function find() {
     const words = plain($("look").value).split(/\s+/).filter(Boolean);
     shown = songs.map((_, i) => i).filter(i => { const s = songs[i], all = plain(`${s.title} ${s.like} ${s.about} ${s.shelf}`); return (!shelf || s.shelf === shelf) && words.every(w => all.includes(w)); });
-    const see = new Set(shown); [...$("tape").children].forEach((li, i) => { li.hidden = !see.has(i); });
+    const fold = matchMedia("(min-width:760px)").matches ? 20 : 12, folded = !open && !shelf && !words.length && shown.length > fold;
+    const see = new Set(folded ? shown.slice(0, fold) : shown); $("rest").hidden = !folded; $("more").textContent = `Show all ${shown.length} songs`;
+    [...$("tape").children].forEach((li, i) => { li.hidden = !see.has(i); });
     for (const b of $("shelves").children) b.setAttribute("aria-pressed", b.dataset.shelf === shelf);
     $("none").hidden = shown.length > 0; $("count").textContent = shown.length ? `${shown.length} ${shown.length === 1 ? "song" : "songs"}` : "";
   }
   function step(by) { const list = shown.length ? shown : songs.map((_, i) => i), i = list.indexOf(at); return i < 0 ? list[0] : list[(i + by + list.length) % list.length]; }
   $("look").oninput = find;
+  $("more").onclick = () => { const first = $("tape").querySelector("li[hidden] button"); open = true; find(); if (first) first.focus({ preventScroll: true }); };
   $("all").onclick = () => { $("look").value = ""; shelf = ""; find(); $("look").focus(); };
   $("any").onclick = () => { const list = (shown.length > 1 ? shown : songs.map((_, i) => i)).filter(i => i !== at); choose(list[Math.floor(Math.random() * list.length)], true); };
   $("share").onclick = async () => {
@@ -124,7 +127,7 @@
   const mini = () => document.body.classList.toggle("playing-away", away && !audio.paused);
   new IntersectionObserver(([e]) => { away = !e.isIntersecting; mini(); }).observe(deck);
   const films = [...document.querySelectorAll(".films video")];  // one thing plays at a time
-  films.forEach(v => v.addEventListener("play", () => { audio.pause(); films.forEach(o => o !== v && o.pause()); }));
+  films.forEach(v => v.addEventListener("play", () => { v.classList.add("seen"); audio.pause(); films.forEach(o => o !== v && o.pause()); }));
   audio.addEventListener("play", () => films.forEach(v => v.pause()));
   audio.addEventListener("play", () => { for (const id of ["play", "mini-play"]) { icon($(id), "pause"); $(id).setAttribute("aria-label", "Pause"); } mark(); mini(); if (!frame) run(); });
   audio.addEventListener("pause", () => { for (const id of ["play", "mini-play"]) { icon($(id), "play"); $(id).setAttribute("aria-label", "Play"); } mark(); mini(); });
