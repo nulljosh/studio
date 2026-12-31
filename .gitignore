@@ -5,3 +5,6 @@ __pycache__/
 .wrangler
 .dev.vars*
 .env*
+apple/build/
+apple/*.xcodeproj/
+apple/shots/

@@ -1,0 +1,55 @@
+# Builds the iPhone and Mac apps, runs the tests and takes a picture of every screen. Pictures: "shots". The unsigned store build: "ios-store".
+name: apps
+on:
+  push:
+    branches: [main, "app*"]
+    paths: ["apple/**", ".github/workflows/apps.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: apps-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: apple
+jobs:
+  apps:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); echo "DEVELOPER_DIR=$X/Contents/Developer" >> "$GITHUB_ENV"; echo "$X"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/xcodegen.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"; "$RUNNER_TEMP/xcodegen/bin/xcodegen"
+      - name: Tests and the Mac app
+        run: |
+          xcodebuild test -scheme MixtapeMac -destination "platform=macOS" -derivedDataPath build CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= > mac.log 2>&1 || { grep -E 'error:|failed' mac.log | sort -u | head -30; tail -5 mac.log; exit 1; }
+          grep -E "Executed .* tests" mac.log | tail -1
+      - name: iPhone app
+        run: |
+          xcodebuild build ARCHS=arm64 -scheme Mixtape -destination "generic/platform=iOS Simulator" -derivedDataPath build CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= > ios.log 2>&1 || { grep -E 'error:' ios.log | sort -u | head -30; tail -5 ios.log; exit 1; }
+      - name: Pictures
+        run: ./shots.sh build/Build/Products shots
+      - name: Store build
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          xcodebuild archive -scheme Mixtape -destination "generic/platform=iOS" -archivePath build/ios.xcarchive -derivedDataPath build CODE_SIGNING_ALLOWED=NO > store.log 2>&1 || { grep -E 'error:' store.log | sort -u | head; exit 1; }
+          ditto -c -k --keepParent build/ios.xcarchive/Products/Applications/Mixtape.app Mixtape-ios.zip
+          xcodebuild archive -scheme MixtapeMac -destination "generic/platform=macOS" -archivePath build/mac.xcarchive -derivedDataPath build CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= >> store.log 2>&1 || { grep -E 'error:' store.log | sort -u | head; exit 1; }
+          ditto -c -k --keepParent build/mac.xcarchive/Products/Applications/Mixtape.app Mixtape-mac.zip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots
+          path: |
+            apple/shots
+            apple/*.log
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: store
+          path: apple/Mixtape-*.zip
