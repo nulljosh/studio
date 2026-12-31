@@ -80,6 +80,22 @@ They are in [`web/songs`](web/songs): an MP3 and a MIDI file each. Open the MIDI
 
 Nobody sings yet. An instrument plays the singer's part.
 
+## The films
+
+Original stories, each in the style of one director. Every frame is drawn in code: no cameras, no image generators.
+
+![The Office of Lost Umbrellas](docs/film.gif)
+
+| Film | In the style of | Length |
+|---|---|---|
+| [The Office of Lost Umbrellas](web/films/umbrellas.mp4) | Wes Anderson | 1:36 |
+| [With the Lid](web/films/lid.mp4) | Quentin Tarantino | 1:57 |
+| [Four Minutes Fast](web/films/clock.mp4) | David Fincher | 1:36 |
+| [Soft Boiled](web/films/egg.mp4) | Christopher Nolan | 1:42 |
+| [The Deep End](web/films/deep.mp4) | James Cameron | 1:48 |
+
+[See how each one is made](https://studio.jaybulb.com/making/) while it plays: the shot, the script, the colours and the score. The drawings are in `web/making/films`, the music and sound effects in `films/score`. `python3 films/tools/film.py umbrellas out.mp4` makes the movie file.
+
 ## How a song gets made
 
 1. Write the score in `studio/songs`. This is a whole verse:

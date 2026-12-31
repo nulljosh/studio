@@ -1,5 +1,5 @@
 """The score for The Office of Lost Umbrellas: 48 bars at 120, so every cut lands on a bar line. No GarageBand needed.
-Run from the studio folder: python3 ../../matinee/score/umbrellas.py  -> build/film/umbrellas/*.wav and the mix"""
+Run: python3 films/score/umbrellas.py  -> build/film/umbrellas/*.wav and the mix"""
 import os, subprocess, sys, json
 STUDIO = os.environ.get("STUDIO", os.path.expanduser("~/Documents/Josh/Code/labs/symphony")); os.chdir(STUDIO); sys.path[:0] = [STUDIO, STUDIO + "/songs"]
 from band import Song, track

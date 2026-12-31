@@ -11,7 +11,15 @@ Original songs written as code, each in the style of one artist, and the site th
 - Apps (`apple/`: iPhone, iPad, Mac): type-check here with `xcrun swiftc -typecheck -wmo` before pushing; `apps.yml` builds, tests and photographs them on GitHub. `gh workflow run apps.yml` also makes the unsigned store build, which `apple/store.sh` signs here.
 - Many songs: write to `studio/BRIEF.md`, list the ids in `build/ready.txt`, then `./queue.sh 8`.
 - Covers: one scene a song in `covers/scenes*.js`. Take its photograph on GitHub: `gh workflow run covers.yml -f groups='["id id"]' -f secs=170`, put the JPGs in `covers/negatives`, then `python3 tools/covers.py <id>`. `publish.py` leaves out a song with no cover.
-- Films on the page are MP4s from the `matinee` repo (`tools/film.py`), in `web/films`. Keep each under 25 MB, Cloudflare's limit.
+- Films on the page are MP4s in `web/films`, made by `films/tools/film.py`. Keep each under 25 MB, Cloudflare's limit.
+
+## Films
+- Drawn in `web/making/films/<name>.js` (`films/web` is a link to `web/making`). Look at one: `python3 films/tools/sheet.py <name> films/shots/sheet.jpg [seconds ...]`.
+- Sound: `python3 films/score/<name>.py`, `films/score/mix.sh <name> <folder with the tracks>`, then `python3 films/score/notes.py <name>`. Tone is in `films/score/<name>.eq`.
+- Movie file: `python3 films/tools/film.py <name> out.mp4`. Test: `python3 films/tools/qa.py`.
+- Made-up people only. Never a real actor's face or voice, and never a director's own characters, props or scenes.
+- A frame depends only on the time: no state, no `Math.random()`, use `rnd()`. Every cut lands on a bar line, and `films/tools/check.py` tests it.
+- The music engine starts a quarter of a second late; `mix.sh` cuts that off. `still()` keeps the last 90 drawings, so give each still picture its own key.
 
 ## Rules
 - Original tunes and words only. Say "in the style of", never "by". No cloned voices.
